@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extending the NodeBB Forum for the Classroom | Sihan Liang</title>
+  <meta name="description" content="A Carnegie Mellon software engineering team project that added anonymous posting, post forwarding, hot-topic sorting and translation to the open-source NodeBB forum.">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <style>
+    .demo-label { font-size: 12px; color: var(--text-secondary); margin: 16px 0 6px; }
+    .mock { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: var(--bg); font-size: 14px; }
+    .mock .head { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .mock .avatar { width: 30px; height: 30px; border-radius: 50%; background: #6c757d; color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; flex: none; }
+    .mock .avatar.named { background: #1f6cc4; }
+    .mock p, .mock blockquote { margin: 10px 0 0; font-size: 14px; color: var(--text-primary); }
+    .mock blockquote { border-left: 3px solid var(--border); padding-left: 12px; color: var(--text-secondary); }
+    .mock .btn, .sorts .btn { cursor: pointer; font-family: inherit; }
+    .mock .btn { margin-top: 12px; padding: 6px 12px; font-size: 13px; }
+    .sorts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .sorts .btn[aria-pressed="true"] { background: #1f6cc4; border-color: #1f6cc4; color: #fff; }
+    .vote { font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); padding: 3px 9px; white-space: nowrap; }
+    .bar { display: inline-block; height: 8px; border-radius: 4px; background: var(--series-1); margin-right: 8px; vertical-align: middle; }
+    #topics th:last-child, #topics td:last-child { text-align: left; white-space: nowrap; min-width: 190px; }
+    .plain td, .plain th { text-align: left; vertical-align: top; }
+    .card p.formula { font-size: 15px; margin: 0 0 16px; }
+  </style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">Sihan Liang</a>
+    <nav>
+      <a href="#glance">Overview</a>
+      <a href="#features">Features</a>
+      <a href="#hot">Try the sort</a>
+      <a href="#quality">Testing</a>
+      <a href="#method">How we worked</a>
+      <a href="#credits">Credits</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Team project · Software engineering · 2026</div>
+      <h1>Extending the NodeBB forum for the classroom</h1>
+      <p class="lede">
+        Students hold back questions when their name is attached, and good answers get buried in the wrong thread.
+        For Carnegie Mellon's software engineering course, our team added features for both problems to NodeBB,
+        a large open-source forum that other people wrote and still maintain.
+      </p>
+      <div class="tags">
+        <span class="tag">Node.js</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Redis</span>
+        <span class="tag">Mocha</span>
+        <span class="tag">GitHub Actions</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Artillery</span>
+        <span class="tag">Working in a large codebase</span>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="#features">See what we built</a>
+        <a class="btn" href="#hot">Try the hot-topic sort</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="glance">
+    <div class="wrap">
+      <h2>At a glance</h2>
+      <p class="sub">This page counts the team's work as a whole. We worked across each other's issues and pull requests throughout.</p>
+      <div class="grid cols-4">
+        <div class="card stat"><div class="label">Features on this page</div><div class="pair"><div class="v">4</div></div><div class="who">All present in the final code</div></div>
+        <div class="card stat"><div class="label">Pull requests merged</div><div class="pair"><div class="v">24</div></div><div class="who">Of 30 closed</div></div>
+        <div class="card stat"><div class="label">Issues closed</div><div class="pair"><div class="v">8</div></div><div class="who">Features and their subtasks</div></div>
+        <div class="card stat"><div class="label">Built on</div><div class="pair"><div class="v">NodeBB 4.8</div></div><div class="who">Open source, GPL-3.0</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="wrap">
+      <h2>What we added</h2>
+      <p class="sub">The examples are illustrations drawn for this page with made-up posts, not screenshots of the forum.</p>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Anonymous posting</h3>
+          <p>A checkbox on new topics and replies hides the author. In the topic, the server swaps the name, profile link and picture for a neutral "Anonymous" identity before the posts are sent to readers.</p>
+          <div class="demo-label">Illustration</div>
+          <div class="mock">
+            <div class="head"><span class="avatar">A</span>Anonymous</div>
+            <p>Is it normal that I still don't understand recursion in week five?</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Forwarding a post to another topic</h3>
+          <p>A button on each post opens the editor with that post already quoted and linked. You search for the destination topic by title, add your own comment and submit. Forwarding a post to its own topic is blocked.</p>
+          <div class="demo-label">Illustration</div>
+          <div class="mock">
+            <div class="head"><span class="avatar named">J</span>Jordan</div>
+            <blockquote><strong>Forwarded from</strong> Homework 3 questions<br>Restart the server after changing the config file.</blockquote>
+            <p>This fixed the same error for me here.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Translation of non-English posts</h3>
+          <p>Each new post is sent to a translation service based on a language model. If the post isn't in English, readers get a button that shows the translation under the original. If the service fails or takes over five seconds, the post is published without one.</p>
+          <div class="demo-label">Illustration</div>
+          <div class="mock">
+            <div class="head"><span class="avatar named">M</span>Morgan</div>
+            <p lang="fr">Où se trouve la salle d'examen ?</p>
+            <button class="btn" id="tr-btn" type="button" aria-expanded="false" aria-controls="tr-text">Show translation</button>
+            <p id="tr-text" hidden>Where is the exam room?</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Sorting topics by "Hot"</h3>
+          <p>The forum could already sort by latest, votes, posts or views, one signal at a time. "Hot" combines views, posts, upvotes and how recent the last reply is, so an active discussion rises above one that is only old and popular.</p>
+          <div class="btns" style="margin-top:16px"><a class="btn" href="#hot">Try it below</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="hot">
+    <div class="wrap">
+      <h2>Try the hot-topic sort</h2>
+      <p class="sub">Change the order, or upvote a topic and watch it move. The topics are made up. The scoring uses our formula, rewritten for this page.</p>
+      <div class="card">
+        <p class="formula"><strong>Heat</strong> = views + 5 × posts + 20 × upvotes + 100 × freshness</p>
+        <div class="sorts" role="group" aria-label="Sort topics by">
+          <button class="btn" type="button" data-sort="heat" aria-pressed="true">Hot</button>
+          <button class="btn" type="button" data-sort="recent" aria-pressed="false">Latest reply</button>
+          <button class="btn" type="button" data-sort="votes" aria-pressed="false">Most votes</button>
+          <button class="btn" type="button" data-sort="views" aria-pressed="false">Most views</button>
+        </div>
+        <div class="table-wrap">
+          <table id="topics">
+            <thead><tr><th>Topic</th><th>Upvotes</th><th>Posts</th><th>Views</th><th>Last reply</th><th>Heat</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p style="margin-top:14px;font-size:13px">Freshness falls from 1 to 0.5 over the first three and a half days after the last reply, then stays there.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="quality">
+    <div class="wrap">
+      <h2>Testing and automation</h2>
+      <p class="sub">Every pull request to the main branch runs these checks in GitHub Actions. Merging to main starts a workflow that rebuilds the forum on a virtual machine with Docker.</p>
+      <div class="card table-wrap">
+        <table class="plain">
+          <thead><tr><th>Check</th><th>What it does</th><th>Result or scope</th></tr></thead>
+          <tbody>
+            <tr><td>Lint and unit tests</td><td>Runs ESLint, NodeBB's own test suite and the tests we added</td><td>We added tests for forwarding, the data behind the heat score, and translation</td></tr>
+            <tr><td>Translation tests</td><td>Calls the real translation service when one is configured</td><td>Chinese, Spanish, French, Japanese and nonsense text</td></tr>
+            <tr><td>Load test (Artillery)</td><td>Sends five visitors a second to the home page for 30 seconds</td><td>In the March 2026 report, all 150 requests succeeded: median 7 ms, 95% within 16 ms</td></tr>
+            <tr><td>Dependency scan (retire.js)</td><td>Looks for JavaScript libraries with known security holes and fails on high severity</td><td>In the March 2026 report, 19 findings, none high, all inside one sample-data package</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="method">
+    <div class="wrap">
+      <h2>How we worked</h2>
+      <div style="max-width:760px;margin-top:16px">
+        <ol class="steps">
+          <li><strong>Split features into issues.</strong> Anonymous posting became separate tasks for the button, the stored data, the displayed name and joining them together.</li>
+          <li><strong>Learned the codebase first.</strong> We traced how a topic travels from the database to the page before changing it.</li>
+          <li><strong>Merged through pull requests.</strong> Hot sorting was merged, reverted, then brought back with its tests fixed.</li>
+          <li><strong>Automated the checks.</strong> Load testing and dependency scanning joined the existing tests in the pipeline.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="credits">
+    <div class="wrap">
+      <h2>Credits and what is shown here</h2>
+      <div class="grid cols-3">
+        <div class="card"><h3>NodeBB</h3><p>The forum is the work of NodeBB Inc. and its contributors, released under GPL-3.0. Our features are a small addition to it. See <a href="https://nodebb.org" target="_blank" rel="noopener">nodebb.org</a>.</p></div>
+        <div class="card"><h3>The course</h3><p>Built in Spring 2026 for <a href="https://cmu-313.github.io/" target="_blank" rel="noopener">17-313 Foundations of Software Engineering</a> at Carnegie Mellon, which provided the project and its starting repository.</p></div>
+        <div class="card"><h3>The team</h3><p>Everything described here is shared team work. I was one member of the team and don't claim any feature as mine alone.</p></div>
+      </div>
+      <p class="sub" style="margin-top:16px;font-size:13px">The code lives in the course's repository, so this page describes it without copying or offering it for download. This is a personal portfolio page, not affiliated with or endorsed by NodeBB or Carnegie Mellon University.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">© 2026 Sihan Liang (page text and illustrations) · <a href="../../index.html">Back to all projects</a></div></footer>
+
+<script src="demo.js"></script>
+</body>
+</html>
