@@ -1,2 +1,18 @@
-# sliang-bit.github.io
-Personal Website for sliang-bit
+# Sihan Liang: personal website
+
+Source of <https://sliang-bit.github.io>, a plain HTML, CSS and JavaScript site.
+
+| Folder | What's inside |
+| --- | --- |
+| `index.html`, `assets/`, `projects/` | The website |
+| [`sources/financial-statement-analysis/`](sources/financial-statement-analysis) | Report and Excel workbooks comparing Delta and American Airlines |
+| [`sources/home-depot-valuation/`](sources/home-depot-valuation) | Report, Excel model and Python package valuing Home Depot |
+| [`sources/household-energy-modeling/`](sources/household-energy-modeling) | Training scripts, experiment log and research poster |
+| [`sources/stock-trading-game/`](sources/stock-trading-game) | Python stock trading game |
+
+## Not included
+
+- **Household energy data:** the scripts read `AZ_data_cleaned.xlsx`, prepared from the [NREL ResStock](https://resstock.nrel.gov/datasets) dataset.
+- **Stock prices for the game:** third-party data. The game's README describes the files it needs.
+- **Airline 10-K filings:** available from [SEC EDGAR](https://www.sec.gov/edgar/search/).
+- **NodeBB team project:** the code belongs to the course's repository, so only the project page is here.

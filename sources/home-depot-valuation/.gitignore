@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+~$*
+# Raw market data (Yahoo Finance, S&P Dow Jones Indices) may not be redistributed.
+hd_valuation/data/monthly_prices.csv
+# Licensed S&P Capital IQ material stays local only.
+*capital_iq*/
+*Capital IQ*

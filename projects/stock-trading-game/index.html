@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulated Stock Trading Game | Sihan Liang</title>
+  <meta name="description" content="A Python game for practising daily stock trading on real historical prices, alone, against a friend or against an AI.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">Sihan Liang</a>
+    <nav>
+      <a href="#glance">Overview</a>
+      <a href="#modes">Game modes</a>
+      <a href="#ai">AI opponents</a>
+      <a href="#method">How I built it</a>
+      <a href="#files">Play it</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Project · Python game · 2024</div>
+      <h1>Simulated Stock Trading Game</h1>
+      <p class="lede">
+        Would you have bought, held or sold? This desktop game drops you at a random point in a real stock's history
+        and asks you that question one trading day at a time. Play alone, against a friend, or against an AI.
+      </p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">CMU Graphics</span>
+        <span class="tag">pandas</span>
+        <span class="tag">Candlestick charts</span>
+        <span class="tag">Rule-based AI</span>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="https://github.com/sliang-bit/sliang-bit.github.io/tree/main/sources/stock-trading-game" target="_blank" rel="noopener">View the code on GitHub</a>
+        <a class="btn" href="https://drive.google.com/file/d/1sGqJ8UeIgb5qExj_1-BiBCdXqxmjB9rn/view?usp=sharing" target="_blank" rel="noopener">Watch the video demo</a>
+      </div>
+      <img class="cover" style="margin-top:28px" src="files/start-page.jpg" alt="The game's start page, with three game modes on the left and a ranking board on the right">
+    </div>
+  </section>
+
+  <section class="block" id="glance">
+    <div class="wrap">
+      <h2>At a glance</h2>
+      <p class="sub">The prices are real, so every round replays a stretch of market history.</p>
+      <div class="grid cols-4">
+        <div class="card stat"><div class="label">Real stocks</div><div class="pair"><div class="v">10</div></div><div class="who">Listed in Shanghai</div></div>
+        <div class="card stat"><div class="label">Price history</div><div class="pair"><div class="v">2010–2024</div></div><div class="who">Daily prices and volume</div></div>
+        <div class="card stat"><div class="label">Game modes</div><div class="pair"><div class="v">3</div></div><div class="who">Solo, two players, versus AI</div></div>
+        <div class="card stat"><div class="label">Default round</div><div class="pair"><div class="v">30 days</div></div><div class="who">Adjustable in the settings</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="modes">
+    <div class="wrap">
+      <h2>Three ways to play</h2>
+      <p class="sub">Each day you see the chart and the day's prices, then make one choice: buy or stay out, sell or keep holding. While you hold, each day's percentage change is added to your score.</p>
+      <div class="grid cols-3">
+        <div class="card">
+          <a href="files/one-player.jpg" target="_blank" rel="noopener"><img class="cover" src="files/one-player.jpg" alt="One-player screen: candlestick chart on the left, prices and trading buttons on the right" loading="lazy"></a>
+          <h3 style="margin-top:14px">One player</h3>
+          <p>Trade at your own pace. The ten best results go on the ranking board.</p>
+        </div>
+        <div class="card">
+          <a href="files/versus-ai.jpg" target="_blank" rel="noopener"><img class="cover" src="files/versus-ai.jpg" alt="Versus-AI screen: player panel on the left, chart in the middle, the AI's last move on the right" loading="lazy"></a>
+          <h3 style="margin-top:14px">Versus an AI</h3>
+          <p>Pick Easy, Medium or Hard. The AI answers each move, and its last choice is shown.</p>
+        </div>
+        <div class="card">
+          <a href="files/two-players.jpg" target="_blank" rel="noopener"><img class="cover" src="files/two-players.jpg" alt="Two-player screen: a panel for each player on either side of a shared chart" loading="lazy"></a>
+          <h3 style="margin-top:14px">Two players</h3>
+          <p>Take turns on the same stock and the same days. The higher total revenue wins.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="ai">
+    <div class="wrap">
+      <h2>How the AI opponents decide</h2>
+      <p class="sub">The levels differ in how often the AI checks a set of chart-pattern rules instead of picking at random.</p>
+      <div class="grid cols-2">
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Level</th><th>Random pick</th><th>Pattern rules</th></tr></thead>
+            <tbody>
+              <tr><td>Easy</td><td>Every day</td><td>Never</td></tr>
+              <tr><td>Medium</td><td>1 day in 2</td><td>1 day in 2</td></tr>
+              <tr><td>Hard</td><td>1 day in 3</td><td>2 days in 3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card verdict">
+          <h3>Signals the rules look for</h3>
+          <ul>
+            <li>A ten-day climb of 12% or more, backed by trading volume: buy or hold</li>
+            <li>A ten-day slide of 12% or more, backed by trading volume: sell or stay out</li>
+            <li>A sharp three-day fall: buy, expecting a bounce</li>
+            <li>A sharp three-day rise: sell, expecting it to run out</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="method">
+    <div class="wrap">
+      <h2>How I built it</h2>
+      <div class="grid cols-2">
+        <ol class="steps">
+          <li><strong>Planned it on paper.</strong> Wrote a proposal with a storyboard for every screen, after looking at an existing trading platform and similar student projects.</li>
+          <li><strong>Prepared real data.</strong> Collected daily open, high, low, close and volume for ten stocks. Each round picks one stock and one starting date at random.</li>
+          <li><strong>Drew the interface.</strong> Built the candlestick chart, trading panels, settings and help pages from basic shapes in CMU Graphics.</li>
+          <li><strong>Wrote the opponents.</strong> Turned common chart patterns into rules, then mixed them with random moves to make three levels.</li>
+        </ol>
+        <div>
+          <a href="files/settings.jpg" target="_blank" rel="noopener"><img class="cover" src="files/settings.jpg" alt="Settings page with sliders for the length of the game and the days shown on the chart" loading="lazy"></a>
+          <p style="font-size:13px;color:var(--text-secondary);margin:8px 0 0">The settings page: rounds of 20 to 100 days, with 10 to 50 of them on the chart.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="files">
+    <div class="wrap">
+      <h2>Run it yourself</h2>
+      <p class="sub">The game runs on a computer with Python 3. The price files are not included, so you need to add your own.</p>
+      <ol class="steps">
+        <li><strong>Get the code</strong> from <a href="https://github.com/sliang-bit/sliang-bit.github.io/tree/main/sources/stock-trading-game" target="_blank" rel="noopener">GitHub</a>.</li>
+        <li><strong>Add ten price files</strong> in the format described in the README.</li>
+        <li><strong>Install the packages:</strong> <code>pip install cmu-graphics pandas openpyxl</code></li>
+        <li><strong>Open a terminal in the game folder</strong> and run <code>python Final/src.py</code></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">© 2026 Sihan Liang · <a href="../../index.html">Back to all projects</a></div></footer>
+</body>
+</html>

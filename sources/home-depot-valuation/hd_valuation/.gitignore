@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+
+# market data: licence does not allow redistribution; run scripts/fetch_public_data.py
+data/monthly_prices.csv
