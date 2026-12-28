@@ -3,6 +3,7 @@
 const NAV_ENTRIES = [
   ["Home", "index.html"],
   ["Projects", "projects/index.html"],
+  ["Portfolio", "portfolio/index.html"],
 ];
 
 (() => {
@@ -21,7 +22,7 @@ const NAV_ENTRIES = [
     link.textContent = label;
     const target = clean(url);
     if (here === target) link.setAttribute("aria-current", "page");
-    // A project's own page also highlights "Projects".
+    // A page inside a section also highlights that section's entry.
     else if (target !== clean(root) && target.endsWith("/") && here.startsWith(target)) link.setAttribute("aria-current", "true");
     nav.append(link);
   }

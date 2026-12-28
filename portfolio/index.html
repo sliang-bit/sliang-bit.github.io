@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" class="t-gold">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio | Sihan Liang</title>
+  <meta name="description" content="Sihan Liang's own stock portfolio: profit and loss, current holdings and recent trades.">
+  <link rel="stylesheet" href="../assets/style.css?v=8">
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Sihan Liang</a>
+    <script src="../assets/nav.js"></script>
+  </div>
+  <nav class="sections" aria-label="On this page">
+    <div class="wrap">
+      <a href="#performance">Profit and loss</a>
+      <a href="#holdings">Holdings</a>
+      <a href="#trades">Trades</a>
+      <a href="market-views/index.html">Market views</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero portfolio-hero">
+    <div class="wrap">
+      <h1>My portfolio</h1>
+      <p class="lede">My own account at Interactive Brokers: how it has done, what I hold, and what I traded in the past 30 days.</p>
+      <p class="as-of" id="as-of" role="status">Loading figures…</p>
+      <div class="btns"><a class="btn primary" href="market-views/index.html">My market views</a></div>
+    </div>
+  </section>
+
+  <section class="block" id="performance">
+    <div class="wrap">
+      <h2>Profit and loss</h2>
+      <div class="controls">
+        <div class="switch" id="periods" role="group" aria-label="Period">
+          <button type="button" data-period="1m">1 month</button>
+          <button type="button" data-period="60d">60 days</button>
+          <button type="button" data-period="ytd">Year to date</button>
+          <button type="button" data-period="1y" aria-pressed="true">1 year</button>
+        </div>
+        <div class="switch" id="units" role="group" aria-label="Unit">
+          <button type="button" data-unit="usd" aria-label="Dollars" aria-pressed="true">$</button>
+          <button type="button" data-unit="pct" aria-label="Percent">%</button>
+        </div>
+      </div>
+      <div class="card chart-card">
+        <div class="result" aria-live="polite">
+          <span class="amount" id="result-main"></span>
+          <span class="other" id="result-other"></span>
+          <span class="range" id="result-range"></span>
+        </div>
+        <div class="chart" id="chart"></div>
+        <details class="table-view">
+          <summary>Show as table</summary>
+          <div class="table-wrap history-table">
+            <table>
+              <thead><tr><th>Date</th><th>Profit or loss</th><th>Return</th></tr></thead>
+              <tbody id="history-rows"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+      <p class="footnote">Both figures count from the start of the chosen period, and deposits are not counted as profit. The percentage is a time-weighted return, so money added during the period does not change it.</p>
+    </div>
+  </section>
+
+  <section class="block band" id="holdings">
+    <div class="wrap">
+      <h2>Current holdings</h2>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="stack">
+            <thead><tr><th>Holding</th><th>Share of account</th><th>Value</th><th>Price</th><th>Average cost</th><th>Profit or loss</th></tr></thead>
+            <tbody id="holding-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="trades">
+    <div class="wrap">
+      <h2>Trades in the past 30 days</h2>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="stack">
+            <thead><tr><th>Stock</th><th>Date</th><th>Trade</th><th>Price</th><th>Amount</th><th>Profit or loss</th></tr></thead>
+            <tbody id="trade-rows"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="footnote">This page is a personal record, not investment advice.</p>
+    </div>
+  </section>
+</main>
+<footer class="site"><div class="wrap">© 2026 Sihan Liang · <a href="../index.html">Home</a></div></footer>
+<script src="portfolio.js"></script>
+</body>
+</html>

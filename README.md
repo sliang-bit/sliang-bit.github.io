@@ -4,7 +4,8 @@ Source of <https://sliang-bit.github.io>, a plain HTML, CSS and JavaScript site.
 
 | Folder | What's inside |
 | --- | --- |
-| `index.html`, `assets/`, `projects/` | The website |
+| `index.html`, `assets/`, `projects/`, `portfolio/` | The website |
+| `tools/update_portfolio.py` | Writes `portfolio/data.json`, the figures on the portfolio page, from Interactive Brokers data |
 | [`sources/financial-statement-analysis/`](sources/financial-statement-analysis) | Report and Excel workbooks comparing Delta and American Airlines |
 | [`sources/home-depot-valuation/`](sources/home-depot-valuation) | Report, Excel model and Python package valuing Home Depot |
 | [`sources/household-energy-modeling/`](sources/household-energy-modeling) | Training scripts, experiment log and research poster |
