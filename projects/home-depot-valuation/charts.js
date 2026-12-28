@@ -18,7 +18,7 @@
   }
   function chart(id, W, H) {
     const host = document.getElementById(id);
-    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': host.parentNode.querySelector('h3').textContent }, host);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t(host.parentNode.querySelector('h3').textContent) }, host);
     const tip = document.createElement('div');
     tip.className = 'tooltip';
     host.appendChild(tip);
@@ -39,7 +39,7 @@
   function tableView(host, head, rows) {
     const d = document.createElement('details');
     d.className = 'table-view';
-    d.innerHTML = '<summary>Show as table</summary><div class="table-wrap"><table><thead><tr>' +
+    d.innerHTML = `<summary>${t('Show as table')}</summary>` + '<div class="table-wrap"><table><thead><tr>' +
       head.map(h => `<th>${h}</th>`).join('') + '</tr></thead><tbody>' +
       rows.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>';
     host.parentNode.appendChild(d);
@@ -49,34 +49,34 @@
   // ---------- Value ranges by method ----------
   (function () {
     const rows = [
-      ['Discount rate × growth grid', 177.73, 321.15],
-      ['Bear to bull scenarios', 192.20, 278.96],
-      ["Lowe's EV/EBITDA", 264.34, 264.34],
-      ["Lowe's P/E", 270.93, 270.93],
+      [t('Discount rate × growth grid'), 177.73, 321.15],
+      [t('Bear to bull scenarios'), 192.20, 278.96],
+      [t("Lowe's EV/EBITDA"), 264.34, 264.34],
+      [t("Lowe's P/E"), 270.93, 270.93],
     ];
     const W = 480, H = 260, m = { t: 26, r: 16, b: 30, l: 172 };
     const c = chart('c-range', W, H), svg = c.svg;
     const x = v => m.l + (v - 150) / 200 * (W - m.l - m.r);
     const rowH = (H - m.t - m.b) / rows.length;
-    [150, 200, 250, 300, 350].forEach(t => {
-      el('line', { x1: x(t), x2: x(t), y1: m.t, y2: H - m.b, class: 'gridline' }, svg);
-      text(svg, x(t), H - 10, '$' + t, { 'text-anchor': 'middle' });
+    [150, 200, 250, 300, 350].forEach(v => {
+      el('line', { x1: x(v), x2: x(v), y1: m.t, y2: H - m.b, class: 'gridline' }, svg);
+      text(svg, x(v), H - 10, '$' + v, { 'text-anchor': 'middle' });
     });
     rows.forEach(([name, lo, hi], i) => {
       const cy = m.t + rowH * (i + 0.5);
       text(svg, m.l - 12, cy + 4, name, { 'text-anchor': 'end' });
       if (lo === hi) el('circle', { cx: x(lo), cy, r: 6, fill: MODEL }, svg);
       else el('rect', { x: x(lo), y: cy - 7, width: x(hi) - x(lo), height: 14, rx: 4, fill: MODEL }, svg);
-      text(svg, (x(lo) + x(hi)) / 2, cy - 12, lo === hi ? '$' + lo.toFixed(0) : `$${lo.toFixed(0)} to $${hi.toFixed(0)}`,
+      text(svg, (x(lo) + x(hi)) / 2, cy - 12, lo === hi ? '$' + lo.toFixed(0) : t('{0} to {1}', '$' + lo.toFixed(0), '$' + hi.toFixed(0)),
         { 'text-anchor': 'middle', class: 'val' });
       const hit = el('rect', { x: 0, y: m.t + rowH * i, width: W, height: rowH, fill: 'transparent' }, svg);
-      hit.addEventListener('mousemove', e => c.show(`<b>${name}</b><div class="row">${lo === hi ? usd(lo) : usd(lo) + ' to ' + usd(hi)}</div>` +
-        `<div class="row"><i class="swatch sw-market"></i>Price ${usd(PRICE)}</div>`, e));
+      hit.addEventListener('mousemove', e => c.show(`<b>${name}</b><div class="row">${lo === hi ? usd(lo) : t('{0} to {1}', usd(lo), usd(hi))}</div>` +
+        `<div class="row"><i class="swatch sw-market"></i>${t('Price {0}', usd(PRICE))}</div>`, e));
       hit.addEventListener('mouseleave', c.hide);
     });
     el('line', { x1: x(PRICE), x2: x(PRICE), y1: m.t - 6, y2: H - m.b, stroke: MARKET, 'stroke-width': 2, 'pointer-events': 'none' }, svg);
-    text(svg, x(PRICE) + 6, m.t - 12, 'Price $339.01', { 'text-anchor': 'end', class: 'val' });
-    tableView(c.host, ['Method', 'Low', 'High'], rows.map(r => [r[0], usd(r[1]), usd(r[2])]));
+    text(svg, x(PRICE) + 6, m.t - 12, t('Price {0}', usd(PRICE)), { 'text-anchor': 'end', class: 'val' });
+    tableView(c.host, ['Method', 'Low', 'High'].map(t), rows.map(r => [r[0], usd(r[1]), usd(r[2])]));
   })();
 
   // ---------- Operating margin: actual, forecast, market-implied ----------
@@ -93,14 +93,14 @@
     const x = i => m.l + 10 + i * (W - m.l - m.r - 20) / 14;
     const y = v => m.t + (20 - v) / 20 * (H - m.t - m.b);
     const pct = v => v.toFixed(1) + '%';
-    [0, 5, 10, 15, 20].forEach(t => {
-      el('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: t ? 'gridline' : 'zero' }, svg);
-      text(svg, m.l - 6, y(t) + 4, t + '%', { 'text-anchor': 'end' });
+    [0, 5, 10, 15, 20].forEach(v => {
+      el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: v ? 'gridline' : 'zero' }, svg);
+      text(svg, m.l - 6, y(v) + 4, v + '%', { 'text-anchor': 'end' });
     });
     [0, 4, 9, 14].forEach(i => text(svg, x(i), H - 8, years[i], { 'text-anchor': 'middle' }));
     el('line', { x1: x(4.5), x2: x(4.5), y1: m.t, y2: H - m.b, class: 'zero', 'stroke-dasharray': '3 3' }, svg);
-    text(svg, x(4.5) - 6, H - m.b - 8, 'Actual', { 'text-anchor': 'end' });
-    text(svg, x(4.5) + 6, H - m.b - 8, 'Forecast');
+    text(svg, x(4.5) - 6, H - m.b - 8, t('Actual'), { 'text-anchor': 'end' });
+    text(svg, x(4.5) + 6, H - m.b - 8, t('Forecast'));
     const line = (vals, color) => {
       const pts = vals.map((v, i) => v === null ? null : `${x(i)},${y(v)}`).filter(Boolean);
       el('polyline', { points: pts.join(' '), fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
@@ -116,11 +116,11 @@
       const px = p.matrixTransform(svg.getScreenCTM().inverse()).x;
       const i = Math.max(0, Math.min(14, Math.round((px - x(0)) / (x(1) - x(0)))));
       cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
-      c.show(`<b>Fiscal ${years[i]}</b><div class="row"><i class="swatch sw-model"></i>${i < 5 ? 'Actual' : 'My forecast'}: ${pct(model[i])}</div>` +
-        (i < 5 ? '' : `<div class="row"><i class="swatch sw-market"></i>Needed for price: ${pct(implied[i])}</div>`), e);
+      c.show(`<b>${t('Fiscal {0}', years[i])}</b><div class="row"><i class="swatch sw-model"></i>${i < 5 ? t('Actual') : t('My forecast')}: ${pct(model[i])}</div>` +
+        (i < 5 ? '' : `<div class="row"><i class="swatch sw-market"></i>${t('Needed for price')}: ${pct(implied[i])}</div>`), e);
     });
     hit.addEventListener('mouseleave', () => { c.hide(); cross.setAttribute('visibility', 'hidden'); });
-    tableView(c.host, ['Fiscal year', 'Actual / forecast', 'Needed for price'],
+    tableView(c.host, ['Fiscal year', 'Actual / forecast', 'Needed for price'].map(t),
       years.map((yr, i) => [yr, pct(model[i]), implied[i] === null ? '—' : pct(implied[i])]));
   })();
 
@@ -130,10 +130,10 @@
     const W = 480, H = 260, m = { t: 22, r: 10, b: 30, l: 44 };
     const c = chart('c-fcf', W, H), svg = c.svg;
     const y = v => m.t + (25000 - v) / 25000 * (H - m.t - m.b);
-    const bn = v => '$' + (v / 1000).toFixed(1) + 'B';
-    [0, 5000, 10000, 15000, 20000, 25000].forEach(t => {
-      el('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: t ? 'gridline' : 'zero' }, svg);
-      text(svg, m.l - 6, y(t) + 4, '$' + t / 1000 + 'B', { 'text-anchor': 'end' });
+    const bn = v => billions(v / 1000, 1, true);
+    [0, 5000, 10000, 15000, 20000, 25000].forEach(v => {
+      el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: v ? 'gridline' : 'zero' }, svg);
+      text(svg, m.l - 6, y(v) + 4, billions(v / 1000, 0, true), { 'text-anchor': 'end' });
     });
     const band = (W - m.l - m.r) / fcf.length, bw = 24, r = 4;
     fcf.forEach((v, i) => {
@@ -142,10 +142,10 @@
       if (i === 0 || i === fcf.length - 1) text(svg, cx, y(v) - 6, bn(v), { 'text-anchor': 'middle', class: 'val' });
       text(svg, cx, H - 8, 2026 + i, { 'text-anchor': 'middle' });
       const hit = el('rect', { x: m.l + band * i, y: m.t, width: band, height: H - m.t - m.b, fill: 'transparent' }, svg);
-      hit.addEventListener('mousemove', e => c.show(`<b>Fiscal ${2026 + i}</b><div class="row">${bn(v)}</div>`, e));
+      hit.addEventListener('mousemove', e => c.show(`<b>${t('Fiscal {0}', 2026 + i)}</b><div class="row">${bn(v)}</div>`, e));
       hit.addEventListener('mouseleave', c.hide);
     });
-    tableView(c.host, ['Fiscal year', 'Free cash flow'], fcf.map((v, i) => [2026 + i, bn(v)]));
+    tableView(c.host, ['Fiscal year', 'Free cash flow'].map(t), fcf.map((v, i) => [2026 + i, bn(v)]));
   })();
 
   // ---------- Sensitivity grid ----------
@@ -163,7 +163,7 @@
     document.getElementById('c-heat').innerHTML =
       '<thead><tr><th>WACC</th>' + growth.map(g => `<th>${g}</th>`).join('') + '</tr></thead><tbody>' +
       v.map((row, i) => `<tr><th scope="row">${wacc[i]}</th>` + row.map((n, j) =>
-        `<td class="${i === 2 && j === 2 ? 'base' : ''}" title="${wacc[i]} discount rate, ${growth[j]} growth: ${usd(n)}" ` +
+        `<td class="${i === 2 && j === 2 ? 'base' : ''}" title="${t('{0} discount rate, {1} growth: {2}', wacc[i], growth[j], usd(n))}" ` +
         `style="background:color-mix(in srgb, var(--series-1) ${shade(n)}%, var(--surface-1))">$${n.toFixed(0)}</td>`).join('') + '</tr>').join('') + '</tbody>';
   })();
 })();

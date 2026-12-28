@@ -1,0 +1,28 @@
+// Text of this page in the other languages: "English": ["Chinese", "Spanish"]. See assets/lang.js.
+addWords({
+  "Personal website of Sihan Liang: Bachelor of Computational and Applied Mathematics, Minor in Computer Science, Carnegie Mellon University. Pursuing finance and quantitative analysis.": ["Sihan Liang 的个人网站：卡内基梅隆大学计算与应用数学学士，辅修计算机科学，致力于金融与量化分析方向。", "Sitio web personal de Sihan Liang: licenciatura en Matemáticas Computacionales y Aplicadas, con especialización secundaria en Informática, Carnegie Mellon University. Orientado a las finanzas y el análisis cuantitativo."],
+  "Bachelor of Computational and Applied Mathematics": ["计算与应用数学学士", "Licenciatura en Matemáticas Computacionales y Aplicadas"],
+  "Minor in Computer Science": ["辅修计算机科学", "Especialización secundaria en Informática"],
+  "Carnegie Mellon University": ["卡内基梅隆大学", "Carnegie Mellon University"],
+  "I'm pursuing a career in finance and quantitative analysis. I build models to value companies, and bring machine learning and statistics experience from research on home energy use.": ["我的职业方向是金融与量化分析。我搭建模型为公司估值，也在家庭能耗研究中积累了机器学习和统计学经验。", "Busco desarrollar mi carrera en finanzas y análisis cuantitativo. Construyo modelos para valorar empresas y aporto experiencia en aprendizaje automático y estadística, adquirida investigando el consumo de energía en los hogares."],
+  "lianghonorlsh@gmail.com": ["lianghonorlsh@gmail.com", "lianghonorlsh@gmail.com"],
+  "LinkedIn": ["领英 LinkedIn", "LinkedIn"],
+  "View all projects": ["查看全部项目", "Ver todos los proyectos"],
+  "Featured projects": ["精选项目", "Proyectos destacados"],
+  "Bar chart: estimated value $227.33 per share, market price $339.01": ["条形图：每股估值 $227.33，市场价格 $339.01", "Gráfico de barras: valor estimado de $227.33 por acción, precio de mercado de $339.01"],
+  "Equity valuation": ["股票估值", "Valoración de acciones"],
+  "What is Home Depot worth?": ["家得宝值多少钱？", "¿Cuánto vale Home Depot?"],
+  "A ten-year cash flow model, built in Excel and rebuilt in Python, puts the shares well below their market price.": ["一个十年期现金流模型，先用 Excel 搭建，再用 Python 重建，得出的股价远低于市场价格。", "Un modelo de flujos de caja a diez años, creado en Excel y reconstruido en Python, sitúa la acción muy por debajo de su precio de mercado."],
+  "Scatter plot of predicted against actual yearly energy use for a sample of test homes, clustered along the line of perfect prediction": ["部分测试住宅年能耗预测值与实际值的散点图，数据点集中在完美预测线附近", "Gráfico de dispersión del consumo anual previsto frente al real en una muestra de viviendas de prueba, agrupadas en torno a la línea de predicción perfecta"],
+  "Predicted use": ["预测能耗", "Consumo previsto"],
+  "Actual use": ["实际能耗", "Consumo real"],
+  "Machine learning and statistics": ["机器学习与统计", "Aprendizaje automático y estadística"],
+  "Predicting home energy use": ["预测家庭能耗", "Predecir el consumo de energía en los hogares"],
+  "Seven kinds of machine learning model compared on 12,023 Arizona homes, and what drives their energy use.": ["在亚利桑那州 12,023 户住宅上比较七类机器学习模型，并分析影响能耗的因素。", "Siete tipos de modelos de aprendizaje automático comparados en 12,023 viviendas de Arizona, y qué determina su consumo de energía."],
+  "Illustration of an anonymous forum post above a list of topics ranked by activity": ["示意图：一篇匿名论坛帖子，下方是按活跃度排序的话题列表", "Ilustración de una publicación anónima en un foro sobre una lista de temas ordenados por actividad"],
+  "Hot topics": ["热门话题", "Temas populares"],
+  "Software engineering · Team project": ["软件工程 · 团队项目", "Ingeniería de software · Proyecto en equipo"],
+  "Extending the NodeBB forum": ["扩展 NodeBB 论坛", "Ampliación del foro NodeBB"],
+  "Anonymous posting, post forwarding, translation and hot-topic sorting for a large open-source forum.": ["为一个大型开源论坛增加匿名发帖、帖子转发、翻译和热门话题排序功能。", "Publicación anónima, reenvío de mensajes, traducción y orden por popularidad para un gran foro de código abierto."],
+  "© 2026 Sihan Liang": ["© 2026 Sihan Liang", "© 2026 Sihan Liang"]
+});

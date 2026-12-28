@@ -9,7 +9,7 @@
   // Dates are plain calendar days, so they are read and printed in UTC everywhere.
   const time = (iso) => Date.parse(iso + "T00:00:00Z");
   const day = (iso, options = { month: "short", day: "numeric", year: "numeric" }) =>
-    new Date(time(iso)).toLocaleDateString("en-US", { ...options, timeZone: "UTC" });
+    new Date(time(iso)).toLocaleDateString(LOCALE, { ...options, timeZone: "UTC" });
 
   let data;
   try {
@@ -17,13 +17,14 @@
     if (!response.ok) throw new Error(response.status);
     data = await response.json();
   } catch {
-    $("as-of").textContent = "The figures could not be loaded. Please reload the page.";
+    $("as-of").textContent = t("The figures could not be loaded. Please reload the page.");
     return;
   }
 
-  $("as-of").textContent = "Last updated " + new Date(data.as_of).toLocaleString("en-US", {
-    timeZone: "America/New_York", month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short",
-  }) + ".";
+  $("as-of").textContent = t("Last updated {0}.", new Date(data.as_of).toLocaleString(LOCALE, {
+    timeZone: "America/New_York", month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit",
+    timeZoneName: LANG === "en" ? "short" : undefined, // the translations name the time zone themselves
+  }));
 
   // ---------- Tables ----------
   function cell(row, label, content, className) {
@@ -36,7 +37,7 @@
   function nameCell(row, symbol, name) {
     const box = document.createElement("div");
     const strong = document.createElement("strong");
-    strong.textContent = name;
+    strong.textContent = t(name);
     const hint = document.createElement("span");
     hint.className = "hint";
     hint.textContent = symbol;
@@ -49,30 +50,30 @@
   for (const h of data.holdings) {
     const row = $("holding-rows").insertRow();
     nameCell(row, h.symbol, h.name);
-    cell(row, "Share of account", weight(h.weight));
-    cell(row, "Value", usd(h.value));
-    cell(row, "Price", usd(h.price));
-    cell(row, "Average cost", usd(h.average_cost));
-    cell(row, "Profit or loss", profitText(h), tone(h.profit));
+    cell(row, t("Share of account"), weight(h.weight));
+    cell(row, t("Value"), usd(h.value));
+    cell(row, t("Price"), usd(h.price));
+    cell(row, t("Average cost"), usd(h.average_cost));
+    cell(row, t("Profit or loss"), profitText(h), tone(h.profit));
   }
   const cash = $("holding-rows").insertRow();
-  nameCell(cash, "USD", "Cash");
-  cell(cash, "Share of account", weight(data.cash.weight));
-  cell(cash, "Value", usd(data.cash.value));
+  nameCell(cash, "USD", t("Cash"));
+  cell(cash, t("Share of account"), weight(data.cash.weight));
+  cell(cash, t("Value"), usd(data.cash.value));
   for (let i = 0; i < 3; i++) cell(cash, "", "");
 
-  for (const t of data.trades) {
+  for (const trade of data.trades) {
     const row = $("trade-rows").insertRow();
-    nameCell(row, t.symbol, t.name);
-    cell(row, "Date", day(t.date));
-    cell(row, "Trade", t.side === "SELL" ? "Sold" : "Bought");
-    cell(row, "Price", usd(t.price));
-    cell(row, "Amount", usd(t.amount));
-    if (t.side === "SELL") cell(row, "Profit or loss", profitText(t), tone(t.profit));
+    nameCell(row, trade.symbol, trade.name);
+    cell(row, t("Date"), day(trade.date));
+    cell(row, t("Trade"), trade.side === "SELL" ? t("Sold") : t("Bought"));
+    cell(row, t("Price"), usd(trade.price));
+    cell(row, t("Amount"), usd(trade.amount));
+    if (trade.side === "SELL") cell(row, t("Profit or loss"), profitText(trade), tone(trade.profit));
     else cell(row, "", "");
   }
   if (!data.trades.length) {
-    const td = cell($("trade-rows").insertRow(), "", "No trades in the past 30 days.");
+    const td = cell($("trade-rows").insertRow(), "", t("No trades in the past 30 days."));
     td.colSpan = 6;
   }
 
@@ -142,7 +143,7 @@
     $("result-main").className = "amount " + tone(end[unit]);
     $("result-other").textContent = format[other](end[other]);
     $("result-other").className = "other " + tone(end[other]);
-    $("result-range").textContent = `${day(points[0].date)} to ${day(end.date)}`;
+    $("result-range").textContent = t("{0} to {1}", day(points[0].date), day(end.date));
 
     const W = host.clientWidth, H = host.clientHeight, narrow = W < 520;
     const m = { t: 10, r: 10, b: 26, l: 52 };
@@ -154,7 +155,7 @@
     const x = (p) => m.l + (time(p.date) - t0) / (t1 - t0 || 1) * (W - m.l - m.r);
     const y = (v) => m.t + (top - v) / (top - bottom) * (H - m.t - m.b);
 
-    const label = `Profit and loss, ${day(points[0].date)} to ${day(end.date)}: ${signedUsd(end.usd)}, ${signedPct(end.pct)}. Use the arrow keys to read each day.`;
+    const label = t("Profit and loss, {0} to {1}: {2}, {3}. Use the arrow keys to read each day.", day(points[0].date), day(end.date), signedUsd(end.usd), signedPct(end.pct));
     host.replaceChildren();
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", tabindex: 0, "aria-label": label }, host);
     host.append(tip);

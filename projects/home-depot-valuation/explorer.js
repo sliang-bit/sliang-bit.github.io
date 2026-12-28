@@ -50,9 +50,9 @@
   const base = dcf(0, 0, 0);
   const avgGrowth = A.growth.slice(0, 10).reduce((a, b) => a + b) / 10;
   const usd = v => '$' + v.toFixed(2);
-  const bn = v => '$' + (v / 1000).toFixed(1) + 'B';
-  const shiftText = pts => Math.abs(pts) < 0.05 ? 'Same as my forecast'
-    : Math.abs(pts).toFixed(1) + (pts > 0 ? ' points above' : ' points below') + ' my forecast';
+  const bn = v => billions(v / 1000);
+  const shiftText = pts => Math.abs(pts) < 0.05 ? t('Same as my forecast')
+    : pts > 0 ? t('{0} points above my forecast', pts.toFixed(1)) : t('{0} points below my forecast', (-pts).toFixed(1));
 
   // Fixed scales, so bars can be compared while a slider moves.
   const VALUE_MAX = 640, FCF_MAX = 45000;
@@ -71,7 +71,7 @@
   let current = base;
   bars.forEach((col, i) => {
     col.addEventListener('pointerenter', () => {
-      tip.innerHTML = `<b>${bn(current.fcf[i])}</b>Fiscal ${2026 + i}<br>My forecast: ${bn(base.fcf[i])}`;
+      tip.innerHTML = `<b>${bn(current.fcf[i])}</b>${t('Fiscal {0}', 2026 + i)}<br>${t('My forecast')}: ${bn(base.fcf[i])}`;
       tip.classList.add('on');
       const x = col.offsetLeft + col.offsetWidth / 2 - tip.offsetWidth / 2;
       tip.style.left = Math.max(0, Math.min($('t-fcf').offsetWidth - tip.offsetWidth, x)) + 'px';
@@ -106,10 +106,10 @@
     const pct = (r.value / A.price - 1) * 100;
     $('t-value').textContent = usd(r.value);
     $('t-said').textContent = Math.abs(pct) < 0.5
-      ? 'That is about what the market pays, $339.01. These are roughly the assumptions behind the price.'
-      : `That is ${Math.abs(pct).toFixed(1)}% ${pct < 0 ? 'below' : 'above'} the $339.01 market price. ` + (pct < 0
-        ? `To close the gap, margins would have to be another ${gap.toFixed(1)} points higher every year.`
-        : `Margins could be ${(-gap).toFixed(1)} points lower every year and still support the price.`);
+      ? t('That is about what the market pays, $339.01. These are roughly the assumptions behind the price.')
+      : pct < 0
+        ? t('That is {0}% below the $339.01 market price. To close the gap, margins would have to be another {1} points higher every year.', (-pct).toFixed(1), gap.toFixed(1))
+        : t('That is {0}% above the $339.01 market price. Margins could be {1} points lower every year and still support the price.', pct.toFixed(1), (-gap).toFixed(1));
     $('b-value').style.width = width(r.value);
     $('n-value').textContent = usd(r.value);
 
