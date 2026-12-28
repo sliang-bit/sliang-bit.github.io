@@ -203,9 +203,9 @@
   }
   document.querySelectorAll('.choices button').forEach((b) => b.addEventListener('click', () => drawRun(b.dataset.run)));
 
-  const fees = RESULTS.fees;
-  $('fee-text').textContent = t('Spread over 999 stocks, a typical moving-average order is only {0}, so a $1 fee takes {1} of it. Without that fee, the strategy would have ended with {2} instead of {3}. A real account would trade differently.',
-    dollars(fees.medianOrder), percent(1 / fees.medianOrder, 1), dollars(fees.without), dollars(RESULTS.sma.months.strategy.at(-1)));
+  const fees = RESULTS.fees, hundreds = (v) => Math.round(v / 100) * 100;
+  $('fee-text').textContent = t('Spread over 999 stocks, a typical moving-average order is only {0}, so a $1 fee takes {1} of it. Without that fee, the strategy would have ended with about {2} instead of {3}. A real account would trade differently.',
+    dollars(fees.medianOrder), percent(1 / fees.medianOrder, 1), dollars(hundreds(fees.without)), dollars(hundreds(RESULTS.sma.months.strategy.at(-1))));
 
   drawDemo();
   drawRun('sma');
