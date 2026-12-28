@@ -21,7 +21,7 @@
     return;
   }
 
-  $("as-of").textContent = "Updated " + new Date(data.as_of).toLocaleString("en-US", {
+  $("as-of").textContent = "Last updated " + new Date(data.as_of).toLocaleString("en-US", {
     timeZone: "America/New_York", month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short",
   }) + ".";
 
