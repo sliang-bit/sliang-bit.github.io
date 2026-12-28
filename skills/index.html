@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skills | Sihan Liang</title>
+  <meta name="description" content="Finance, data and programming skills of Sihan Liang, each linked to the projects that use it.">
+  <link rel="stylesheet" href="../assets/style.css?v=11">
+  <script src="../assets/lang.js?v=2"></script>
+  <script src="words.js?v=1"></script>
+  <style>
+    .hero.list { padding-bottom: 8px; }
+    .skill-group { padding: 28px 0 12px; }
+    .skill-group:last-child { padding-bottom: 56px; }
+    .skill-group ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--text-primary); }
+    .skill-group li { display: grid; grid-template-columns: 250px 1fr 340px; gap: 6px 28px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .skill-group h3, .skill-group p { margin: 0; }
+    .skill-group p { color: var(--text-secondary); }
+    /* A project link takes its color from the project's theme class */
+    .used-in { grid-column: 3; display: flex; flex-wrap: wrap; gap: 8px; }
+    .used-in a { padding: 5px 12px; border-radius: 6px; background: var(--bar); color: var(--text-primary); font-size: 14px; font-weight: 600; text-decoration: none; }
+    .used-in a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .used-in a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    /* For a skill in progress, put <span class="learning">Learning now</span> after its name, inside the h3 */
+    .learning { display: inline-block; margin-left: 8px; padding: 2px 8px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font: 600 12px/1.5 system-ui, sans-serif; white-space: nowrap; vertical-align: 2px; }
+    @media (max-width: 900px) {
+      .skill-group li { grid-template-columns: 1fr; }
+      .used-in { grid-column: 1; margin-top: 4px; }
+      .used-in a { padding: 9px 14px; }
+    }
+  </style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Sihan Liang</a>
+    <script src="../assets/nav.js?v=4"></script>
+  </div>
+</header>
+<main>
+  <section class="hero list">
+    <div class="wrap">
+      <h1>Skills</h1>
+      <p class="lede">What I've learned, and the projects where I used it. Each project has its own color.</p>
+    </div>
+  </section>
+  <section class="skill-group">
+    <div class="wrap">
+      <h2>Finance</h2>
+      <ul>
+        <li>
+          <h3>Reading financial reports</h3>
+          <p>Broke down three years of annual reports from two airlines: income statement, balance sheet and cash flow.</p>
+          <div class="used-in">
+            <a class="t-flag" href="../projects/financial-statement-analysis/index.html">Delta vs. American</a>
+          </div>
+        </li>
+        <li>
+          <h3>Company valuation</h3>
+          <p>Built a ten-year discounted cash flow model, then checked it with scenarios, a reverse DCF and a comparison with Lowe's.</p>
+          <div class="used-in">
+            <a class="t-orange" href="../projects/home-depot-valuation/index.html">Home Depot valuation</a>
+          </div>
+        </li>
+        <li>
+          <h3>Ratio and credit analysis</h3>
+          <p>Compared profitability, debt and interest coverage, then decided whether to lend to each airline.</p>
+          <div class="used-in">
+            <a class="t-flag" href="../projects/financial-statement-analysis/index.html">Delta vs. American</a>
+          </div>
+        </li>
+        <li>
+          <h3>Excel modeling</h3>
+          <p>Built a workbook for each airline and a full valuation model for Home Depot.</p>
+          <div class="used-in">
+            <a class="t-flag" href="../projects/financial-statement-analysis/index.html">Delta vs. American</a>
+            <a class="t-orange" href="../projects/home-depot-valuation/index.html">Home Depot valuation</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <section class="skill-group">
+    <div class="wrap">
+      <h2>Data and statistics</h2>
+      <ul>
+        <li>
+          <h3>Machine learning</h3>
+          <p>Compared seven kinds of model on 12,023 homes, from linear regression to neural networks.</p>
+          <div class="used-in">
+            <a class="t-leaf" href="../projects/household-energy-modeling/index.html">Household energy</a>
+          </div>
+        </li>
+        <li>
+          <h3>Regression</h3>
+          <p>Used it to estimate a stock's beta, predict home energy use and train a trading opponent.</p>
+          <div class="used-in">
+            <a class="t-orange" href="../projects/home-depot-valuation/index.html">Home Depot valuation</a>
+            <a class="t-leaf" href="../projects/household-energy-modeling/index.html">Household energy</a>
+            <a class="t-teal" href="../projects/stock-trading-game/index.html">Stock trading game</a>
+          </div>
+        </li>
+        <li>
+          <h3>Backtesting</h3>
+          <p>Tested three trading opponents over 28,046 rounds, including years the trained one had never seen.</p>
+          <div class="used-in">
+            <a class="t-teal" href="../projects/stock-trading-game/index.html">Stock trading game</a>
+          </div>
+        </li>
+        <li>
+          <h3>Preparing data</h3>
+          <p>Narrowed 290 columns to 18 inputs, turned text into numbers and filtered outliers.</p>
+          <div class="used-in">
+            <a class="t-leaf" href="../projects/household-energy-modeling/index.html">Household energy</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <section class="skill-group">
+    <div class="wrap">
+      <h2>Programming</h2>
+      <ul>
+        <li>
+          <h3>Python</h3>
+          <p>Used for a valuation model, machine learning research and a trading game.</p>
+          <div class="used-in">
+            <a class="t-orange" href="../projects/home-depot-valuation/index.html">Home Depot valuation</a>
+            <a class="t-leaf" href="../projects/household-energy-modeling/index.html">Household energy</a>
+            <a class="t-teal" href="../projects/stock-trading-game/index.html">Stock trading game</a>
+          </div>
+        </li>
+        <li>
+          <h3>C</h3>
+          <p>Wrote a memory allocator for Carnegie Mellon's computer systems course.</p>
+          <div class="used-in">
+            <a class="t-rose" href="../projects/memory-allocator/index.html">Memory allocator</a>
+          </div>
+        </li>
+        <li>
+          <h3>JavaScript and Node.js</h3>
+          <p>Worked with a team to add features to a large open-source forum.</p>
+          <div class="used-in">
+            <a class="t-violet" href="../projects/campus-forum-features/index.html">Classroom forum</a>
+          </div>
+        </li>
+        <li>
+          <h3>C++</h3>
+        </li>
+        <li>
+          <h3>Arduino</h3>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="site"><div class="wrap">© 2026 Sihan Liang · <a href="../index.html">Home</a></div></footer>
+</body>
+</html>

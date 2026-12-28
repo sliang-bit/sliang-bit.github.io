@@ -93,6 +93,8 @@ function pageIn(code) {
       translate(document.documentElement);
     } finally {
       document.documentElement.classList.remove("translating");
+      // The stripe under the top bar shows on pages whose <html> has no class attribute, not even an empty one.
+      if (!document.documentElement.classList.length) document.documentElement.removeAttribute("class");
     }
   });
 })();
@@ -144,5 +146,6 @@ addWords({
   "Regression model": ["回归模型", "Modelo de regresión"],
   "Home": ["首页", "Inicio"],
   "Projects": ["项目", "Proyectos"],
+  "Skills": ["技能", "Habilidades"],
   "Portfolio": ["投资组合", "Portafolio"]
 });
