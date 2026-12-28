@@ -4,55 +4,58 @@
 
 :root {
   color-scheme: light;
-  --bg: #fffaf3;
   --surface-1: #ffffff;
-  --border: #f0dfcb;
-  --grid: #f3e8db;
-  --text-primary: #2e1f14;
-  --text-secondary: #6b574a;
+  --text-primary: #1f242c;
+  --text-secondary: #57606c;
   --on-accent: #ffffff;
-  --series-1: #257de0; /* chart colors: the same on every page, whatever its theme */
+  --paper: #ffffff;
+  --series-1: #257de0; /* chart colors; the airline theme swaps orange for red */
   --series-2: #f47230;
   --good-bg: #e6f4ea; --good-fg: #11642a;
   --bad-bg: #fdecec;  --bad-fg: #a3262a;
-  --peach: #ffeedb; --butter: #fff4cf; --blush: #ffe7df;
   --radius: 12px;
   --maxw: 1080px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Theme colors. Apricot is the default (home page, project list, Home Depot).
-   A project picks another one with a class on its <html> tag, and its card on the
-   home and projects pages takes the same class.
-     --bar      top bar            --tint    hero and highlighted sections
-     --bar-sub  "On this page" bar  --accent  buttons, links, step numbers */
-:root, .t-apricot { --bar: #ffc78f; --bar-sub: #ffe6cb; --tint: #ffeedb; --accent: #b4480f; }
-.t-coral     { --bar: #ffb9a9; --bar-sub: #ffdfd7; --tint: #ffebe5; --accent: #b0382c; }  /* airlines */
-.t-sun       { --bar: #ffd970; --bar-sub: #ffefc0; --tint: #fff6da; --accent: #8a5800; }  /* home energy */
-.t-raspberry { --bar: #f6bccd; --bar-sub: #fbe0e8; --tint: #fdeef2; --accent: #a02c5a; }  /* campus forum */
-.t-olive     { --bar: #d9dc93; --bar-sub: #eef0cb; --tint: #f7f7e0; --accent: #5e6413; }  /* trading game */
+/* Theme colors. A project picks a theme with a class on its <html> tag, and its card on
+   the home and projects pages takes the same class. Pages without a class are gray.
+     --bar      top bar                       --tint    opening section and highlighted sections
+     --bar-sub  "On this page" bar            --alt     second light color for cards
+     --accent   buttons, links, step numbers  --art     picture behind the opening section */
+:root      { --bar: #d9dee5; --bar-sub: #e9edf1; --tint: #f1f3f6; --alt: #e9edf2; --accent: #3b5173; --art: url("art/ribbons.svg"); }  /* home page and project list: gray */
+.t-orange  { --bar: #ffc78f; --bar-sub: #ffe6cb; --tint: #ffeedb; --alt: #fff4cf; --accent: #b4480f; --art: url("art/build.svg"); }  /* Home Depot */
+.t-flag    { --bar: #bcd3f5; --bar-sub: #fbdcdf; --tint: #eaf1fc; --alt: #fdeaec; --accent: #1f3f86; --art: url("art/flag.svg"); --series-2: #cf2f45; }  /* Delta vs. American: red and blue */
+.t-leaf    { --bar: #c4e5a8; --bar-sub: #e3f3d5; --tint: #f0f8e7; --alt: #fdf6d3; --accent: #39691f; --art: url("art/homes.svg"); }  /* household energy */
+.t-violet  { --bar: #d2c6f5; --bar-sub: #e9e3fb; --tint: #f4f0fd; --alt: #e8f0fd; --accent: #5b3ba8; --art: url("art/talk.svg"); }  /* campus forum */
+.t-teal    { --bar: #a5dcdd; --bar-sub: #d5eff0; --tint: #e8f7f7; --alt: #eef1f3; --accent: #0e6468; --art: url("art/candles.svg"); }  /* trading game */
+
+/* Shades worked out from the theme */
+:root, .t-orange, .t-flag, .t-leaf, .t-violet, .t-teal {
+  --bg: color-mix(in srgb, var(--tint) 30%, var(--paper));
+  --border: color-mix(in srgb, var(--bar) 60%, var(--paper));
+  --grid: color-mix(in srgb, var(--bar) 32%, var(--paper));
+}
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #1a1410;
-    --surface-1: #231b16;
-    --border: #43342a;
-    --grid: #3a2d24;
-    --text-primary: #f8ede3;
-    --text-secondary: #c2ab9a;
-    --on-accent: #2a1405;
+    --surface-1: #1b1e23;
+    --text-primary: #eff1f4;
+    --text-secondary: #aab2bd;
+    --on-accent: #14181e;
+    --paper: #131518;
     --series-1: #338ced;
     --series-2: #e76624;
     --good-bg: #13301c; --good-fg: #7fd99a;
     --bad-bg: #3a1617;  --bad-fg: #f39a9b;
-    --peach: #2e2016; --butter: #302813; --blush: #33201a;
   }
-  :root, .t-apricot { --bar: #6b3713; --bar-sub: #40260f; --tint: #2e2016; --accent: #ff9d5c; }
-  .t-coral     { --bar: #6e2c22; --bar-sub: #431f18; --tint: #331e19; --accent: #ff9684; }
-  .t-sun       { --bar: #604407; --bar-sub: #3b2c0b; --tint: #2d2411; --accent: #f3bf45; }
-  .t-raspberry { --bar: #66273f; --bar-sub: #3f1c2a; --tint: #301b23; --accent: #f493b3; }
-  .t-olive     { --bar: #474b14; --bar-sub: #2f3112; --tint: #262714; --accent: #c6cc62; }
+  :root      { --bar: #343d49; --bar-sub: #282f38; --tint: #20262e; --alt: #262d36; --accent: #a9c1e6; }
+  .t-orange  { --bar: #6b3713; --bar-sub: #40260f; --tint: #2e2016; --alt: #302813; --accent: #ff9d5c; }
+  .t-flag    { --bar: #223a6b; --bar-sub: #46232a; --tint: #1b2438; --alt: #33202a; --accent: #9dbcf5; --series-2: #ee5a6c; }
+  .t-leaf    { --bar: #35531f; --bar-sub: #263a19; --tint: #1e2b16; --alt: #2f2b14; --accent: #a9d884; }
+  .t-violet  { --bar: #43337a; --bar-sub: #2e2650; --tint: #252037; --alt: #1f2740; --accent: #c3b0fb; }
+  .t-teal    { --bar: #175053; --bar-sub: #143a3c; --tint: #14292b; --alt: #22292d; --accent: #74cfd2; }
 }
 
 * { box-sizing: border-box; }
@@ -70,13 +73,21 @@ nav.main a { flex: none; display: flex; align-items: center; padding: 0 14px; bo
 nav.main a:hover { background: color-mix(in srgb, var(--surface-1) 35%, transparent); }
 nav.main a[aria-current] { border-bottom-color: var(--accent); }
 nav.main a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* Home and project list: a stripe with one color per project */
+html:not([class]) header.site::after { content: ""; display: block; height: 5px; background: linear-gradient(to right, #ffb26b 20%, #7da7ea 20% 40%, #9fd077 40% 60%, #b19cee 60% 80%, #6cc5c8 80%); }
 nav.sections { background: var(--bar-sub); }
 nav.sections .wrap { display: flex; gap: 24px; height: 40px; align-items: center; }
 nav.sections a { text-decoration: none; color: var(--text-primary); font-size: 14px; }
 nav.sections a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-.hero { background: var(--tint); padding: 56px 0 44px; }
+.hero { padding: 56px 0 44px; }
+.hero, .intro { position: relative; isolation: isolate; background: var(--tint); }
+.hero::before, .intro::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--art) right bottom / cover no-repeat; }
+.t-teal .hero::before { background-position: right top; background-size: auto 470px; } /* tall section with a screenshot */
+@media (max-width: 760px) { .hero::before, .intro::before { opacity: .55; } }
+@media (prefers-color-scheme: dark) { .hero::before, .intro::before { opacity: .1; } }
 .hero.list { background: none; }
+.hero.list::before { content: none; }
 .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--text-secondary); font-weight: 600; }
 h1, h2, h3 { font-family: "Zilla Slab", Rockwell, Georgia, serif; font-weight: 600; }
 h1 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.08; margin: 8px 0 16px; text-wrap: balance; }
@@ -100,9 +111,9 @@ section.block > .wrap > p.sub { color: var(--text-secondary); margin: 0 0 20px; 
 .grid.cols-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
 .card p { margin: 0; color: var(--text-secondary); font-size: 15px; }
-.tint-1 { background: var(--peach); }
-.tint-2 { background: var(--butter); }
-.tint-3 { background: var(--blush); }
+.tint-1 { background: var(--tint); }
+.tint-2 { background: var(--alt); }
+.tint-3 { background: var(--bar-sub); }
 
 /* Stat tiles */
 .stat .label { font-size: 13px; color: var(--text-secondary); }
@@ -166,7 +177,7 @@ footer.site { padding: 32px 0 48px; color: var(--text-secondary); font-size: 13p
 @media (max-width: 600px) { nav.sections { display: none; } html { scroll-padding-top: 64px; } }
 
 /* Home page: intro, button to all projects, three featured projects */
-.intro { background: var(--tint); padding: clamp(40px, 7vh, 76px) 0 clamp(36px, 6vh, 64px); }
+.intro { padding: clamp(40px, 7vh, 76px) 0 clamp(36px, 6vh, 64px); }
 .intro .wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px 56px; align-items: end; }
 .intro h1 { font-size: clamp(44px, 7vw, 76px); letter-spacing: -.02em; line-height: 1.05; margin: 0 0 18px; }
 .intro p { font-size: 18px; color: var(--text-secondary); margin: 0; }
