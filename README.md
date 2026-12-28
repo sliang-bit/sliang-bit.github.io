@@ -4,7 +4,7 @@ Source of <https://sliang-bit.github.io>, a plain HTML, CSS and JavaScript site.
 
 | Folder | What's inside |
 | --- | --- |
-| `index.html`, `assets/`, `projects/`, `portfolio/` | The website |
+| `index.html`, `assets/`, `projects/`, `skills/`, `portfolio/` | The website |
 | `assets/lang.js`, `words.js` files | Chinese and Spanish translations, and the code that swaps them in |
 | `tools/check_translations.py` | Lists text that has no translation yet |
 | `tools/update_portfolio.py` | Writes `portfolio/data.json`, the figures on the portfolio page, from Interactive Brokers data |

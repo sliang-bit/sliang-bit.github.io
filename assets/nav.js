@@ -5,6 +5,7 @@
 const NAV_ENTRIES = [
   ["Home", "index.html"],
   ["Projects", "projects/index.html"],
+  ["Skills", "skills/index.html"],
   ["Portfolio", "portfolio/index.html"],
 ];
 
