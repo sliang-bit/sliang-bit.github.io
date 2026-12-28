@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="t-sun">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Statistical Modeling of Household Energy | Sihan Liang</title>
   <meta name="description" content="Machine learning models that predict cooling and total energy use for 12,023 Arizona homes in NREL's ResStock dataset. Research at Carnegie Mellon University.">
-  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/style.css?v=5">
   <style>
     .sw-cooling { background: var(--series-1); }
     .sw-total { background: var(--series-2); }
@@ -96,15 +96,15 @@
       </div>
 
       <div class="grid cols-3" style="margin-top:16px">
-        <div class="card">
+        <div class="card tint-1">
           <h3>The building sets the cooling bill</h3>
           <p>Building type, cooling system and floor area carry 61% of the cooling model's importance. What the home is matters far more than who lives in it.</p>
         </div>
-        <div class="card">
+        <div class="card tint-2">
           <h3>Total energy has no single driver</h3>
           <p>Floor area leads with only 11%, followed closely by the number of occupants, the age of the home and the thermostat settings. Total use is the sum of many small habits and features.</p>
         </div>
-        <div class="card">
+        <div class="card tint-3">
           <h3>Boosted trees win, but not by much</h3>
           <p>Gradient boosting beat linear regression by 7 to 9 points of R² on both targets, because decision trees can capture how features combine instead of adding up separate effects.</p>
         </div>
@@ -112,7 +112,7 @@
     </div>
   </section>
 
-  <section class="block" id="data">
+  <section class="block band" id="data">
     <div class="wrap">
       <h2>The data</h2>
       <p class="sub">The source is NREL's ResStock, a dataset of representative U.S. homes whose energy use is computed by physics-based simulation. This project uses the Arizona homes, where cooling is about a third of all household energy.</p>
@@ -188,7 +188,7 @@
     </div>
   </section>
 
-  <section class="block" id="drivers">
+  <section class="block band" id="drivers">
     <div class="wrap">
       <h2>What drives energy use</h2>
       <p class="sub">Feature importance measures how much each input contributes to a model's decisions. The shares for all 18 inputs add up to 100%; the top eight are shown.</p>
@@ -270,7 +270,7 @@
     </div>
   </section>
 
-  <section class="block" id="limits">
+  <section class="block band" id="limits">
     <div class="wrap">
       <h2>Limits and next steps</h2>
       <div class="grid cols-3">

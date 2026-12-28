@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="t-raspberry">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Extending the NodeBB Forum for the Classroom | Sihan Liang</title>
   <meta name="description" content="A Carnegie Mellon software engineering team project that added anonymous posting, post forwarding, hot-topic sorting and translation to the open-source NodeBB forum.">
-  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/style.css?v=5">
   <style>
     .demo-label { font-size: 12px; color: var(--text-secondary); margin: 16px 0 6px; }
     .mock { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: var(--bg); font-size: 14px; }
     .mock .head { display: flex; align-items: center; gap: 10px; font-weight: 600; }
     .mock .avatar { width: 30px; height: 30px; border-radius: 50%; background: #6c757d; color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; flex: none; }
-    .mock .avatar.named { background: #1f6cc4; }
+    .mock .avatar.named { background: var(--accent); color: var(--on-accent); }
     .mock p, .mock blockquote { margin: 10px 0 0; font-size: 14px; color: var(--text-primary); }
     .mock blockquote { border-left: 3px solid var(--border); padding-left: 12px; color: var(--text-secondary); }
     .mock .btn, .sorts .btn { cursor: pointer; font-family: inherit; }
     .mock .btn { margin-top: 12px; padding: 6px 12px; font-size: 13px; }
     .sorts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .sorts .btn[aria-pressed="true"] { background: #1f6cc4; border-color: #1f6cc4; color: #fff; }
+    .sorts .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
     .vote { font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); padding: 3px 9px; white-space: nowrap; }
     .bar { display: inline-block; height: 8px; border-radius: 4px; background: var(--series-1); margin-right: 8px; vertical-align: middle; }
     #topics th:last-child, #topics td:last-child { text-align: left; white-space: nowrap; min-width: 190px; }
@@ -127,7 +127,7 @@
     </div>
   </section>
 
-  <section class="block" id="hot">
+  <section class="block band" id="hot">
     <div class="wrap">
       <h2>Try the hot-topic sort</h2>
       <p class="sub">Change the order, or upvote a topic and watch it move. The topics are made up. The scoring uses our formula, rewritten for this page.</p>
@@ -182,7 +182,7 @@
     </div>
   </section>
 
-  <section class="block" id="credits">
+  <section class="block band" id="credits">
     <div class="wrap">
       <h2>Credits and what is shown here</h2>
       <div class="grid cols-3">
