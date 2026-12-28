@@ -47,6 +47,6 @@ addWords({
   "Robotics": ["机器人", "Robótica"],
   "Arduino": ["Arduino", "Arduino"],
   "Learned in a robotics course (16-235) at Carnegie Mellon.": ["在卡内基梅隆大学的机器人课程（16-235）中学习。", "Lo aprendí en un curso de robótica (16-235) de Carnegie Mellon."],
-  "CAD": ["CAD", "CAD"],
+  "CAD (Onshape)": ["CAD（Onshape）", "CAD (Onshape)"],
   "Learned in the same robotics course (16-235).": ["在同一门机器人课程（16-235）中学习。", "Lo aprendí en el mismo curso de robótica (16-235)."]
 });
