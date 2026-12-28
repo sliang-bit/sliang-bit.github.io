@@ -32,19 +32,34 @@
 .mark.up { border-bottom: 10px solid var(--buy); border-top: 0; }
 .mark.down { border-top: 10px solid var(--sell); border-bottom: 0; }
 
-.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
 .choices button { font: inherit; text-align: left; padding: 14px 18px; border: 2px solid var(--border); border-radius: var(--radius); background: var(--surface-1); color: var(--text-secondary); font-size: 15px; cursor: pointer; }
 .choices strong { display: block; color: var(--text-primary); font-size: 17px; }
 .choices button:hover { border-color: var(--accent); }
 .choices [aria-pressed="true"] { border-color: var(--accent); background: var(--tint); }
 .choices button:focus-visible, .try button:focus-visible { outline: 3px solid var(--text-primary); outline-offset: 2px; }
-.results { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.results { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .reading { max-width: 760px; margin: 18px 0 0; font-size: 17px; }
 
-.plan { margin: 12px 0 0; padding-left: 20px; color: var(--text-secondary); }
+.card .plan { margin: 12px 0 0; padding-left: 20px; color: var(--text-secondary); }
 .plan li { margin-bottom: 12px; }
 .plan strong { color: var(--text-primary); }
-.ideas { padding: 22px 24px; border: 2px dashed var(--bar); border-radius: var(--radius); align-self: start; }
-.ideas p { margin: 8px 0 0; color: var(--text-secondary); }
+.verdicts { margin-top: 28px; }
+.verdicts table { margin-top: 12px; }
+figure { margin: 0; }
+figcaption { margin-top: 8px; font-size: 13px; color: var(--text-secondary); }
+.learning { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 44px; margin-top: 32px; }
+.learning p { margin: 0 0 14px; color: var(--text-secondary); }
+.walk { display: grid; grid-template-columns: 86px 1fr; gap: 8px 12px; margin: 10px 0 0; font-size: 15px; }
+.walk dt { font-weight: 600; }
+.walk dd { margin: 0; color: var(--text-secondary); }
+.box { width: 14px; height: 12px; border-radius: 3px; }
+.box.learn { background: var(--bar); }
+.box.predict { background: var(--series-1); }
+.inputs { margin: 0; }
+.inputs dt { font-weight: 600; }
+.inputs dd { margin: 0 0 14px; color: var(--text-secondary); }
 .fineprint { max-width: 760px; margin: 32px 0 0; font-size: 13px; color: var(--text-secondary); }
-@media (max-width: 860px) { .system, .try, .results, .choices { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .system, .try, .results, .learning { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .choices { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .results th, .results td { padding: 9px 5px; font-size: 13px; } .results thead th { font-size: 11px; letter-spacing: 0; } .results td .hint { display: none; } .walk { grid-template-columns: 1fr; gap: 2px; } .walk dd { margin-bottom: 8px; } }

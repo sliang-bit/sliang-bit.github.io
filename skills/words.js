@@ -17,7 +17,7 @@ addWords({
   "Built a workbook for each airline and a full valuation model for Home Depot.": ["为每家航空公司制作一份工作簿，并为家得宝搭建完整的估值模型。", "Creé un libro para cada aerolínea y un modelo de valoración completo para Home Depot."],
   "Data and statistics": ["数据与统计", "Datos y estadística"],
   "Machine learning": ["机器学习", "Aprendizaje automático"],
-  "Compared seven kinds of model on 12,023 homes, from linear regression to neural networks.": ["在 12,023 户住宅的数据上比较七类模型，从线性回归到神经网络。", "Comparé siete tipos de modelos en 12,023 viviendas, desde la regresión lineal hasta las redes neuronales."],
+  "Compared seven kinds of model on 12,023 homes, from linear regression to neural networks. Now training two models to rank stocks.": ["在 12,023 户住宅的数据上比较七类模型，从线性回归到神经网络。现在正在训练两个模型给股票排名。", "Comparé siete tipos de modelos en 12,023 viviendas, desde la regresión lineal hasta las redes neuronales. Ahora entreno dos modelos para clasificar acciones."],
   "Household energy": ["家庭能耗", "Energía en los hogares"],
   "Regression": ["回归分析", "Regresión"],
   "Used it to estimate a stock's beta, predict home energy use and train a trading opponent.": ["用于估计股票的 beta、预测家庭能耗，以及训练交易游戏中的对手。", "La usé para estimar la beta de una acción, predecir el consumo de los hogares y entrenar a un rival bursátil."],
