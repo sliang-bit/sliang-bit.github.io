@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" class="t-coral">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trading Strategy Backtester | Sihan Liang</title>
+  <meta name="description" content="A work in progress: a Python backtester that replays daily prices of about 1,000 stocks, with two trading strategies tested so far and an honest look at what the results leave out.">
+  <link rel="stylesheet" href="../../assets/style.css?v=12">
+  <link rel="stylesheet" href="backtester.css?v=1">
+  <script src="../../assets/lang.js?v=3"></script>
+  <script src="words.js?v=1"></script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">Sihan Liang</a>
+    <script src="../../assets/nav.js?v=4"></script>
+  </div>
+  <nav class="sections" aria-label="On this page">
+    <div class="wrap">
+      <a href="#system">The system</a>
+      <a href="#try">Try it</a>
+      <a href="#results">Results</a>
+      <a href="#limits">What to doubt</a>
+      <a href="#next">What's next</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Project · Quantitative trading · 2026</div>
+      <h1>Building a backtester for trading strategies</h1>
+      <p class="lede">
+        A backtest replays history to ask how a trading rule would have done. It is easy to get a beautiful answer that is wrong,
+        so I am building a system of my own where every trade can be checked by hand. It runs two strategies so far.
+      </p>
+      <p class="progress-note"><strong>Work in progress.</strong> This is the first version, from December 2026. I plan to make it more detailed and more precise.</p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">pandas</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">Backtesting</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="system">
+    <div class="wrap">
+      <h2>What the system does today</h2>
+      <p class="sub">It reads daily prices for 999 stocks listed on the NYSE and Nasdaq, simulates a portfolio day by day, and compares each strategy with simply buying the same stocks and holding them.</p>
+      <div class="system">
+        <a href="files/dashboard.png" target="_blank" rel="noopener"><img class="cover" src="files/dashboard.png" alt="The backtester's dashboard: settings on the left, and on the right the return, Sharpe ratio, worst drawdown and portfolio value of a test on four stocks"></a>
+        <ol class="steps">
+          <li><strong>Decide at the close.</strong> The strategy sees prices up to that day's close, and nothing later.</li>
+          <li><strong>Trade at the next open.</strong> No trade uses a price that was already gone when the decision was made.</li>
+          <li><strong>Pay for it.</strong> Every order costs $1 and is filled 0.05% worse than the opening price.</li>
+          <li><strong>Check for cheating.</strong> Each run is repeated with the future hidden at three dates. If a past decision changes, the result is marked as not valid.</li>
+          <li><strong>Explain every trade.</strong> The dashboard shows why each order happened and the arithmetic behind its profit.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block band" id="try">
+    <div class="wrap">
+      <h2>Try the first strategy yourself</h2>
+      <p class="sub">The same trading rules, running in your browser on made-up prices. The strategy owns the stock while its fast average is above its slow average.</p>
+      <div class="card try">
+        <div class="knobs">
+          <div class="knob">
+            <div class="top"><label for="k-fast">Fast average</label><output id="o-fast" for="k-fast"></output></div>
+            <input type="range" id="k-fast" min="5" max="60" step="5" value="20">
+          </div>
+          <div class="knob">
+            <div class="top"><label for="k-slow">Slow average</label><output id="o-slow" for="k-slow"></output></div>
+            <input type="range" id="k-slow" min="70" max="200" step="10" value="100">
+          </div>
+          <div class="knob">
+            <div class="top"><label for="k-cost">Cost of each trade</label><output id="o-cost" for="k-cost"></output></div>
+            <input type="range" id="k-cost" min="0" max="1" step="0.05" value="0.05">
+          </div>
+          <button type="button" class="btn primary" id="again">New made-up prices</button>
+        </div>
+        <div>
+          <div class="outcome">
+            <div><span>This strategy</span><b id="r-strategy"></b></div>
+            <div><span>Buy and hold</span><b id="r-hold"></b></div>
+            <div><span>Orders</span><b id="r-orders"></b></div>
+          </div>
+          <div class="legend">
+            <span><i class="key k-price"></i>Price</span>
+            <span><i class="key k-fast"></i>Fast average</span>
+            <span><i class="key k-slow"></i>Slow average</span>
+            <span><i class="mark up"></i>Buy</span>
+            <span><i class="mark down"></i>Sell</span>
+          </div>
+          <div class="chart" id="c-demo"></div>
+        </div>
+        <p class="luck" id="luck" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="results">
+    <div class="wrap">
+      <h2>Two strategies on real prices</h2>
+      <p class="sub">Both start with $100,000 on January 2, 2015 and run to December 2, 2026, with the textbook settings. I have not searched for better settings yet.</p>
+      <div class="choices" role="group" aria-label="Strategy">
+        <button type="button" data-run="sma" aria-pressed="true"><strong>Moving-average crossover</strong><span>Own a stock while its 50-day average price is above its 200-day average.</span></button>
+        <button type="button" data-run="momentum" aria-pressed="false"><strong>Monthly momentum</strong><span>Each month, own the 50 stocks that rose most over the past year, leaving out the latest month.</span></button>
+      </div>
+      <div class="results">
+        <div class="card chart-card">
+          <h3 id="run-title"></h3>
+          <div class="note">Value of $100,000 at the end of each month. Equal steps up the chart are equal percentage gains.</div>
+          <div class="legend"><span><i class="key k-fast"></i>Strategy</span><span><i class="key k-hold"></i>Buy and hold</span></div>
+          <div class="chart" id="c-equity"></div>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th></th><th>Strategy</th><th>Buy and hold</th></tr></thead>
+            <tbody id="run-stats"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="reading" id="run-reading"></p>
+    </div>
+  </section>
+
+  <section class="block band" id="limits">
+    <div class="wrap">
+      <h2>Why I don't trust these returns yet</h2>
+      <p class="sub">The engine follows its rules correctly. The bigger problems are in what it is given.</p>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>The stock list knows the future</h3>
+          <p>The list is the largest companies of December 2026, so companies that failed or shrank since 2015 are missing. This lifts every result here. It probably helps momentum most, because the list is full of stocks that kept rising.</p>
+        </div>
+        <div class="card">
+          <h3>Small trades, fixed fees</h3>
+          <p id="fee-text"></p>
+        </div>
+        <div class="card">
+          <h3>One path, one setting</h3>
+          <p>Each strategy has been run on this list with one group of settings, over one stretch of mostly rising history. The system can tune settings on older data and test them once on newer data, but that test has not been run yet.</p>
+        </div>
+        <div class="card">
+          <h3>Costs still left out</h3>
+          <p>There are no taxes and no interest on idle cash, and an order never moves the price, however large it is.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="next">
+    <div class="wrap">
+      <h2>Where this is going</h2>
+      <div class="grid cols-2">
+        <div>
+          <h3>The system</h3>
+          <ul class="plan">
+            <li><strong>Use the stock list as it was.</strong> Rank only the companies that were in the group on each past date, including those that later disappeared.</li>
+            <li><strong>Run the test on unseen years.</strong> Choose settings on 2013 to 2019, then try the winner once on 2020 onward.</li>
+            <li><strong>Add what is missing.</strong> Short selling, borrowing, interest on cash, taxes and prices within the day.</li>
+          </ul>
+        </div>
+        <div class="ideas">
+          <h3>Strategy ideas</h3>
+          <p>The two strategies above are textbook rules, used to test the system. The ideas I want to test next will be written up here.</p>
+        </div>
+      </div>
+      <p class="fineprint">Price data: Tiingo, licensed for personal use, so prices and the data files are not shared here. The stock list was built from Nasdaq's public stock screener on December 3, 2026. The results are simulated, not from real trades. This page describes a personal project. It is not investment advice or a recommendation to buy or sell any security. Past performance, simulated or real, does not guarantee future results.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">© 2026 Sihan Liang · <a href="../index.html">Back to all projects</a></div></footer>
+<script src="results.js?v=1"></script>
+<script src="backtester.js?v=1"></script>
+</body>
+</html>
