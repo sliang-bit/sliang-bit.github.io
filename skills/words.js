@@ -1,7 +1,7 @@
 // Text of this page in the other languages: "English": ["Chinese", "Spanish"]. See assets/lang.js.
 addWords({
   "Skills | Sihan Liang": ["技能 | Sihan Liang", "Habilidades | Sihan Liang"],
-  "Finance, data and programming skills of Sihan Liang, with the projects and courses behind them.": ["Sihan Liang 的金融、数据与编程技能，以及背后的项目和课程。", "Habilidades de Sihan Liang en finanzas, datos y programación, con los proyectos y cursos que las respaldan."],
+  "Finance, data, programming and robotics skills of Sihan Liang, with the projects and courses behind them.": ["Sihan Liang 的金融、数据、编程与机器人技能，以及背后的项目和课程。", "Habilidades de Sihan Liang en finanzas, datos, programación y robótica, con los proyectos y cursos que las respaldan."],
   "What I've learned and what I'm learning, with the projects and courses behind it. Each project has its own color.": ["我学到的和正在学习的技能，以及背后的项目和课程。每个项目都有自己的颜色。", "Lo que he aprendido y lo que estoy aprendiendo, con los proyectos y cursos que lo respaldan. Cada proyecto tiene su color."],
   "Learning now": ["正在学习", "Aprendiendo ahora"],
   "Finance": ["金融", "Finanzas"],
@@ -39,11 +39,14 @@ addWords({
   "Learned in a statistics course (36-225) at Carnegie Mellon.": ["在卡内基梅隆大学的统计学课程（36-225）中学习。", "Lo aprendí en un curso de estadística (36-225) de Carnegie Mellon."],
   "Standard ML": ["Standard ML", "Standard ML"],
   "Used for functional programming in two Carnegie Mellon courses (15-150 and 15-210).": ["在卡内基梅隆大学的两门课程（15-150 和 15-210）中用于函数式编程。", "Lo usé para programación funcional en dos cursos de Carnegie Mellon (15-150 y 15-210)."],
-  "Arduino": ["Arduino", "Arduino"],
-  "Learned in a robotics course (16-235) at Carnegie Mellon.": ["在卡内基梅隆大学的机器人课程（16-235）中学习。", "Lo aprendí en un curso de robótica (16-235) de Carnegie Mellon."],
   "MySQL and databases": ["MySQL 与数据库", "MySQL y bases de datos"],
   "Studying database systems (15-445) at Carnegie Mellon.": ["正在卡内基梅隆大学学习数据库系统课程（15-445）。", "Estudio sistemas de bases de datos (15-445) en Carnegie Mellon."],
   "LaTeX": ["LaTeX", "LaTeX"],
   "Used throughout my courses, including machine learning.": ["用于我的各门课程，包括机器学习。", "Lo uso en todos mis cursos, incluido el de aprendizaje automático."],
-  "C++, Shell": ["C++、Shell", "C++, Shell"]
+  "C++, Shell": ["C++、Shell", "C++, Shell"],
+  "Robotics": ["机器人", "Robótica"],
+  "Arduino": ["Arduino", "Arduino"],
+  "Learned in a robotics course (16-235) at Carnegie Mellon.": ["在卡内基梅隆大学的机器人课程（16-235）中学习。", "Lo aprendí en un curso de robótica (16-235) de Carnegie Mellon."],
+  "CAD": ["CAD", "CAD"],
+  "Learned in the same robotics course (16-235).": ["在同一门机器人课程（16-235）中学习。", "Lo aprendí en el mismo curso de robótica (16-235)."]
 });
