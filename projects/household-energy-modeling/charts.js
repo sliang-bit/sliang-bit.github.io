@@ -1,8 +1,8 @@
 // Small dependency-free SVG charts for the project page.
 (function () {
   const NS = 'http://www.w3.org/2000/svg';
-  const COOLING = { name: 'Cooling', color: 'var(--series-1)' };
-  const TOTAL = { name: 'Total', color: 'var(--series-2)' };
+  const COOLING = { name: t('Cooling'), color: 'var(--series-1)' };
+  const TOTAL = { name: t('Total'), color: 'var(--series-2)' };
 
   function el(tag, attrs, parent) {
     const n = document.createElementNS(NS, tag);
@@ -16,7 +16,7 @@
     return t;
   }
   function svgIn(host, W, H) {
-    return el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': host.parentNode.querySelector('h3').textContent }, host);
+    return el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t(host.parentNode.querySelector('h3').textContent) }, host);
   }
   // Bar anchored to x0 with the far end rounded; works in both directions.
   function hbarPath(x0, x1, y, h, r) {
@@ -45,7 +45,7 @@
   function tableView(host, catLabel, cats, series, fmt) {
     const d = document.createElement('details');
     d.className = 'table-view';
-    d.innerHTML = `<summary>Show as table</summary><div class="table-wrap"><table><thead><tr><th>${catLabel}</th>` +
+    d.innerHTML = `<summary>${t('Show as table')}</summary><div class="table-wrap"><table><thead><tr><th>${catLabel}</th>` +
       series.map(s => `<th>${s.name}</th>`).join('') + '</tr></thead><tbody>' +
       cats.map((c, i) => `<tr><td>${c}</td>` + series.map(s => `<td>${fmt(s.values[i])}</td>`).join('') + '</tr>').join('') +
       '</tbody></table></div>';
@@ -90,14 +90,14 @@
     const svg = svgIn(host, W, H);
     const x = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r);
     const y = v => H - m.b - (v - lo) / (hi - lo) * (H - m.t - m.b);
-    const k = v => v === 0 ? '0' : (v < 0 ? '−' : '') + Math.abs(v) / 1000 + 'k';
-    for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) {
-      el('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: 'gridline' }, svg);
-      text(svg, m.l - 6, y(t) + 4, k(t), { 'text-anchor': 'end' });
-      text(svg, x(t), H - m.b + 16, k(t), { 'text-anchor': 'middle' });
+    const k = v => v === 0 ? '0' : (v < 0 ? '−' : '') + (LANG === 'zh' ? Math.abs(v) / 10000 + '万' : Math.abs(v) / 1000 + 'k');
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+      el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'gridline' }, svg);
+      text(svg, m.l - 6, y(v) + 4, k(v), { 'text-anchor': 'end' });
+      text(svg, x(v), H - m.b + 16, k(v), { 'text-anchor': 'middle' });
     }
-    text(svg, (m.l + W - m.r) / 2, H - 6, 'Actual kWh per year', { 'text-anchor': 'middle' });
-    text(svg, 12, (m.t + H - m.b) / 2, 'Predicted kWh per year', { 'text-anchor': 'middle', transform: `rotate(-90 12 ${(m.t + H - m.b) / 2})` });
+    text(svg, (m.l + W - m.r) / 2, H - 6, t('Actual kWh per year'), { 'text-anchor': 'middle' });
+    text(svg, 12, (m.t + H - m.b) / 2, t('Predicted kWh per year'), { 'text-anchor': 'middle', transform: `rotate(-90 12 ${(m.t + H - m.b) / 2})` });
     // Dots are zero-length round strokes, split over a few translucent paths so dense areas look darker.
     const LAYERS = 12;
     for (let l = 0; l < LAYERS; l++) {
@@ -107,8 +107,8 @@
       }, svg);
     }
     el('line', { x1: x(lo), y1: y(lo), x2: x(hi), y2: y(hi), stroke: 'var(--text-primary)', 'stroke-width': 1.5 }, svg);
-    text(svg, x(hi) - 74, y(hi) + 20, 'Perfect', { class: 'val', 'text-anchor': 'middle' });
-    text(svg, x(hi) - 74, y(hi) + 34, 'prediction', { class: 'val', 'text-anchor': 'middle' });
+    text(svg, x(hi) - 74, y(hi) + 20, t('Perfect'), { class: 'val', 'text-anchor': 'middle' });
+    text(svg, x(hi) - 74, y(hi) + 34, t('prediction'), { class: 'val', 'text-anchor': 'middle' });
     const ring = el('circle', { r: 5, fill: color, stroke: 'var(--surface-1)', 'stroke-width': 2, visibility: 'hidden' }, svg);
     const tip = makeTooltip(host);
     const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent' }, svg);
@@ -120,7 +120,7 @@
       points.forEach(q => { const d = (x(q[0]) - p.x) ** 2 + (y(q[1]) - p.y) ** 2; if (d < bd) { bd = d; best = q; } });
       if (!best) return hide();
       ring.setAttribute('cx', x(best[0])); ring.setAttribute('cy', y(best[1])); ring.setAttribute('visibility', 'visible');
-      tip.show(`<b>One test home</b><div class="row">Actual: ${kwh(best[0])} kWh</div><div class="row">Predicted: ${kwh(best[1])} kWh</div>`, e);
+      tip.show(`<b>${t('One test home')}</b><div class="row">${t('Actual')}: ${kwh(best[0])} kWh</div><div class="row">${t('Predicted')}: ${kwh(best[1])} kWh</div>`, e);
     });
   }
 
@@ -129,13 +129,13 @@
   const share = v => v.toFixed(1) + '%';
   const signed = v => (v >= 0.05 ? '+' : v <= -0.05 ? '−' : '') + Math.abs(v).toFixed(1) + '%';
 
-  hBars('c-types', 'Home type', ['Single-family detached', 'Mobile home', 'Single-family attached', 'Multi-unit'], [
+  hBars('c-types', t('Home type'), ['Single-family detached', 'Mobile home', 'Single-family attached', 'Multi-unit'].map(t), [
     { ...COOLING, values: [7510, 3321, 3674, 2386] },
     { ...TOTAL, values: [20070, 13784, 12193, 8474] },
   ], kwh);
 
-  hBars('c-models', 'Model',
-    ['Light gradient boosting', 'Gradient boosting', 'Random forest', 'Neural network', 'Hist gradient boosting', 'Linear regression', 'k-nearest neighbors'], [
+  hBars('c-models', t('Model'),
+    ['Light gradient boosting', 'Gradient boosting', 'Random forest', 'Neural network', 'Hist gradient boosting', 'Linear regression', 'k-nearest neighbors'].map(t), [
       { ...COOLING, values: [0.646, 0.644, 0.622, 0.606, 0.568, 0.553, 0.499] },
       { ...TOTAL, values: [0.729, 0.723, 0.680, 0.704, 0.666, 0.660, 0.604] },
     ], r2);
@@ -143,12 +143,12 @@
   scatter('c-scatter-cooling', PREDICTIONS.cooling, COOLING.color, -2500, 17600, 5000);
   scatter('c-scatter-total', PREDICTIONS.total, TOTAL.color, -10000, 42000, 10000);
 
-  hBars('c-imp-cooling', 'Variable',
-    ['Building type', 'Cooling system type', 'Floor area', 'Income', 'Number of stories', 'Heating system type', 'Occupants', 'Construction decade'],
-    [{ ...COOLING, name: 'Importance', values: [25.1, 22.4, 13.9, 6.1, 4.7, 3.9, 3.4, 3.1] }], share);
-  hBars('c-imp-total', 'Variable',
-    ['Floor area', 'Occupants', 'Construction decade', 'Heating setpoint', 'Cooling setpoint', 'Cooling system type', 'Income', 'Water heater type'],
-    [{ ...TOTAL, name: 'Importance', values: [10.8, 10.0, 9.2, 8.6, 7.2, 6.2, 6.1, 5.5] }], share);
+  hBars('c-imp-cooling', t('Variable'),
+    ['Building type', 'Cooling system type', 'Floor area', 'Income', 'Number of stories', 'Heating system type', 'Occupants', 'Construction decade'].map(t),
+    [{ ...COOLING, name: t('Importance'), values: [25.1, 22.4, 13.9, 6.1, 4.7, 3.9, 3.4, 3.1] }], share);
+  hBars('c-imp-total', t('Variable'),
+    ['Floor area', 'Occupants', 'Construction decade', 'Heating setpoint', 'Cooling setpoint', 'Cooling system type', 'Income', 'Water heater type'].map(t),
+    [{ ...TOTAL, name: t('Importance'), values: [10.8, 10.0, 9.2, 8.6, 7.2, 6.2, 6.1, 5.5] }], share);
 
   // Test MSE of the 32-16 neural network after dropping one variable, from the experiment log.
   const BASE = 8324749.18;
@@ -160,6 +160,6 @@
     ['Construction decade', 8323690.44], ['Cooling setpoint', 8248895.69], ['Income', 8154796.64],
     ['Pool', 7976255.54], ['Water heater type', 7836641.80], ['Heating system type', 7774382.97],
   ];
-  hBars('c-ablation', 'Variable removed', ablation.map(a => a[0]),
-    [{ ...COOLING, name: 'Change in error', values: ablation.map(a => (a[1] / BASE - 1) * 100) }], signed);
+  hBars('c-ablation', t('Variable removed'), ablation.map(a => t(a[0])),
+    [{ ...COOLING, name: t('Change in error'), values: ablation.map(a => (a[1] / BASE - 1) * 100) }], signed);
 })();

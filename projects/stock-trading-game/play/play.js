@@ -9,7 +9,7 @@ const RUNTIME = new URL("runtime/", import.meta.url).href;
 async function run() {
   start.hidden = true;
   try {
-    status.textContent = "Loading Python (about 9 MB, only the first time)…";
+    status.textContent = t("Loading Python (about 9 MB, only the first time)…");
     const { loadPyodide } = await import(RUNTIME + "pyodide.mjs");
     const [python, pack] = await Promise.all([
       loadPyodide({ indexURL: RUNTIME }),
@@ -18,7 +18,7 @@ async function run() {
         return reply.arrayBuffer();
       }),
     ]);
-    status.textContent = "Starting the game…";
+    status.textContent = t("Starting the game…");
     await python.loadPackage(RUNTIME + "pygame_ce-2.5.7-cp314-cp314-pyemscripten_2026_0_wasm32.whl", { checkIntegrity: false });
     python.unpackArchive(pack, "zip", { extractDir: "/game" });
     python.canvas.setCanvas2D(canvas);
@@ -33,8 +33,8 @@ async function run() {
   } catch (error) {
     console.error(error);
     cover.hidden = false;
-    status.textContent = "The game could not start in this browser. Please try again, or use a recent version of Chrome, Edge, Firefox or Safari.";
-    start.textContent = "Try again";
+    status.textContent = t("The game could not start in this browser. Please try again, or use a recent version of Chrome, Edge, Firefox or Safari.");
+    start.textContent = t("Try again");
     start.onclick = () => location.reload();
     start.hidden = false;
   }

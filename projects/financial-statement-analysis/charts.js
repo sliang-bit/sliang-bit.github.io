@@ -2,8 +2,8 @@
 (function () {
   const NS = 'http://www.w3.org/2000/svg';
   const SERIES = [
-    { key: 'dal', name: 'Delta', color: 'var(--series-1)' },
-    { key: 'aal', name: 'American', color: 'var(--series-2)' },
+    { key: 'dal', name: t('Delta'), color: 'var(--series-1)' },
+    { key: 'aal', name: t('American'), color: 'var(--series-2)' },
   ];
 
   function el(tag, attrs, parent) {
@@ -68,7 +68,7 @@
   function tableView(host, cats, data, fmt, catLabel) {
     const d = document.createElement('details');
     d.className = 'table-view';
-    d.innerHTML = `<summary>Show as table</summary><div class="table-wrap"><table><thead><tr><th>${catLabel}</th>` +
+    d.innerHTML = `<summary>${t('Show as table')}</summary><div class="table-wrap"><table><thead><tr><th>${catLabel}</th>` +
       SERIES.map(s => `<th>${s.name}</th>`).join('') + '</tr></thead><tbody>' +
       cats.map((c, i) => `<tr><td>${c}</td>` + SERIES.map(s => `<td>${fmt(data[s.key][i])}</td>`).join('') + '</tr>').join('') +
       '</tbody></table></div>';
@@ -79,14 +79,14 @@
   function lineChart(id, cats, data, fmt, axisFmt, yMin, yMax) {
     const host = document.getElementById(id);
     const W = 480, H = 260, m = { t: 16, r: 70, b: 30, l: 40 };
-    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': host.parentNode.querySelector('h3').textContent }, host);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t(host.parentNode.querySelector('h3').textContent) }, host);
     const ticks = niceTicks(yMin, yMax, 5);
     const lo = ticks[0], hi = ticks[ticks.length - 1];
     const x = i => m.l + 20 + i * (W - m.l - m.r - 40) / (cats.length - 1);
     const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
-    ticks.forEach(t => {
-      el('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: t === 0 ? 'zero' : 'gridline' }, svg);
-      text(svg, m.l - 6, y(t) + 4, axisFmt(t), { 'text-anchor': 'end' });
+    ticks.forEach(v => {
+      el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: v === 0 ? 'zero' : 'gridline' }, svg);
+      text(svg, m.l - 6, y(v) + 4, axisFmt(v), { 'text-anchor': 'end' });
     });
     cats.forEach((c, i) => text(svg, x(i), H - 8, c, { 'text-anchor': 'middle' }));
     const cross = el('line', { y1: m.t, y2: H - m.b, class: 'gridline', 'stroke-dasharray': '3 3', visibility: 'hidden' }, svg);
@@ -108,21 +108,21 @@
       tip.show(tipHtml(cats[best], { dal: data.dal[best], aal: data.aal[best] }, fmt), e);
     });
     hit.addEventListener('mouseleave', () => { tip.hide(); cross.setAttribute('visibility', 'hidden'); });
-    tableView(host, cats, data, fmt, 'Year');
+    tableView(host, cats, data, fmt, t('Year'));
   }
 
   // ---------- Grouped vertical bars (supports negatives) ----------
   function groupedBars(id, cats, data, fmt, axisFmt) {
     const host = document.getElementById(id);
     const W = 480, H = 260, m = { t: 22, r: 10, b: 30, l: 52 };
-    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': host.parentNode.querySelector('h3').textContent }, host);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t(host.parentNode.querySelector('h3').textContent) }, host);
     const all = SERIES.flatMap(s => data[s.key]);
     const ticks = niceTicks(Math.min(0, ...all), Math.max(0, ...all), 5);
     const lo = ticks[0], hi = ticks[ticks.length - 1];
     const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
-    ticks.forEach(t => {
-      el('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: t === 0 ? 'zero' : 'gridline' }, svg);
-      text(svg, m.l - 6, y(t) + 4, axisFmt(t), { 'text-anchor': 'end' });
+    ticks.forEach(v => {
+      el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: v === 0 ? 'zero' : 'gridline' }, svg);
+      text(svg, m.l - 6, y(v) + 4, axisFmt(v), { 'text-anchor': 'end' });
     });
     const band = (W - m.l - m.r) / cats.length;
     const bw = Math.min(36, band * 0.3), gap = 2;
@@ -140,7 +140,7 @@
       hit.addEventListener('mousemove', e => tip.show(tipHtml(c, { dal: data.dal[i], aal: data.aal[i] }, fmt), e));
       hit.addEventListener('mouseleave', () => tip.hide());
     });
-    tableView(host, cats, data, fmt, 'Year');
+    tableView(host, cats, data, fmt, t('Year'));
   }
 
   // ---------- Grouped horizontal bars ----------
@@ -148,7 +148,7 @@
     const host = document.getElementById(id);
     const rowH = 46, W = 480, m = { t: 6, r: 52, b: 6, l: 150 };
     const H = m.t + m.b + rowH * cats.length;
-    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': host.parentNode.querySelector('h3').textContent }, host);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t(host.parentNode.querySelector('h3').textContent) }, host);
     const max = Math.max(...SERIES.flatMap(s => data[s.key]));
     const x = v => m.l + v / max * (W - m.l - m.r);
     const bh = 14, gap = 2;
@@ -167,7 +167,7 @@
       hit.addEventListener('mousemove', e => tip.show(tipHtml(c, { dal: data.dal[i], aal: data.aal[i] }, fmt), e));
       hit.addEventListener('mouseleave', () => tip.hide());
     });
-    tableView(host, cats, data, fmt, 'Metric');
+    tableView(host, cats, data, fmt, t('Metric'));
   }
 
   const years = ['2023', '2024', '2025'];
@@ -175,16 +175,16 @@
   lineChart('c-opmargin', years,
     { dal: [9.51, 9.73, 9.19], aal: [5.75, 4.82, 2.69] }, pct, v => v + '%', 0, 12);
 
-  const money = v => (v < 0 ? '−$' : '$') + (Math.abs(v) / 1000).toFixed(1) + 'B';
+  const money = v => billions(v / 1000, 1, true);
   groupedBars('c-fcf', years,
     { dal: [1141, 2885, 3843], aal: [1207, 1300, -680] }, money,
-    v => (v < 0 ? '−' : '') + '$' + (Math.abs(v) / 1000) + 'B');
+    v => billions(v / 1000, 0, true));
 
   hBars('c-unit',
-    ['Passenger revenue (PRASM)', 'Total revenue (TRASM, adj.)', 'Non-fuel cost (CASM-Ex)', 'Unit operating spread'],
+    ['Passenger revenue (PRASM)', 'Total revenue (TRASM, adj.)', 'Non-fuel cost (CASM-Ex)', 'Unit operating spread'].map(t),
     { dal: [17.37, 19.56, 13.86, 1.95], aal: [16.58, 18.25, 14.12, 0.49] }, v => v.toFixed(2) + '¢');
 
   hBars('c-costs',
-    ['Salaries & benefits', 'Aircraft fuel', 'Regional carriers', 'Maintenance', 'Landing fees & rent', 'Depreciation'],
+    ['Salaries & benefits', 'Aircraft fuel', 'Regional carriers', 'Maintenance', 'Landing fees & rent', 'Depreciation'].map(t),
     { dal: [27.65, 15.50, 4.03, 3.84, 5.62, 3.86], aal: [32.15, 19.62, 9.97, 7.04, 6.36, 3.46] }, pct);
 })();

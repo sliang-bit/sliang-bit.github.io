@@ -5,11 +5,19 @@ Source of <https://sliang-bit.github.io>, a plain HTML, CSS and JavaScript site.
 | Folder | What's inside |
 | --- | --- |
 | `index.html`, `assets/`, `projects/`, `portfolio/` | The website |
+| `assets/lang.js`, `words.js` files | Chinese and Spanish translations, and the code that swaps them in |
+| `tools/check_translations.py` | Lists text that has no translation yet |
 | `tools/update_portfolio.py` | Writes `portfolio/data.json`, the figures on the portfolio page, from Interactive Brokers data |
 | [`sources/financial-statement-analysis/`](sources/financial-statement-analysis) | Report and Excel workbooks comparing Delta and American Airlines |
 | [`sources/home-depot-valuation/`](sources/home-depot-valuation) | Report, Excel model and Python package valuing Home Depot |
 | [`sources/household-energy-modeling/`](sources/household-energy-modeling) | Training scripts, experiment log and research poster |
 | [`sources/stock-trading-game/`](sources/stock-trading-game) | Python stock trading game: version 2 and the 2024 original |
+
+## Languages
+
+Pages are written in English. Add `?lang=zh` or `?lang=es` to any address to open it in Chinese or Spanish.
+After changing words on a page, update the matching entry in the `words.js` beside it (words shared by several
+pages are in `assets/lang.js`), raise the `?v=` number on that file, and run `python tools/check_translations.py`.
 
 ## Not included
 
