@@ -6,6 +6,7 @@
   <title>Home Depot DCF Valuation | Sihan Liang</title>
   <meta name="description" content="A discounted cash flow valuation of The Home Depot as of November 17, 2026, built as a written report, an Excel model and a tested Python package.">
   <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="warm.css">
   <style>
     .sw-model { background: var(--series-1); }
     .sw-market { background: var(--series-2); }
@@ -27,6 +28,7 @@
   <nav class="sections" aria-label="On this page">
     <div class="wrap">
       <a href="#findings">Findings</a>
+      <a href="#try">Try it</a>
       <a href="#charts">Charts</a>
       <a href="#scenarios">Scenarios</a>
       <a href="#verdict">Verdict</a>
@@ -57,6 +59,7 @@
       </div>
       <div class="btns">
         <a class="btn primary" href="files/HD_DCF_Report.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a>
+        <a class="btn" href="#try">Try your own assumptions</a>
         <a class="btn" href="#files">Download the Excel and Python models</a>
       </div>
     </div>
@@ -89,18 +92,62 @@
       </div>
 
       <div class="grid cols-3" style="margin-top:16px">
-        <div class="card">
+        <div class="card tint-1">
           <h3>Sales grew, profit did not</h3>
           <p>Revenue rose from $151.2B in fiscal 2021 to $164.7B in fiscal 2025, but operating income fell from $23.0B to $20.9B. Operating margin slid from a 15.3% peak in 2022 to 12.7%.</p>
         </div>
-        <div class="card">
+        <div class="card tint-2">
           <h3>The price needs a different company</h3>
           <p>To justify $339.01, operating margins would have to run about 5.2 points above my forecast every year, reaching 18.4% by 2035, or cash flow would have to grow 5.5% a year forever.</p>
         </div>
-        <div class="card">
+        <div class="card tint-3">
           <h3>Other methods agree on direction</h3>
           <p>The bull case reaches $278.96. Applying Lowe's trading multiples gives $264.34 on EV/EBITDA and $270.93 on P/E. All of them land below the market price.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="try">
+    <div class="wrap">
+      <h2>Try your own assumptions</h2>
+      <p class="sub">Move a slider and the whole ten-year model recalculates.</p>
+      <div class="card try">
+        <div>
+          <div class="knob">
+            <div class="top"><label for="k-growth">Sales growth, average per year</label><output id="o-growth" for="k-growth"></output></div>
+            <input type="range" id="k-growth" min="-2" max="2" step="0.1" value="0">
+            <div class="hint" id="h-growth"></div>
+          </div>
+          <div class="knob">
+            <div class="top"><label for="k-margin">Operating margin in 2035</label><output id="o-margin" for="k-margin"></output></div>
+            <input type="range" id="k-margin" min="-3" max="6" step="0.1" value="0">
+            <div class="hint" id="h-margin"></div>
+          </div>
+          <div class="knob">
+            <div class="top"><label for="k-wacc">Discount rate (WACC)</label><output id="o-wacc" for="k-wacc"></output></div>
+            <input type="range" id="k-wacc" min="-1.5" max="2" step="0.1" value="0">
+            <div class="hint" id="h-wacc"></div>
+          </div>
+          <div class="presets">
+            <button type="button" class="btn" id="p-base">Back to my forecast</button>
+            <button type="button" class="btn" id="p-price">Margins the price needs</button>
+          </div>
+        </div>
+        <div>
+          <div class="note">Value per share</div>
+          <div class="big" id="t-value">$227.33</div>
+          <p class="said" id="t-said" aria-live="polite"></p>
+          <div class="vbar"><span>Your estimate</span><div class="lane"><i class="sw-model" id="b-value"></i><b id="n-value"></b></div></div>
+          <div class="vbar"><span>Market price</span><div class="lane"><i class="sw-market" id="b-price"></i><b>$339.01</b></div></div>
+          <h3>Free cash flow by fiscal year</h3>
+          <div class="note"><span class="basekey"></span>marks my forecast</div>
+          <div class="fcf" id="t-fcf"></div>
+          <details class="table-view"><summary>Show as table</summary><div class="table-wrap"><table>
+            <thead><tr><th>Fiscal year</th><th>Your estimate</th><th>My forecast</th></tr></thead><tbody id="t-rows"></tbody>
+          </table></div></details>
+        </div>
+        <p class="fine">Growth and margin move by the same number of points in every forecast year. Growth after 2035 stays at 2.5% a year.</p>
       </div>
     </div>
   </section>
@@ -235,5 +282,6 @@
 <footer class="site"><div class="wrap">© 2026 Sihan Liang · <a href="../index.html">Back to all projects</a></div></footer>
 
 <script src="charts.js"></script>
+<script src="explorer.js"></script>
 </body>
 </html>

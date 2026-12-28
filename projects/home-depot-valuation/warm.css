@@ -1,0 +1,94 @@
+/* Warm look for the Home Depot page only. Loaded after assets/style.css and overrides its colors.
+   Headline font: Zilla Slab (SIL Open Font License 1.1), hosted here so the page needs no outside service. */
+@font-face { font-family: "Zilla Slab"; font-weight: 600; font-display: swap; src: url("zilla-slab-600.woff2") format("woff2"); }
+
+:root {
+  --bg: #fffaf3;
+  --border: #f0dfcb;
+  --grid: #f3e8db;
+  --text-primary: #2e1f14;
+  --text-secondary: #6b574a;
+  --accent: #b4480f;
+  --bar: #ffc78f;
+  --bar-sub: #ffe6cb;
+  --bar-ink: #3a2212;
+  --peach: #ffeedb;
+  --butter: #fff4cf;
+  --blush: #ffe7df;
+  --on-accent: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1410;
+    --surface-1: #231b16;
+    --border: #43342a;
+    --grid: #3a2d24;
+    --text-primary: #f8ede3;
+    --text-secondary: #c2ab9a;
+    --accent: #ff9d5c;
+    --bar: #6b3713;
+    --bar-sub: #40260f;
+    --bar-ink: #ffeedd;
+    --peach: #2e2016;
+    --butter: #302813;
+    --blush: #33201a;
+    --on-accent: #2a1405;
+  }
+}
+
+h1, h2, h3 { font-family: "Zilla Slab", Rockwell, Georgia, serif; font-weight: 600; }
+h1 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.08; text-wrap: balance; }
+h2 { font-size: 29px; line-height: 1.2; }
+h3 { font-size: 20px; line-height: 1.25; }
+
+/* Colored top bar */
+header.site { background: var(--bar); border-bottom: 0; }
+header.site a.brand, nav.main a, nav.main a:hover, nav.main a[aria-current] { color: var(--bar-ink); }
+nav.main a[aria-current] { border-bottom-color: var(--accent); }
+nav.sections { background: var(--bar-sub); border-top: 0; }
+nav.sections a, nav.sections a:hover { color: var(--bar-ink); }
+nav.sections a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.hero { background: var(--peach); padding-bottom: 44px; }
+.btn.primary, .steps li::before { color: var(--on-accent); }
+section.block { border-top: 0; }
+.tint-1 { background: var(--peach); }
+.tint-2 { background: var(--butter); }
+.tint-3 { background: var(--blush); }
+
+/* Sliders */
+#try { background: var(--peach); }
+.try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px 44px; padding: clamp(18px, 3vw, 32px); }
+.knob + .knob { margin-top: 22px; }
+.knob .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.knob label { font-weight: 600; }
+.knob output { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.knob .hint { font-size: 13px; color: var(--text-secondary); }
+.knob input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 40px; margin: 0; background: transparent; cursor: pointer; }
+.knob input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, var(--accent) var(--fill, 50%), var(--border) var(--fill, 50%)); }
+.knob input::-moz-range-track { height: 8px; border-radius: 4px; background: var(--border); }
+.knob input::-moz-range-progress { height: 8px; border-radius: 4px; background: var(--accent); }
+.knob input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface-1); box-shadow: 0 1px 5px rgba(60, 30, 10, .4); }
+.knob input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface-1); box-shadow: 0 1px 5px rgba(60, 30, 10, .4); }
+.knob input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.presets { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.presets button { font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; cursor: pointer; }
+.presets button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.big { font-size: clamp(48px, 7vw, 68px); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; }
+.card .said { margin: 6px 0 20px; min-height: 4.6em; }
+.vbar { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 12px; font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
+.vbar .lane { display: flex; align-items: center; gap: 8px; }
+.vbar i { flex: none; height: 24px; border-radius: 0 4px 4px 0; }
+.vbar b { color: var(--text-primary); font-size: 14px; font-variant-numeric: tabular-nums; }
+.try h3 { font-size: 17px; margin: 22px 0 0; }
+.try .note { font-size: 13px; color: var(--text-secondary); }
+.fcf { position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; height: 142px; margin-top: 8px; }
+.fcf .col { position: relative; border-bottom: 1px solid var(--text-secondary); margin-bottom: 20px; }
+.fcf .col:hover i { filter: brightness(1.12); }
+.fcf i { position: absolute; bottom: 0; left: 50%; width: min(24px, 76%); transform: translateX(-50%); border-radius: 4px 4px 0 0; background: var(--series-1); }
+.fcf u { position: absolute; left: 50%; width: min(32px, 96%); transform: translateX(-50%); border-top: 2px solid var(--text-primary); }
+.fcf span { position: absolute; top: 100%; left: 0; right: 0; text-align: center; font-size: 12px; line-height: 20px; color: var(--text-secondary); }
+.basekey { display: inline-block; width: 16px; border-top: 2px solid var(--text-primary); vertical-align: middle; margin-right: 4px; }
+.fine { font-size: 13px !important; grid-column: 1 / -1; }
+@media (max-width: 760px) { .try { grid-template-columns: minmax(0, 1fr); } }
