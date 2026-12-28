@@ -42,7 +42,15 @@ def one_year_before(day):
         return day.replace(year=day.year - 1, day=28)
 
 
-def merge_history(history, perf):
+def check_totals(positions, cash, perf):
+    """Stop if the readings disagree, for example because one of them is stale or incomplete."""
+    total = cash + sum(p["market_value"] for p in positions)
+    nav = perf["nav"][-1]
+    if abs(total - nav) > 0.03 * abs(nav):
+        raise SystemExit(f"holdings and cash come to {total:.2f}, but performance reports {nav:.2f}")
+
+
+def merge_history(history, perf, today):
     """History rows are [date, growth of $1, running profit in dollars].
 
     A day's profit is nav - nav / (1 + daily return). IBKR's daily return is measured on the
@@ -61,6 +69,8 @@ def merge_history(history, perf):
     _, growth, profit = kept[-1]
     previous = 0.0
     for day, cps, nav in zip(perf["dates"], perf["cps"], perf["nav"]):
+        if iso(day) > today:  # the overnight session can already carry tomorrow's date
+            break
         daily = (1 + cps) / (1 + previous) - 1
         previous = cps
         growth *= 1 + daily
@@ -128,13 +138,14 @@ def main():
     source = json.loads(Path(sys.argv[1]).read_text())
     stored = json.loads(OUT.read_text()) if OUT.exists() else {"history": []}
     as_of = datetime.fromisoformat(source["as_of"]).astimezone(NEW_YORK)
+    check_totals(source["positions"], source["cash"], source["performance"])
     holdings, cash = build_holdings(source["positions"], source["cash"])
     data = {
         "as_of": as_of.isoformat(timespec="minutes"),
         "holdings": holdings,
         "cash": cash,
         "trades": build_trades(source["trades"], as_of),
-        "history": merge_history(stored["history"], source["performance"]),
+        "history": merge_history(stored["history"], source["performance"], as_of.date().isoformat()),
     }
     text = json.dumps(data, indent=1)
     # One history row per line keeps the daily diffs short.
