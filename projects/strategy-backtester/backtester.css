@@ -1,0 +1,50 @@
+/* Trading backtester page. Colors come from assets/style.css. */
+:root { --hold: #7b818a; --buy: #11803a; --sell: #c8322f; }
+@media (prefers-color-scheme: dark) { :root { --hold: #a0a7b1; --buy: #58c27a; --sell: #f07a74; } }
+.progress-note { max-width: 760px; margin: 0; padding-left: 14px; border-left: 4px solid var(--accent); }
+.system { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px 40px; align-items: start; }
+
+.try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 24px 44px; padding: clamp(18px, 3vw, 32px); }
+.knob { margin-bottom: 20px; }
+.knob .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.knob label { font-weight: 600; }
+.knob output { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.knob input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 40px; margin: 0; background: transparent; cursor: pointer; }
+.knob input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, var(--accent) var(--fill, 50%), var(--border) var(--fill, 50%)); }
+.knob input::-moz-range-track { height: 8px; border-radius: 4px; background: var(--border); }
+.knob input::-moz-range-progress { height: 8px; border-radius: 4px; background: var(--accent); }
+.knob input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface-1); box-shadow: 0 1px 5px rgba(60, 30, 10, .4); }
+.knob input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface-1); box-shadow: 0 1px 5px rgba(60, 30, 10, .4); }
+.knob input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.try button { font: inherit; font-size: 15px; font-weight: 600; min-height: 44px; cursor: pointer; }
+.outcome { display: flex; flex-wrap: wrap; gap: 8px 36px; margin-bottom: 12px; }
+.outcome span { display: block; font-size: 13px; color: var(--text-secondary); }
+.outcome b { font-size: 24px; }
+.card .luck { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid var(--border); font-size: 16px; color: var(--text-primary); }
+
+.legend { flex-wrap: wrap; }
+.key { width: 18px; border-top: 2px solid; }
+.k-price { border-color: var(--hold); opacity: .7; }
+.k-hold { border-color: var(--hold); }
+.k-fast { border-color: var(--series-1); }
+.k-slow { border-color: var(--series-2); }
+.mark { border: 6px solid transparent; }
+.mark.up { border-bottom: 10px solid var(--buy); border-top: 0; }
+.mark.down { border-top: 10px solid var(--sell); border-bottom: 0; }
+
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.choices button { font: inherit; text-align: left; padding: 14px 18px; border: 2px solid var(--border); border-radius: var(--radius); background: var(--surface-1); color: var(--text-secondary); font-size: 15px; cursor: pointer; }
+.choices strong { display: block; color: var(--text-primary); font-size: 17px; }
+.choices button:hover { border-color: var(--accent); }
+.choices [aria-pressed="true"] { border-color: var(--accent); background: var(--tint); }
+.choices button:focus-visible, .try button:focus-visible { outline: 3px solid var(--text-primary); outline-offset: 2px; }
+.results { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.reading { max-width: 760px; margin: 18px 0 0; font-size: 17px; }
+
+.plan { margin: 12px 0 0; padding-left: 20px; color: var(--text-secondary); }
+.plan li { margin-bottom: 12px; }
+.plan strong { color: var(--text-primary); }
+.ideas { padding: 22px 24px; border: 2px dashed var(--bar); border-radius: var(--radius); align-self: start; }
+.ideas p { margin: 8px 0 0; color: var(--text-secondary); }
+.fineprint { max-width: 760px; margin: 32px 0 0; font-size: 13px; color: var(--text-secondary); }
+@media (max-width: 860px) { .system, .try, .results, .choices { grid-template-columns: minmax(0, 1fr); } }

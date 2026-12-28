@@ -26,5 +26,9 @@ addWords({
   "Writing a memory allocator in C": ["用 C 语言编写内存分配器", "Un asignador de memoria escrito en C"],
   "My own version of malloc, the function that hands out memory to programs, written for Carnegie Mellon's computer systems course. Try the problem yourself on an interactive memory map.": ["我为卡内基梅隆大学计算机系统课程编写的 malloc，也就是为程序分配内存的函数。你可以在交互式内存图上亲自体验这个问题。", "Mi propia versión de malloc, la función que reparte memoria a los programas, escrita para el curso de sistemas informáticos de Carnegie Mellon. Prueba tú mismo el problema en un mapa de memoria interactivo."],
   "Memory management": ["内存管理", "Gestión de memoria"],
-  "Performance": ["性能", "Rendimiento"]
+  "Performance": ["性能", "Rendimiento"],
+  "Dashboard of the trading strategy backtester": ["交易策略回测系统的操作界面", "Panel del backtester de estrategias de trading"],
+  "Quantitative trading · In progress · 2026": ["量化交易 · 进行中 · 2026", "Trading cuantitativo · En curso · 2026"],
+  "Building a backtester for trading strategies": ["搭建交易策略回测系统", "Un backtester para estrategias de trading"],
+  "A Python system that replays daily prices of 999 stocks to test trading rules. Two strategies run on it so far. The page shows their results, and why I don't trust them yet.": ["一个用 Python 编写的系统，通过重放 999 只股票的每日价格来检验交易规则。目前已有两个策略。页面展示了它们的结果，以及我为什么还不相信这些结果。", "Un sistema en Python que reproduce los precios diarios de 999 acciones para probar reglas de trading. Por ahora ejecuta dos estrategias. La página muestra sus resultados y por qué todavía no me fío de ellos."]
 });

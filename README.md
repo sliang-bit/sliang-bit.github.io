@@ -26,3 +26,4 @@ pages are in `assets/lang.js`), raise the `?v=` number on that file, and run `py
 - **Airline 10-K filings:** available from [SEC EDGAR](https://www.sec.gov/edgar/search/).
 - **NodeBB team project:** the code belongs to the course's repository, so only the project page is here.
 - **Memory allocator:** Carnegie Mellon does not allow solutions to this assignment to be posted, so only the project page is here.
+- **Trading strategy backtester:** in progress. The project page shows portfolio totals only, because the price data (Tiingo) is licensed for personal use.
