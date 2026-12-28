@@ -20,7 +20,7 @@
       <a href="#ai">AI opponents</a>
       <a href="#results">Test results</a>
       <a href="#modes">Game modes</a>
-      <a href="#files">Run it</a>
+      <a href="#play">Play it</a>
     </div>
   </nav>
 </header>
@@ -44,7 +44,8 @@
         <span class="tag">pandas</span>
       </div>
       <div class="btns">
-        <a class="btn primary" href="https://github.com/sliang-bit/sliang-bit.github.io/tree/main/sources/stock-trading-game" target="_blank" rel="noopener">View the code on GitHub</a>
+        <a class="btn primary" href="play/index.html">Play in your browser</a>
+        <a class="btn" href="https://github.com/sliang-bit/sliang-bit.github.io/tree/main/sources/stock-trading-game" target="_blank" rel="noopener">View the code on GitHub</a>
         <a class="btn" href="https://drive.google.com/file/d/1sGqJ8UeIgb5qExj_1-BiBCdXqxmjB9rn/view?usp=sharing" target="_blank" rel="noopener">Watch the 2024 version (video)</a>
       </div>
       <img class="cover" style="margin-top:28px" src="files/one-player-v2.jpg" alt="One-player mode in version 2: candlesticks and a volume chart on the left, prices, total revenue and trading buttons on the right">
@@ -179,17 +180,12 @@
     </div>
   </section>
 
-  <section class="block" id="files">
+  <section class="block" id="play">
     <div class="wrap">
-      <h2>Run it yourself</h2>
-      <p class="sub">The game runs on a computer with Python 3.10 or newer. The price files are not included, so you need to add your own.</p>
-      <ol class="steps">
-        <li><strong>Get the code</strong> from <a href="https://github.com/sliang-bit/sliang-bit.github.io/tree/main/sources/stock-trading-game" target="_blank" rel="noopener">GitHub</a>.</li>
-        <li><strong>Add ten price files</strong> in the format described in the README.</li>
-        <li><strong>Install the packages:</strong> <code>pip install -r Final_pygame/requirements.txt</code></li>
-        <li><strong>Open a terminal in the game folder</strong> and run <code>python Final_pygame/src.py</code></li>
-      </ol>
-      <p class="sub" style="margin-top:16px;font-size:13px">Win rates come from simulated players, so results against real people will differ. The game is for practice and fun, and is not investment advice.</p>
+      <h2>Play it here</h2>
+      <p class="sub">The game's own Python code runs inside the web page, using Pyodide (Python compiled for browsers). There is nothing to install, and it loads in a few seconds on most connections.</p>
+      <div class="btns"><a class="btn primary" href="play/index.html">Play in your browser</a></div>
+      <p class="sub" style="margin-top:20px;font-size:13px">The browser version uses simulated prices, because the real ones are licensed for personal use only. The test results above come from the real prices. They were measured against simulated players, so results against real people will differ. The game is for practice and fun, and is not investment advice.</p>
     </div>
   </section>
 </main>

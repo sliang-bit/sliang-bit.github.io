@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" class="t-teal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play the Simulated Stock Trading Game | Sihan Liang</title>
+  <meta name="description" content="Play the stock trading game in your browser, with nothing to install.">
+  <link rel="stylesheet" href="../../../assets/style.css?v=9">
+  <style>
+    .play { padding: 28px 0 40px; }
+    .play h1 { margin: 4px 0 8px; font-size: clamp(26px, 3.4vw, 36px); }
+    .play .wrap { max-width: 1240px; }
+    .stage { position: relative; aspect-ratio: 1540 / 800; margin: 18px 0 12px; background: #e8ecf1; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .stage canvas { display: block; width: 100% !important; height: 100% !important; outline: none; touch-action: manipulation; }
+    .stage:focus-within { border-color: var(--accent); }
+    .stage:fullscreen { display: grid; place-items: center; border: 0; border-radius: 0; background: #1f2937; }
+    .stage:fullscreen canvas { width: min(100vw, 192.5vh) !important; height: min(100vh, 51.95vw) !important; }
+    #cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center; color: #1f242c; background: #d5eff0; }
+    .play [hidden] { display: none !important; }
+    #cover .btn { font: inherit; font-size: 20px; font-weight: 600; padding: 12px 36px; cursor: pointer; background: #0e6468; color: #fff; }
+    #status { margin: 0; max-width: 520px; font-size: 15px; }
+    .under { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; font-size: 14px; color: var(--text-secondary); }
+    .under p { margin: 0; max-width: 820px; }
+    #fullscreen { font: inherit; cursor: pointer; }
+    kbd { font: inherit; font-weight: 700; color: var(--text-primary); }
+  </style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../../index.html">Sihan Liang</a>
+    <script src="../../../assets/nav.js?v=2"></script>
+  </div>
+</header>
+
+<main class="play">
+  <div class="wrap">
+    <a href="../index.html">← About this project</a>
+    <h1>Simulated Stock Trading Game</h1>
+    <div class="stage">
+      <canvas id="canvas" width="1540" height="800" tabindex="0" aria-label="The stock trading game. Play with the mouse, or with the keys listed below."></canvas>
+      <div id="cover">
+        <button class="btn" id="start" type="button">Play</button>
+        <p id="status" role="status">Runs in your browser. Nothing to install.</p>
+      </div>
+    </div>
+    <div class="under">
+      <p><strong>Keys:</strong> <kbd>B</kbd> buy, <kbd>S</kbd> sell, <kbd>H</kbd> hold. Player 2 uses <kbd>0</kbd>, <kbd>1</kbd> and <kbd>2</kbd>. The mouse works too, and a computer or tablet is best.</p>
+      <button class="btn" id="fullscreen" type="button" hidden>Full screen</button>
+    </div>
+    <p class="under" style="margin-top:14px">The prices in this web version are simulated, not real stocks. Your ranking board is saved only in your own browser. For practice and fun, not investment advice.</p>
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">© 2026 Sihan Liang · <a href="../index.html">Back to the project</a> · <a href="runtime/NOTICE.txt">Software licenses</a></div></footer>
+<script type="module" src="play.js?v=1"></script>
+</body>
+</html>

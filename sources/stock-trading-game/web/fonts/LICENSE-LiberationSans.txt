@@ -1,0 +1,2 @@
+LiberationSans: Copyright (c) 2012 Red Hat, Inc., with Reserved Font Name Liberation.
+Licensed under the SIL Open Font License, Version 1.1, printed in OFL-Gelasio.txt.

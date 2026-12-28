@@ -1,0 +1,7 @@
+These files are unmodified copies, hosted here so that the game needs no outside service.
+
+Pyodide 314.0.8 (pyodide.*, python_stdlib.zip): Mozilla Public License 2.0
+  Source: https://github.com/pyodide/pyodide/tree/314.0.8
+  It includes CPython, under the Python Software Foundation License: https://docs.python.org/3/license.html
+pygame-ce 2.5.7 (pygame_ce-*.whl): GNU Lesser General Public License 2.1
+  Source: https://github.com/pygame-community/pygame-ce/tree/2.5.7

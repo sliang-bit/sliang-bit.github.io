@@ -14,6 +14,6 @@ Source of <https://sliang-bit.github.io>, a plain HTML, CSS and JavaScript site.
 ## Not included
 
 - **Household energy data:** the scripts read `AZ_data_cleaned.xlsx`, prepared from the [NREL ResStock](https://resstock.nrel.gov/datasets) dataset.
-- **Stock prices for the game:** third-party data. The game's README describes the files it needs.
+- **Stock prices for the game:** for personal use only. The game's README describes the files it needs, and the browser version uses simulated prices.
 - **Airline 10-K filings:** available from [SEC EDGAR](https://www.sec.gov/edgar/search/).
 - **NodeBB team project:** the code belongs to the course's repository, so only the project page is here.

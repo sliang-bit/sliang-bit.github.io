@@ -2,18 +2,21 @@
 
 A desktop game, written in Python, that lets you practise daily stock trading on real past prices. You get a random stretch of a random stock, read the chart, and choose each day whether to own the stock. You can play alone, against an AI, or against a friend.
 
+**[Play it in your browser](https://sliang-bit.github.io/projects/stock-trading-game/play/)**, with nothing to install. The browser version uses simulated prices.
+
 ![One-player mode, with candlesticks and volume on the left and the trading panel on the right](Final_pygame/materials/Single_Ins.png)
 
-This folder holds two versions:
+This folder holds:
 
 | Folder | Version | Built with |
 | --- | --- | --- |
 | [`Final_pygame/`](Final_pygame) | **Version 2 (2026).** New AI opponents, a backtest, more charts and keyboard play | pygame-ce |
+| [`web/`](web) | What turns version 2 into the browser version | Pyodide |
 | [`Final/`](Final) | The original (2024), a term project | CMU Graphics |
 
 [`EXPLANATION.md`](Final_pygame/EXPLANATION.md) has everything that changed, how the AIs decide, and the full test results.
 
-## Run version 2
+## Run version 2 on your computer
 
 You need Python 3.10 or newer.
 
@@ -35,7 +38,7 @@ On a Mac, use `pip3` and `python3` if `pip` and `python` are not found. Please d
 
 ## Price files
 
-The game was built with daily prices for ten Shanghai-listed stocks. That data came from a third party, so it is not republished here. To run the game, put ten Excel files named `1.xlsx` to `10.xlsx` in `Final_pygame/materials`. In each file:
+The game was built with daily prices for ten Shanghai-listed stocks. They came from a stock market API that allows personal use only, so they are not republished here. To run the game, put ten Excel files named `1.xlsx` to `10.xlsx` in `Final_pygame/materials`. In each file:
 
 - The first row holds the stock code in the first cell and nothing else.
 - Every later row is one trading day, oldest first, with no header: date, open, high, low, close, volume, amount.
@@ -76,6 +79,16 @@ Final_pygame/
   EXPLANATION.md     what changed, how the AIs work, and test results
   materials/         images, and your price files
 ```
+
+## The browser version
+
+`web/` runs the same game files in a web page. `simulate_prices.py` makes the invented prices, `web_main.py` replaces the main loop, and `build_web.py` packs everything into one file:
+
+```
+python web/build_web.py ../../projects/stock-trading-game/play
+```
+
+## The original
 
 To run the original instead, put the price files in `Final/materials`, then use `pip install cmu-graphics pandas openpyxl` and `python Final/src.py`.
 
