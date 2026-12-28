@@ -29,10 +29,11 @@
 .t-leaf    { --bar: #c4e5a8; --bar-sub: #e3f3d5; --tint: #f0f8e7; --alt: #fdf6d3; --accent: #39691f; --art: url("art/homes.svg"); }  /* household energy */
 .t-violet  { --bar: #d2c6f5; --bar-sub: #e9e3fb; --tint: #f4f0fd; --alt: #e8f0fd; --accent: #5b3ba8; --art: url("art/talk.svg"); }  /* campus forum */
 .t-teal    { --bar: #a5dcdd; --bar-sub: #d5eff0; --tint: #e8f7f7; --alt: #eef1f3; --accent: #0e6468; --art: url("art/candles.svg"); }  /* trading game */
+.t-rose    { --bar: #f3bdd8; --bar-sub: #fbe1ee; --tint: #fdeff6; --alt: #eef1f8; --accent: #96296a; --art: url("art/blocks.svg"); }  /* memory allocator */
 .t-gold    { --bar: #f3dd8f; --bar-sub: #faefc6; --tint: #fdf8e4; --alt: #f1f4f8; --accent: #7a5a00; }  /* portfolio */
 
 /* Shades worked out from the theme */
-:root, .t-orange, .t-flag, .t-leaf, .t-violet, .t-teal, .t-gold {
+:root, .t-orange, .t-flag, .t-leaf, .t-violet, .t-rose, .t-teal, .t-gold {
   --bg: color-mix(in srgb, var(--tint) 30%, var(--paper));
   --border: color-mix(in srgb, var(--bar) 60%, var(--paper));
   --grid: color-mix(in srgb, var(--bar) 32%, var(--paper));
@@ -57,6 +58,7 @@
   .t-leaf    { --bar: #35531f; --bar-sub: #263a19; --tint: #1e2b16; --alt: #2f2b14; --accent: #a9d884; }
   .t-violet  { --bar: #43337a; --bar-sub: #2e2650; --tint: #252037; --alt: #1f2740; --accent: #c3b0fb; }
   .t-teal    { --bar: #175053; --bar-sub: #143a3c; --tint: #14292b; --alt: #22292d; --accent: #74cfd2; }
+  .t-rose    { --bar: #652a4b; --bar-sub: #432033; --tint: #331c28; --alt: #232833; --accent: #f5a5cd; }
   .t-gold    { --bar: #57470f; --bar-sub: #3a3011; --tint: #282313; --alt: #22272e; --accent: #ebcb62; }
 }
 
@@ -93,7 +95,7 @@ nav.languages a[aria-current] { font-weight: 700; text-decoration-color: var(--a
 nav.languages a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 @media (max-width: 760px) { nav.main { order: 1; flex: 1 0 100%; } }  /* phones: the menu sits in a row below */
 /* Home and project list: a stripe with one color per project */
-html:not([class]) header.site::after { content: ""; display: block; height: 5px; background: linear-gradient(to right, #ffb26b 20%, #7da7ea 20% 40%, #9fd077 40% 60%, #b19cee 60% 80%, #6cc5c8 80%); }
+html:not([class]) header.site::after { content: ""; display: block; height: 5px; background: linear-gradient(to right, #ffb26b 16.7%, #7da7ea 16.7% 33.3%, #9fd077 33.3% 50%, #b19cee 50% 66.7%, #ec94c0 66.7% 83.3%, #6cc5c8 83.3%); }
 nav.sections { background: var(--bar-sub); }
 nav.sections .wrap { display: flex; gap: 24px; height: 40px; align-items: center; }
 nav.sections a { text-decoration: none; color: var(--text-primary); font-size: 14px; }
