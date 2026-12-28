@@ -1,95 +1,82 @@
 # Simulated Stock Trading Game
 
-A desktop game, written in Python, that lets you practise daily stock trading on real historical prices. Each round drops you at a random point in the history of a random stock. You read the candlestick chart, decide whether to buy, hold, sell or stay out, and move on to the next day.
+A desktop game, written in Python, that lets you practise daily stock trading on real past prices. You get a random stretch of a random stock, read the chart, and choose each day whether to own the stock. You can play alone, against an AI, or against a friend.
 
-![Start page with the three game modes and the ranking board](Final/materials/Mainpage_Ins.png)
+![One-player mode, with candlesticks and volume on the left and the trading panel on the right](Final_pygame/materials/Single_Ins.png)
 
-## Features
+This folder holds two versions:
 
-- **Three ways to play:** alone, against an AI, or against a friend on the same computer.
-- **Real market data:** daily prices for ten Shanghai-listed stocks, from January 2010 to November 2024.
-- **Candlestick chart:** green for days that closed up, red for days that closed down, with the day's open, close, high, low, change and volume beside it.
-- **Three AI opponents:** Easy, Medium and Hard (see [How the AI decides](#how-the-ai-decides)).
-- **Ranking board:** keeps the ten best one-player results.
-- **Adjustable rounds:** choose how long a round lasts and how many days the chart shows.
-- **Built-in instructions:** a help page for each mode, opened with the "i" button on the start page.
+| Folder | Version | Built with |
+| --- | --- | --- |
+| [`Final_pygame/`](Final_pygame) | **Version 2 (2026).** New AI opponents, a backtest, more charts and keyboard play | pygame-ce |
+| [`Final/`](Final) | The original (2024), a term project | CMU Graphics |
 
-## Getting started
+[`EXPLANATION.md`](Final_pygame/EXPLANATION.md) has everything that changed, how the AIs decide, and the full test results.
 
-You need Python 3 and three packages.
+## Run version 2
+
+You need Python 3.10 or newer.
 
 1. Install the packages:
 
    ```
-   pip install cmu-graphics pandas openpyxl
+   pip install -r Final_pygame/requirements.txt
    ```
 
 2. Add the price files, which are not included in this repository (see [Price files](#price-files)).
 
-3. Start the game from the project folder:
+3. Start the game:
 
    ```
-   python Final/src.py
+   python Final_pygame/src.py
    ```
-
-4. The window opens at 1540 × 800. If part of it is off your screen, maximise it.
 
 On a Mac, use `pip3` and `python3` if `pip` and `python` are not found. Please do not rename or remove anything in `materials`.
 
 ## Price files
 
-The original game uses daily prices for ten Shanghai-listed stocks. That data came from a third party, so it is not republished here. To run the game, put ten Excel files named `1.xlsx` to `10.xlsx` in `Final/materials`. In each file:
+The game was built with daily prices for ten Shanghai-listed stocks. That data came from a third party, so it is not republished here. To run the game, put ten Excel files named `1.xlsx` to `10.xlsx` in `Final_pygame/materials`. In each file:
 
 - The first row holds the stock code in the first cell and nothing else.
 - Every later row is one trading day, oldest first, with no header: date, open, high, low, close, volume, amount.
 
+The backtest results below come from the original price files, so other data will give other numbers.
+
 ## How to play
 
-Everything is controlled with the mouse.
+You trade at the day's closing price. While you own the stock, each following day's change in % is added to your total revenue. There are no fees. With an opponent, both sides trade the same stock on the same days, and the higher total wins.
 
-| Your position | Your choices each day |
-| --- | --- |
-| Not holding the stock | **Buy**, or **Keep Not Holding** |
-| Holding the stock | **Sell**, or **Keep Holding** |
+| | Buy | Sell | Hold (keep your position) |
+| --- | --- | --- | --- |
+| One Player, against an AI, and Player 1 | B | S | H |
+| Player 2 | 0 | 1 | 2 |
 
-- After you choose, the game moves to the next day. In two-player mode, it moves on once both players have chosen.
-- You trade at the day's closing price. While you hold the stock, each following day's percentage change is added to your total revenue. There are no trading fees.
-- When the days run out, the round ends and you see your result. The highest total revenue wins.
-- Use the exit button to return to the start page at any time.
+The mouse works too. A round has 20 to 100 days (50 by default), and 10 to 50 of them are on the chart (20 by default).
 
-![One-player mode, with the chart on the left and the trading panel on the right](Final/materials/Single_Ins.png)
+## The AI opponents
 
-### Settings
-
-| Setting | Range | Default |
+| Level | Strategy | Wins in the backtest |
 | --- | --- | --- |
-| Duration of the game | 20 to 100 days | 50 |
-| Days shown on the chart | 10 to 50 days | 20 |
+| Easy | Trend chaser: owns the stock while it is above its 10-day average | 46% |
+| Medium | Bargain hunter: buys when the stock looks oversold, and protects a big lead by copying the player | 60% |
+| Hard | A small regression model, trained on rounds that end before 2019, which protects even a modest lead | 71% |
 
-The days on the chart count towards the duration, so the default gives you 30 days to trade. The duration always stays at least one day longer than the chart. The settings page can also clear the ranking board.
+Run the backtest yourself with `python Final_pygame/backtest.py`. It plays every round that the default settings allow against five simulated players.
 
-## How the AI decides
-
-| Level | Behaviour |
-| --- | --- |
-| Easy | Picks at random every day |
-| Medium | Picks at random on about half of the days, and checks its pattern rules on the rest |
-| Hard | Picks at random on about a third of the days, and checks its pattern rules on the rest |
-
-The rules look for classic chart signals, such as a ten-day climb or slide of 12% or more backed by trading volume, a sharp three-day fall that may bounce, or a sharp three-day rise that may be running out.
-
-## Project structure
+## Files in version 2
 
 ```
-README.md
-Final/
-  src.py            the whole game
-  materials/        images, your price files (1.xlsx to 10.xlsx) and the ranking board file
-  video-demo.txt    link to a video demo
+Final_pygame/
+  src.py             the screens and the main loop
+  drawing.py         drawing helpers on top of pygame-ce
+  game_rules.py      price data, rounds and the ranking board
+  ai_strategies.py   the three AI opponents
+  indicators.py      RSI and MACD
+  backtest.py        measures how often each AI wins
+  EXPLANATION.md     what changed, how the AIs work, and test results
+  materials/         images, and your price files
 ```
 
-## Built with
+To run the original instead, put the price files in `Final/materials`, then use `pip install cmu-graphics pandas openpyxl` and `python Final/src.py`.
 
-Python, [CMU Graphics](https://academy.cs.cmu.edu/desktop) for the interface, and pandas for loading the price data.
-
-Made by Sihan Liang as a term project in 2024.
+Made by Sihan Liang. The game is for practice and fun, and is not investment advice.

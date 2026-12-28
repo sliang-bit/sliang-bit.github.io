@@ -9,7 +9,7 @@ Source of <https://sliang-bit.github.io>, a plain HTML, CSS and JavaScript site.
 | [`sources/financial-statement-analysis/`](sources/financial-statement-analysis) | Report and Excel workbooks comparing Delta and American Airlines |
 | [`sources/home-depot-valuation/`](sources/home-depot-valuation) | Report, Excel model and Python package valuing Home Depot |
 | [`sources/household-energy-modeling/`](sources/household-energy-modeling) | Training scripts, experiment log and research poster |
-| [`sources/stock-trading-game/`](sources/stock-trading-game) | Python stock trading game |
+| [`sources/stock-trading-game/`](sources/stock-trading-game) | Python stock trading game: version 2 and the 2024 original |
 
 ## Not included
 
