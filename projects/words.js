@@ -27,8 +27,8 @@ addWords({
   "My own version of malloc, the function that hands out memory to programs, written for Carnegie Mellon's computer systems course. Try the problem yourself on an interactive memory map.": ["我为卡内基梅隆大学计算机系统课程编写的 malloc，也就是为程序分配内存的函数。你可以在交互式内存图上亲自体验这个问题。", "Mi propia versión de malloc, la función que reparte memoria a los programas, escrita para el curso de sistemas informáticos de Carnegie Mellon. Prueba tú mismo el problema en un mapa de memoria interactivo."],
   "Memory management": ["内存管理", "Gestión de memoria"],
   "Performance": ["性能", "Rendimiento"],
-  "Dashboard of the trading strategy backtester": ["交易策略回测系统的操作界面", "Panel del backtester de estrategias de trading"],
+  "Dashboard of the backtesting system": ["回测系统的操作界面", "Panel del sistema de backtesting"],
   "Quantitative trading · In progress · 2026": ["量化交易 · 进行中 · 2026", "Trading cuantitativo · En curso · 2026"],
-  "Building a backtester for trading strategies": ["搭建交易策略回测系统", "Un backtester para estrategias de trading"],
-  "A Python system that replays daily prices of 999 stocks to test trading rules. The system is almost ready. It runs four early strategies, two of them machine learning, and the page shows why I don't trust the returns yet.": ["一个用 Python 编写的系统，通过重放 999 只股票的每日价格来检验交易规则。系统已接近完成，目前运行四个早期策略，其中两个使用机器学习。页面也说明了我为什么还不相信这些收益。", "Un sistema en Python que reproduce los precios diarios de 999 acciones para probar reglas de trading. El sistema está casi listo. Ejecuta cuatro estrategias iniciales, dos de ellas de aprendizaje automático, y la página muestra por qué todavía no me fío de los rendimientos."]
+  "Developing trading strategies and a system to backtest them": ["开发交易策略，并搭建回测系统", "Estrategias de trading y un sistema para probarlas con datos históricos"],
+  "Two parts: four early trading strategies, two of them machine learning, and the Python system that tests them on daily prices of 999 stocks. The system is almost ready, and the page shows why I don't trust the returns yet.": ["项目分为两部分：四个早期交易策略，其中两个使用机器学习；以及用 Python 编写的系统，在 999 只股票的每日价格上检验它们。系统已接近完成，页面也说明了我为什么还不相信这些收益。", "Dos partes: cuatro estrategias de trading iniciales, dos de ellas de aprendizaje automático, y el sistema en Python que las prueba con los precios diarios de 999 acciones. El sistema está casi listo, y la página explica por qué aún no me fío de los rendimientos."]
 });
