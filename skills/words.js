@@ -1,8 +1,8 @@
 // Text of this page in the other languages: "English": ["Chinese", "Spanish"]. See assets/lang.js.
 addWords({
   "Skills | Sihan Liang": ["技能 | Sihan Liang", "Habilidades | Sihan Liang"],
-  "Finance, data and programming skills of Sihan Liang, each linked to the projects that use it.": ["Sihan Liang 的金融、数据与编程技能，每项都链接到用到它的项目。", "Habilidades de Sihan Liang en finanzas, datos y programación, con enlaces a los proyectos que las usan."],
-  "What I've learned, and the projects where I used it. Each project has its own color.": ["我学到的技能，以及用到它们的项目。每个项目都有自己的颜色。", "Lo que he aprendido y los proyectos donde lo usé. Cada proyecto tiene su color."],
+  "Finance, data and programming skills of Sihan Liang, with the projects and courses behind them.": ["Sihan Liang 的金融、数据与编程技能，以及背后的项目和课程。", "Habilidades de Sihan Liang en finanzas, datos y programación, con los proyectos y cursos que las respaldan."],
+  "What I've learned, and the projects and courses behind it. Each project has its own color.": ["我学到的技能，以及背后的项目和课程。每个项目都有自己的颜色。", "Lo que he aprendido, y los proyectos y cursos que lo respaldan. Cada proyecto tiene su color."],
   "Learning now": ["正在学习", "Aprendiendo ahora"],
   "Finance": ["金融", "Finanzas"],
   "Reading financial reports": ["阅读财务报告", "Lectura de informes financieros"],
@@ -32,9 +32,16 @@ addWords({
   "C": ["C", "C"],
   "Wrote a memory allocator for Carnegie Mellon's computer systems course.": ["为卡内基梅隆大学计算机系统课程编写了内存分配器。", "Escribí un asignador de memoria para el curso de sistemas informáticos de Carnegie Mellon."],
   "Memory allocator": ["内存分配器", "Asignador de memoria"],
-  "JavaScript and Node.js": ["JavaScript 与 Node.js", "JavaScript y Node.js"],
-  "Worked with a team to add features to a large open-source forum.": ["与团队合作，为一个大型开源论坛增加功能。", "Trabajé en equipo para añadir funciones a un gran foro de código abierto."],
+  "JavaScript and TypeScript": ["JavaScript 与 TypeScript", "JavaScript y TypeScript"],
+  "Learned in Carnegie Mellon's software engineering course (17-313), where my team added features to a large open-source forum.": ["在卡内基梅隆大学软件工程课程（17-313）中学习，我们团队为一个大型开源论坛增加了功能。", "Los aprendí en el curso de ingeniería de software de Carnegie Mellon (17-313), donde mi equipo añadió funciones a un gran foro de código abierto."],
   "Classroom forum": ["课堂论坛", "Foro para el aula"],
-  "C++": ["C++", "C++"],
-  "Arduino": ["Arduino", "Arduino"]
+  "R": ["R", "R"],
+  "Learned in a statistics course at Carnegie Mellon.": ["在卡内基梅隆大学的统计学课程中学习。", "Lo aprendí en un curso de estadística de Carnegie Mellon."],
+  "Standard ML": ["Standard ML", "Standard ML"],
+  "Learned in a functional programming course at Carnegie Mellon.": ["在卡内基梅隆大学的函数式编程课程中学习。", "Lo aprendí en un curso de programación funcional de Carnegie Mellon."],
+  "MySQL": ["MySQL", "MySQL"],
+  "Learned while studying database systems (15-445) at Carnegie Mellon.": ["在卡内基梅隆大学学习数据库系统课程（15-445）时掌握。", "Lo aprendí al estudiar sistemas de bases de datos (15-445) en Carnegie Mellon."],
+  "LaTeX": ["LaTeX", "LaTeX"],
+  "Used throughout my courses, including machine learning.": ["用于我的各门课程，包括机器学习。", "Lo uso en todos mis cursos, incluido el de aprendizaje automático."],
+  "C++, Shell, Arduino": ["C++、Shell、Arduino", "C++, Shell, Arduino"]
 });
