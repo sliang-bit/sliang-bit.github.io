@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../../assets/style.css?v=12">
   <link rel="stylesheet" href="backtester.css?v=2">
   <script src="../../assets/lang.js?v=3"></script>
-  <script src="words.js?v=2"></script>
+  <script src="words.js?v=3"></script>
 </head>
 <body>
 <header class="site">
@@ -134,7 +134,7 @@
           <dl class="walk">
             <dt>Method</dt><dd>Learn a straight-line formula. It gives each of ten inputs a weight, scores every stock, and owns the 50 best each month.</dd>
             <dt>Drawback</dt><dd>So far its ranking is no better than guessing, and it replaces its holdings about nine times a year.</dd>
-            <dt>Next</dt><dd>Add company information, such as earnings and valuation, to the price and volume inputs.</dd>
+            <dt>Next</dt><dd>Add company earnings and valuation to the inputs, if I can find reliable data for past dates.</dd>
           </dl>
         </div>
         <div class="card">
@@ -248,14 +248,14 @@
             <li><strong>Use the stock list as it was.</strong> Rank only the companies that were in the group on each past date, including those that later disappeared. This matters most, because it decides whether any result can be believed.</li>
             <li><strong>Run the test on unseen years.</strong> Choose settings on older years, then try the winner once on newer ones.</li>
             <li><strong>Make trading more realistic.</strong> Add short selling, borrowing, interest on cash, taxes and prices within the day.</li>
-            <li><strong>Practice with live prices.</strong> Run a strategy in a paper trading account before trusting it with money.</li>
+            <li><strong>Start paper trading.</strong> I am starting this now: running the strategies on live prices with practice money. There are no results yet, and it will take time before they mean anything.</li>
           </ul>
         </div>
         <div class="card">
           <h3>All the strategies</h3>
           <ul class="plan">
-            <li><strong>Control the risk.</strong> Limit how strongly a portfolio follows the market or a single industry, so a good result is not just a bolder bet.</li>
-            <li><strong>Trade less.</strong> Keep a stock until its rank falls well below the cutoff, instead of replacing it at once.</li>
+            <li><strong>Match the strategy to the industry's risk.</strong> An idea for later: track how much each industry's prices swing over time, sort industries into safety levels, and use a different strategy for each level. Riskier industries can bring bigger gains and bigger losses.</li>
+            <li><strong>Trade less.</strong> The strategies place thousands of orders over these years. I want to act on only the strongest signals, and keep a stock until its rank falls well below the cutoff.</li>
             <li><strong>Bet on differences.</strong> Own the best-ranked stocks and short the worst, so the result depends less on the market.</li>
           </ul>
         </div>
