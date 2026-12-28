@@ -7,11 +7,10 @@
   <meta name="description" content="Finance, data, programming and robotics skills of Sihan Liang, with the projects and courses behind them.">
   <link rel="stylesheet" href="../assets/style.css?v=11">
   <script src="../assets/lang.js?v=2"></script>
-  <script src="words.js?v=2"></script>
+  <script src="words.js?v=3"></script>
   <style>
     .hero.list { padding-bottom: 8px; }
     .skill-group { padding: 28px 0 12px; }
-    .skill-group:last-child { padding-bottom: 56px; }
     .skill-group ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--text-primary); }
     .skill-group li { display: grid; grid-template-columns: 250px 1fr 340px; gap: 6px 28px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--border); }
     .skill-group h3, .skill-group p { margin: 0; }
@@ -23,7 +22,16 @@
     .used-in a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     /* For a skill in progress, put <span class="learning">Learning now</span> after its name, inside the h3 */
     .learning { display: inline-block; padding: 2px 8px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font: 600 12px/1.5 system-ui, sans-serif; white-space: nowrap; vertical-align: 2px; }
+    .courses { padding: 32px 0 56px; }
+    .courses p { margin: 0 0 24px; color: var(--text-secondary); }
+    .course-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; }
+    .courses h3 { padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .courses ul { list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 1.45; }
+    .courses ul + h3 { margin-top: 32px; }
+    .courses li { display: grid; grid-template-columns: 70px 1fr; padding: 5px 0; }
+    .courses li span:first-child { white-space: nowrap; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
     @media (max-width: 900px) {
+      .course-groups { grid-template-columns: 1fr; }
       .skill-group li { grid-template-columns: 1fr; }
       .used-in { grid-column: 1; margin-top: 4px; }
       .used-in a { padding: 9px 14px; }
@@ -139,7 +147,7 @@
         </li>
         <li>
           <h3>C++</h3>
-          <p>Used in Carnegie Mellon's database systems course (15-445).</p>
+          <p>Used for database systems (15-445), which I'm teaching myself.</p>
         </li>
         <li>
           <h3>JavaScript and TypeScript</h3>
@@ -150,7 +158,7 @@
         </li>
         <li>
           <h3>R</h3>
-          <p>Learned in a statistics course (36-225) at Carnegie Mellon.</p>
+          <p>Learned in a probability course (36-225) at Carnegie Mellon.</p>
         </li>
         <li>
           <h3>Standard ML</h3>
@@ -158,7 +166,7 @@
         </li>
         <li>
           <h3>MySQL and databases <span class="learning">Learning now</span></h3>
-          <p>Studying database systems (15-445) at Carnegie Mellon.</p>
+          <p>Teaching myself database systems (15-445).</p>
         </li>
         <li>
           <h3>LaTeX</h3>
@@ -183,6 +191,61 @@
           <p>Learned in the same robotics course (16-235).</p>
         </li>
       </ul>
+    </div>
+  </section>
+  <section class="courses" id="courses">
+    <div class="wrap">
+      <h2>Courses</h2>
+      <p>Taken at Carnegie Mellon, apart from self-study.</p>
+      <div class="course-groups">
+        <div>
+          <h3>Computer science, software engineering and robotics</h3>
+          <ul>
+            <li><span>15-112</span> <span>Fundamentals of Programming and Computer Science</span></li>
+            <li><span>15-122</span> <span>Principles of Imperative Computation</span></li>
+            <li><span>15-150</span> <span>Principles of Functional Programming</span></li>
+            <li><span>15-210</span> <span>Parallel and Sequential Data Structures and Algorithms</span></li>
+            <li><span>15-213</span> <span>Introduction to Computer Systems</span></li>
+            <li><span>15-251</span> <span>Great Ideas in Theoretical Computer Science</span></li>
+            <li><span>17-313</span> <span>Foundations of Software Engineering</span></li>
+            <li><span>05-391</span> <span>Designing Human Centered Software</span></li>
+            <li><span>10-301</span> <span>Introduction to Machine Learning</span></li>
+            <li><span>16-385</span> <span>Computer Vision</span></li>
+            <li><span>16-235</span> <span>Fantastic Robots and How to Fold Them</span></li>
+            <li><span>98-393</span> <span>Student College: Introduction to MATLAB</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Mathematics, statistics and optimization</h3>
+          <ul>
+            <li><span>21-120</span> <span>Differential and Integral Calculus</span></li>
+            <li><span>21-122</span> <span>Integration and Approximation</span></li>
+            <li><span>21-128</span> <span>Mathematical Concepts and Proofs</span></li>
+            <li><span>21-241</span> <span>Matrices and Linear Transformations</span></li>
+            <li><span>21-259</span> <span>Calculus in Three Dimensions</span></li>
+            <li><span>21-260</span> <span>Differential Equations</span></li>
+            <li><span>21-292</span> <span>Operations Research I</span></li>
+            <li><span>21-369</span> <span>Numerical Methods</span></li>
+            <li><span>21-380</span> <span>Introduction to Mathematical Modeling</span></li>
+            <li><span>36-200</span> <span>Reasoning with Data</span></li>
+            <li><span>36-225</span> <span>Introduction to Probability Theory</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Finance, accounting and economics</h3>
+          <ul>
+            <li><span>21-270</span> <span>Introduction to Mathematical Finance</span></li>
+            <li><span>70-391</span> <span>Finance</span></li>
+            <li><span>70-122</span> <span>Introduction to Accounting</span></li>
+            <li><span>73-102</span> <span>Principles of Microeconomics</span></li>
+          </ul>
+          <h3>Self-study <span class="learning">Learning now</span></h3>
+          <ul>
+            <li><span>15-445</span> <span>Database Systems</span></li>
+            <li><span></span> <span>Econometrics</span></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 </main>
