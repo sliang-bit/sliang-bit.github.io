@@ -2,7 +2,7 @@
 addWords({
   "Skills | Sihan Liang": ["技能 | Sihan Liang", "Habilidades | Sihan Liang"],
   "Finance, data and programming skills of Sihan Liang, with the projects and courses behind them.": ["Sihan Liang 的金融、数据与编程技能，以及背后的项目和课程。", "Habilidades de Sihan Liang en finanzas, datos y programación, con los proyectos y cursos que las respaldan."],
-  "What I've learned, and the projects and courses behind it. Each project has its own color.": ["我学到的技能，以及背后的项目和课程。每个项目都有自己的颜色。", "Lo que he aprendido, y los proyectos y cursos que lo respaldan. Cada proyecto tiene su color."],
+  "What I've learned and what I'm learning, with the projects and courses behind it. Each project has its own color.": ["我学到的和正在学习的技能，以及背后的项目和课程。每个项目都有自己的颜色。", "Lo que he aprendido y lo que estoy aprendiendo, con los proyectos y cursos que lo respaldan. Cada proyecto tiene su color."],
   "Learning now": ["正在学习", "Aprendiendo ahora"],
   "Finance": ["金融", "Finanzas"],
   "Reading financial reports": ["阅读财务报告", "Lectura de informes financieros"],
@@ -36,12 +36,14 @@ addWords({
   "Learned in Carnegie Mellon's software engineering course (17-313), where my team added features to a large open-source forum.": ["在卡内基梅隆大学软件工程课程（17-313）中学习，我们团队为一个大型开源论坛增加了功能。", "Los aprendí en el curso de ingeniería de software de Carnegie Mellon (17-313), donde mi equipo añadió funciones a un gran foro de código abierto."],
   "Classroom forum": ["课堂论坛", "Foro para el aula"],
   "R": ["R", "R"],
-  "Learned in a statistics course at Carnegie Mellon.": ["在卡内基梅隆大学的统计学课程中学习。", "Lo aprendí en un curso de estadística de Carnegie Mellon."],
+  "Learned in a statistics course (36-225) at Carnegie Mellon.": ["在卡内基梅隆大学的统计学课程（36-225）中学习。", "Lo aprendí en un curso de estadística (36-225) de Carnegie Mellon."],
   "Standard ML": ["Standard ML", "Standard ML"],
-  "Learned in a functional programming course at Carnegie Mellon.": ["在卡内基梅隆大学的函数式编程课程中学习。", "Lo aprendí en un curso de programación funcional de Carnegie Mellon."],
-  "MySQL": ["MySQL", "MySQL"],
-  "Learned while studying database systems (15-445) at Carnegie Mellon.": ["在卡内基梅隆大学学习数据库系统课程（15-445）时掌握。", "Lo aprendí al estudiar sistemas de bases de datos (15-445) en Carnegie Mellon."],
+  "Used for functional programming in two Carnegie Mellon courses (15-150 and 15-210).": ["在卡内基梅隆大学的两门课程（15-150 和 15-210）中用于函数式编程。", "Lo usé para programación funcional en dos cursos de Carnegie Mellon (15-150 y 15-210)."],
+  "Arduino": ["Arduino", "Arduino"],
+  "Learned in a robotics course (16-235) at Carnegie Mellon.": ["在卡内基梅隆大学的机器人课程（16-235）中学习。", "Lo aprendí en un curso de robótica (16-235) de Carnegie Mellon."],
+  "MySQL and databases": ["MySQL 与数据库", "MySQL y bases de datos"],
+  "Studying database systems (15-445) at Carnegie Mellon.": ["正在卡内基梅隆大学学习数据库系统课程（15-445）。", "Estudio sistemas de bases de datos (15-445) en Carnegie Mellon."],
   "LaTeX": ["LaTeX", "LaTeX"],
   "Used throughout my courses, including machine learning.": ["用于我的各门课程，包括机器学习。", "Lo uso en todos mis cursos, incluido el de aprendizaje automático."],
-  "C++, Shell, Arduino": ["C++、Shell、Arduino", "C++, Shell, Arduino"]
+  "C++, Shell": ["C++、Shell", "C++, Shell"]
 });

@@ -22,7 +22,7 @@
     .used-in a:hover { text-decoration: underline; text-underline-offset: 3px; }
     .used-in a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     /* For a skill in progress, put <span class="learning">Learning now</span> after its name, inside the h3 */
-    .learning { display: inline-block; margin-left: 8px; padding: 2px 8px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font: 600 12px/1.5 system-ui, sans-serif; white-space: nowrap; vertical-align: 2px; }
+    .learning { display: inline-block; padding: 2px 8px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font: 600 12px/1.5 system-ui, sans-serif; white-space: nowrap; vertical-align: 2px; }
     @media (max-width: 900px) {
       .skill-group li { grid-template-columns: 1fr; }
       .used-in { grid-column: 1; margin-top: 4px; }
@@ -41,7 +41,7 @@
   <section class="hero list">
     <div class="wrap">
       <h1>Skills</h1>
-      <p class="lede">What I've learned, and the projects and courses behind it. Each project has its own color.</p>
+      <p class="lede">What I've learned and what I'm learning, with the projects and courses behind it. Each project has its own color.</p>
     </div>
   </section>
   <section class="skill-group">
@@ -146,22 +146,26 @@
         </li>
         <li>
           <h3>R</h3>
-          <p>Learned in a statistics course at Carnegie Mellon.</p>
+          <p>Learned in a statistics course (36-225) at Carnegie Mellon.</p>
         </li>
         <li>
           <h3>Standard ML</h3>
-          <p>Learned in a functional programming course at Carnegie Mellon.</p>
+          <p>Used for functional programming in two Carnegie Mellon courses (15-150 and 15-210).</p>
         </li>
         <li>
-          <h3>MySQL</h3>
-          <p>Learned while studying database systems (15-445) at Carnegie Mellon.</p>
+          <h3>Arduino</h3>
+          <p>Learned in a robotics course (16-235) at Carnegie Mellon.</p>
+        </li>
+        <li>
+          <h3>MySQL and databases <span class="learning">Learning now</span></h3>
+          <p>Studying database systems (15-445) at Carnegie Mellon.</p>
         </li>
         <li>
           <h3>LaTeX</h3>
           <p>Used throughout my courses, including machine learning.</p>
         </li>
         <li>
-          <h3>C++, Shell, Arduino</h3>
+          <h3>C++, Shell</h3>
         </li>
       </ul>
     </div>
