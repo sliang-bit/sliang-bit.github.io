@@ -110,12 +110,12 @@ addWords({
   "Choose settings on older years, then try the winner once on newer ones.": ["用较早的年份选参数，再用较新的年份只检验一次最优者。", "Elegir los ajustes con años antiguos y probar el ganador una sola vez con los más recientes."],
   "Make trading more realistic.": ["让交易更真实。", "Hacer el trading más realista."],
   "Add short selling, borrowing, interest on cash, taxes and prices within the day.": ["加入卖空、借款、现金利息、税费和日内价格。", "Añadir ventas en corto, préstamos, intereses sobre el efectivo, impuestos y precios dentro del día."],
-  "Run a strategy in a paper trading account before trusting it with money.": ["在投入真钱之前，先在模拟交易账户中运行策略。", "Ejecutar una estrategia en una cuenta de práctica antes de confiarle dinero."],
+  "I am starting this now: running the strategies on live prices with practice money. There are no results yet, and it will take time before they mean anything.": ["我现在正开始做这件事：用虚拟资金在实时价格上运行策略。目前还没有结果，而且需要一段时间，结果才有意义。", "Lo estoy empezando ahora: ejecutar las estrategias con precios en vivo y dinero de práctica. Aún no hay resultados, y hará falta tiempo para que signifiquen algo."],
   "The strategies": ["策略", "Las estrategias"],
-  "Control the risk.": ["控制风险。", "Controlar el riesgo."],
-  "Limit how strongly a portfolio follows the market or a single industry, so a good result is not just a bolder bet.": ["限制组合跟随市场或单一行业的程度，避免好结果只是因为下注更大胆。", "Limitar cuánto sigue una cartera al mercado o a un solo sector, para que un buen resultado no sea solo una apuesta más atrevida."],
+  "Match the strategy to the industry's risk.": ["让策略与行业风险相匹配。", "Adaptar la estrategia al riesgo del sector."],
+  "An idea for later: track how much each industry's prices swing over time, sort industries into safety levels, and use a different strategy for each level. Riskier industries can bring bigger gains and bigger losses.": ["以后的想法：持续跟踪每个行业的价格波动，把行业划分为不同的安全等级，并为每个等级使用不同的策略。风险较高的行业可能带来更大的收益，也可能带来更大的亏损。", "Una idea para más adelante: seguir cuánto oscilan los precios de cada sector, ordenar los sectores por nivel de seguridad y usar una estrategia distinta en cada nivel. Los sectores con más riesgo pueden dar mayores ganancias y mayores pérdidas."],
   "Trade less.": ["减少交易。", "Operar menos."],
-  "Keep a stock until its rank falls well below the cutoff, instead of replacing it at once.": ["等股票排名明显跌出门槛后再卖出，而不是立刻替换。", "Conservar una acción hasta que su puesto caiga muy por debajo del corte, en lugar de cambiarla enseguida."],
+  "The strategies place thousands of orders over these years. I want to act on only the strongest signals, and keep a stock until its rank falls well below the cutoff.": ["这些年里，策略下了数千笔订单。我希望只对最强的信号采取行动，并在股票排名明显跌出门槛之前继续持有。", "Las estrategias hacen miles de órdenes en estos años. Quiero actuar solo con las señales más fuertes y conservar una acción hasta que su puesto caiga muy por debajo del corte."],
   "Bet on differences.": ["押注差异。", "Apostar por las diferencias."],
   "Own the best-ranked stocks and short the worst, so the result depends less on the market.": ["持有排名最高的股票，同时卖空排名最低的股票，使结果较少依赖市场。", "Tener las acciones mejor clasificadas y vender en corto las peores, para que el resultado dependa menos del mercado."],
   "It ended with {0}, against {1} for buying and holding. This simple rule did better than both models here. The number is too good to believe, for the reasons below.": ["最终为 {0}，而买入并持有为 {1}。在这里，这条简单规则的表现胜过两个模型。这个数字好得难以置信，原因见下文。", "Terminó con {0}, frente a {1} de comprar y mantener. Aquí, esta regla sencilla fue mejor que los dos modelos. El número es demasiado bueno para creerlo, por las razones de más abajo."],
@@ -135,7 +135,7 @@ addWords({
   "Test it again on the stock list as it stood on each past date.": ["用过去每个日期当时的股票名单重新检验。", "Probarla de nuevo con la lista de acciones de cada fecha pasada."],
   "Learn a straight-line formula. It gives each of ten inputs a weight, scores every stock, and owns the 50 best each month.": ["学习一个线性公式。它给十个输入各赋一个权重，为每只股票打分，每月持有得分最高的 50 只。", "Aprender una fórmula lineal. Da un peso a cada uno de diez datos, puntúa todas las acciones y tiene las 50 mejores cada mes."],
   "So far its ranking is no better than guessing, and it replaces its holdings about nine times a year.": ["目前它的排名并不比瞎猜更好，而且每年大约更换九次持仓。", "Por ahora su clasificación no es mejor que adivinar, y renueva la cartera unas nueve veces al año."],
-  "Add company information, such as earnings and valuation, to the price and volume inputs.": ["在价格和成交量之外，加入盈利、估值等公司信息。", "Añadir información de las empresas, como beneficios y valoración, a los datos de precio y volumen."],
+  "Add company earnings and valuation to the inputs, if I can find reliable data for past dates.": ["如果能找到可靠的历史数据，就把公司的盈利和估值加入输入。", "Añadir los beneficios y la valoración de las empresas a los datos, si encuentro información fiable de fechas pasadas."],
   "Learn with decision trees. It builds 200 small trees, each correcting the ones before it, so it can pick up curves and combinations a straight line cannot.": ["用决策树学习。它建立 200 棵小型决策树，每一棵都修正前面的树，因此能捕捉线性公式无法表达的曲线和组合关系。", "Aprender con árboles de decisión. Crea 200 árboles pequeños, cada uno corrige a los anteriores, y así capta curvas y combinaciones que una línea recta no puede."],
   "It is more complex than ridge regression, but its predictions are not measurably better.": ["它比岭回归更复杂，但预测并没有可衡量的优势。", "Es más complejo que la regresión ridge, pero sus predicciones no son mejores de forma medible."],
   "Tune it on older years only, and compare it with XGBoost and neural networks.": ["只用较早的年份调整参数，并与 XGBoost 和神经网络比较。", "Ajustarlo solo con años antiguos y compararlo con XGBoost y redes neuronales."],
@@ -143,5 +143,5 @@ addWords({
   "What the models look at": ["模型看什么", "Qué miran los modelos"],
   "Strategies": ["策略", "Estrategias"],
   "All the strategies": ["所有策略", "Todas las estrategias"],
-  "Practice with live prices.": ["用实时价格练习。", "Practicar con precios en vivo."]
+  "Start paper trading.": ["开始模拟交易。", "Empezar a operar en simulado."]
 });
