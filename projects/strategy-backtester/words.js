@@ -1,13 +1,13 @@
 // Text of this page in the other languages: "English": ["Chinese", "Spanish"]. See assets/lang.js.
 addWords({
-  "Trading Strategy Backtester | Sihan Liang": ["交易策略回测系统 | Sihan Liang", "Backtester de estrategias de trading | Sihan Liang"],
+  "Trading Strategies and Backtesting System | Sihan Liang": ["交易策略与回测系统 | Sihan Liang", "Estrategias de trading y sistema de backtesting | Sihan Liang"],
   "The system": ["系统", "El sistema"],
   "Try it": ["动手试试", "Pruébalo"],
   "Results": ["结果", "Resultados"],
   "What to doubt": ["存疑之处", "Qué poner en duda"],
   "What's next": ["下一步", "Próximos pasos"],
   "Project · Quantitative trading · 2026": ["项目 · 量化交易 · 2026", "Proyecto · Trading cuantitativo · 2026"],
-  "Building a backtester for trading strategies": ["搭建交易策略回测系统", "Un backtester para estrategias de trading"],
+  "Developing trading strategies and a system to backtest them": ["开发交易策略，并搭建回测系统", "Estrategias de trading y un sistema para probarlas con datos históricos"],
   "NumPy": ["NumPy", "NumPy"],
   "Streamlit": ["Streamlit", "Streamlit"],
 
@@ -73,11 +73,11 @@ addWords({
   "Run the test on unseen years.": ["在未见过的年份上检验。", "Hacer la prueba con años no vistos."],
   "Price data: Tiingo, licensed for personal use, so prices and the data files are not shared here. The stock list was built from Nasdaq's public stock screener on December 3, 2026. The results are simulated, not from real trades. This page describes a personal project. It is not investment advice or a recommendation to buy or sell any security. Past performance, simulated or real, does not guarantee future results.": ["价格数据来自 Tiingo，仅授权个人使用，因此这里不提供价格和数据文件。股票名单根据纳斯达克的公开股票筛选器于 2026 年 12 月 3 日生成。结果为模拟所得，并非真实交易。本页介绍的是个人项目，不构成投资建议，也不构成买卖任何证券的推荐。过往表现，无论模拟还是真实，都不保证未来结果。", "Datos de precios: Tiingo, con licencia de uso personal, por lo que aquí no se comparten precios ni archivos de datos. La lista de acciones se creó con el buscador público de acciones del Nasdaq el 3 de diciembre de 2026. Los resultados son simulados, no de operaciones reales. Esta página describe un proyecto personal. No es asesoramiento de inversión ni una recomendación de comprar o vender ningún valor. El rendimiento pasado, simulado o real, no garantiza resultados futuros."],
 
-  "A work in progress: a Python backtester that replays daily prices of about 1,000 stocks, with four early trading strategies, two of them machine learning, and an honest look at what the results leave out.": ["进行中的项目：用 Python 编写的回测系统，重放约 1,000 只股票的每日价格。包含四个早期交易策略，其中两个使用机器学习，并如实说明结果中缺少了什么。", "Proyecto en curso: un backtester en Python que reproduce los precios diarios de unas 1,000 acciones, con cuatro estrategias iniciales, dos de ellas de aprendizaje automático, y una mirada honesta a lo que los resultados no incluyen."],
+  "A work in progress in two parts: developing trading strategies, two of them machine learning so far, and building the Python system that backtests them on daily prices of about 1,000 stocks.": ["进行中的项目，分为两部分：开发交易策略（目前其中两个使用机器学习），以及用 Python 搭建回测系统，在约 1,000 只股票的每日价格上检验它们。", "Proyecto en curso con dos partes: desarrollar estrategias de trading, dos de ellas de aprendizaje automático por ahora, y crear el sistema en Python que las prueba con los precios diarios de unas 1,000 acciones."],
   "The models": ["模型", "Los modelos"],
-  "A backtest replays history to ask how a trading rule would have done. It is easy to get a beautiful answer that is wrong, so I am building a system of my own where every trade can be checked by hand. It runs four early strategies so far, and two of them learn from data.": ["回测就是重放历史，看一条交易规则当时会有怎样的表现。得到一个漂亮却错误的答案很容易，所以我正在搭建自己的系统，其中每一笔交易都可以手工核对。目前它运行四个早期策略，其中两个会从数据中学习。", "Un backtest reproduce la historia para ver cómo habría funcionado una regla de trading. Es fácil obtener una respuesta preciosa y equivocada, así que estoy creando mi propio sistema, en el que cada operación se puede comprobar a mano. Por ahora ejecuta cuatro estrategias iniciales, y dos de ellas aprenden de los datos."],
+  "This project has two parts. One is developing trading strategies: four early ones so far, two of which learn from data. The other is the backtesting system that tests them by replaying history. It is easy to get a beautiful answer that is wrong, so I am building my own, where every trade can be checked by hand.": ["这个项目分为两部分。一部分是开发交易策略：目前有四个早期策略，其中两个会从数据中学习。另一部分是回测系统，通过重放历史来检验这些策略。得到一个漂亮却错误的答案很容易，所以我正在搭建自己的系统，其中每一笔交易都可以手工核对。", "Este proyecto tiene dos partes. Una es desarrollar estrategias de trading: por ahora cuatro iniciales, y dos de ellas aprenden de los datos. La otra es el sistema de backtesting, que las pone a prueba reproduciendo la historia. Es fácil obtener una respuesta preciosa y equivocada, así que estoy creando mi propio sistema, en el que cada operación se puede comprobar a mano."],
   "Currently working on this.": ["正在开发中。", "Trabajo en ello ahora."],
-  "The backtesting system is almost ready. The strategies are early, simple versions, there to put the system to work. Last updated in December 2026.": ["回测系统已接近完成。策略还是早期的简单版本，用来让系统运转起来。最后更新于 2026 年 12 月。", "El sistema de backtesting está casi listo. Las estrategias son versiones iniciales y sencillas, para poner el sistema a trabajar. Última actualización: diciembre de 2026."],
+  "The backtesting system is almost ready. The strategies are early, simple versions that I am still developing. Last updated in December 2026.": ["回测系统已接近完成。策略还是早期的简单版本，我仍在继续开发。最后更新于 2026 年 12 月。", "El sistema de backtesting está casi listo. Las estrategias son versiones iniciales y sencillas que sigo desarrollando. Última actualización: diciembre de 2026."],
   "The dashboard in its first version, testing four stocks.": ["第一版操作界面，正在测试四只股票。", "El panel en su primera versión, probando cuatro acciones."],
   "Compare with the market.": ["与市场比较。", "Comparar con el mercado."],
   "Every result stands next to an S&P 500 fund, a Nasdaq fund and holding the same stocks.": ["每个结果都与标普 500 基金、纳斯达克基金以及持有同样的股票放在一起比较。", "Cada resultado aparece junto a un fondo del S&P 500, un fondo del Nasdaq y el resultado de mantener las mismas acciones."],

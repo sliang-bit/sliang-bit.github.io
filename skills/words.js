@@ -24,7 +24,7 @@ addWords({
   "Stock trading game": ["股票交易游戏", "Juego bursátil"],
   "Backtesting": ["回测", "Backtesting"],
   "Building a system that tests trading strategies on daily stock prices. Also tested three game opponents over 28,046 rounds.": ["正在搭建一个用每日股价检验交易策略的系统；还用 28,046 轮测试了三个游戏对手。", "Estoy creando un sistema que prueba estrategias de trading con precios diarios. También probé tres rivales de un juego en 28,046 rondas."],
-  "Strategy backtester": ["策略回测系统", "Backtester de estrategias"],
+  "Trading strategies and backtesting system": ["交易策略与回测系统", "Estrategias de trading y sistema de backtesting"],
   "Preparing data": ["数据处理", "Preparación de datos"],
   "Narrowed 290 columns to 18 inputs, turned text into numbers and filtered outliers.": ["从 290 列中选出 18 个输入变量，把文本转换为数字，并过滤异常值。", "Reduje 290 columnas a 18 variables, convertí texto en números y filtré valores atípicos."],
   "Programming": ["编程", "Programación"],
