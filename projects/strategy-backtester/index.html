@@ -6,9 +6,9 @@
   <title>Trading Strategies and Backtesting System | Sihan Liang</title>
   <meta name="description" content="A work in progress in two parts: developing trading strategies, two of them machine learning so far, and building the Python system that backtests them on daily prices of about 1,000 stocks.">
   <link rel="stylesheet" href="../../assets/style.css?v=12">
-  <link rel="stylesheet" href="backtester.css?v=2">
+  <link rel="stylesheet" href="backtester.css?v=3">
   <script src="../../assets/lang.js?v=3"></script>
-  <script src="words.js?v=4"></script>
+  <script src="words.js?v=5"></script>
 </head>
 <body>
 <header class="site">
@@ -34,7 +34,7 @@
       <div class="eyebrow">Project · Quantitative trading · 2026</div>
       <h1>Developing trading strategies and a system to backtest them</h1>
       <p class="lede">
-        This project has two parts. One is developing trading strategies: four early ones so far, two of which learn from data. The other is the backtesting system that tests them by replaying history. It is easy to get a beautiful answer that is wrong, so I am building my own, where every trade can be checked by hand.
+        This project has two parts. One is developing trading strategies: three early ones so far, led by two machine learning models. The other is the backtesting system that tests them by replaying history. It is easy to get a beautiful answer that is wrong, so I am building my own, where every trade can be checked by hand.
       </p>
       <p class="progress-note"><strong>Currently working on this.</strong> The backtesting system is almost ready. The strategies are early, simple versions that I am still developing. Last updated in December 2026.</p>
       <div class="tags">
@@ -54,7 +54,7 @@
       <h2>What the system does today</h2>
       <p class="sub">It reads daily prices for 999 stocks listed on the NYSE and Nasdaq, simulates a portfolio day by day, and compares each strategy with simply buying the same stocks and holding them.</p>
       <div class="system">
-        <figure><a href="files/dashboard.png" target="_blank" rel="noopener"><img class="cover" src="files/dashboard.png" alt="The backtester's dashboard: settings on the left, and on the right the return, Sharpe ratio, worst drawdown and portfolio value of a test on four stocks"></a><figcaption>The dashboard in its first version, testing four stocks.</figcaption></figure>
+        <figure><a href="files/dashboard.png" target="_blank" rel="noopener"><img class="cover" src="files/dashboard.png" alt="The backtester's dashboard: settings on the left, and on the right the return, Sharpe ratio, worst drawdown and portfolio value of a test on four stocks"></a><figcaption>The dashboard in its first version, testing a moving-average rule on four stocks.</figcaption></figure>
         <ol class="steps">
           <li><strong>Decide at the close.</strong> The strategy sees prices up to that day's close, and nothing later.</li>
           <li><strong>Trade at the next open.</strong> No trade uses a price that was already gone when the decision was made.</li>
@@ -69,8 +69,8 @@
 
   <section class="block band" id="try">
     <div class="wrap">
-      <h2>Try the first strategy yourself</h2>
-      <p class="sub">The same trading rules, running in your browser on made-up prices. The strategy owns the stock while its fast average is above its slow average.</p>
+      <h2>See how a backtest works</h2>
+      <p class="sub">A simple example on made-up prices, running in your browser. It owns the stock while its fast average is above its slow average. This shows how testing works and is not one of my strategies.</p>
       <div class="card try">
         <div class="knobs">
           <div class="knob">
@@ -89,7 +89,7 @@
         </div>
         <div>
           <div class="outcome">
-            <div><span>This strategy</span><b id="r-strategy"></b></div>
+            <div><span>This rule</span><b id="r-strategy"></b></div>
             <div><span>Buy and hold</span><b id="r-hold"></b></div>
             <div><span>Orders</span><b id="r-orders"></b></div>
           </div>
@@ -110,14 +110,22 @@
   <section class="block" id="models">
     <div class="wrap">
       <h2>How each strategy works</h2>
-      <p class="sub">Two follow a fixed rule and two learn from data. All of them are early versions, so each comes with a known drawback and the improvement I plan next.</p>
+      <p class="sub">Machine learning is my priority, so the two models that learn from data come first, followed by one fixed rule. All three are early versions, so each comes with a known drawback and the improvement I plan next.</p>
       <div class="grid cols-2">
-        <div class="card">
-          <h3>Moving-average crossover</h3>
+        <div class="card lead">
+          <h3>LightGBM</h3>
           <dl class="walk">
-            <dt>Method</dt><dd>Follow the trend. Own a stock while its 50-day average price is above its 200-day average, and sell when it drops below.</dd>
-            <dt>Drawback</dt><dd>It reacts late, keeps about a third of the money in cash, and earned less than buying and holding.</dd>
-            <dt>Next</dt><dd>Choose the two average lengths on older years, then check them once on newer ones.</dd>
+            <dt>Method</dt><dd>Learn with decision trees. It builds 200 small trees, each correcting the ones before it, so it can pick up curves and combinations a straight line cannot. It scores every stock from ten inputs and owns the 50 best each month.</dd>
+            <dt>Drawback</dt><dd>So far its ranking is no better than guessing. It is also more complex than ridge regression without being measurably better.</dd>
+            <dt>Next</dt><dd>Tune it on older years only, and compare it with XGBoost and neural networks.</dd>
+          </dl>
+        </div>
+        <div class="card">
+          <h3>Ridge regression</h3>
+          <dl class="walk">
+            <dt>Method</dt><dd>Learn a straight-line formula. It gives each of ten inputs a weight, scores every stock, and owns the 50 best each month.</dd>
+            <dt>Drawback</dt><dd>Its ranking is no better than guessing so far either, and it replaces its holdings about nine times a year.</dd>
+            <dt>Next</dt><dd>Add company earnings and valuation to the inputs, if I can find reliable data for past dates.</dd>
           </dl>
         </div>
         <div class="card">
@@ -126,22 +134,6 @@
             <dt>Method</dt><dd>Buy recent winners. Each month, own the 50 stocks that rose most over the past year, leaving out the latest month.</dd>
             <dt>Drawback</dt><dd>Its huge return is inflated by a list of companies already known to have survived, and it fell 41% at its worst.</dd>
             <dt>Next</dt><dd>Test it again on the stock list as it stood on each past date.</dd>
-          </dl>
-        </div>
-        <div class="card">
-          <h3>Ridge regression</h3>
-          <dl class="walk">
-            <dt>Method</dt><dd>Learn a straight-line formula. It gives each of ten inputs a weight, scores every stock, and owns the 50 best each month.</dd>
-            <dt>Drawback</dt><dd>So far its ranking is no better than guessing, and it replaces its holdings about nine times a year.</dd>
-            <dt>Next</dt><dd>Add company earnings and valuation to the inputs, if I can find reliable data for past dates.</dd>
-          </dl>
-        </div>
-        <div class="card">
-          <h3>LightGBM</h3>
-          <dl class="walk">
-            <dt>Method</dt><dd>Learn with decision trees. It builds 200 small trees, each correcting the ones before it, so it can pick up curves and combinations a straight line cannot.</dd>
-            <dt>Drawback</dt><dd>It is more complex than ridge regression, but its predictions are not measurably better.</dd>
-            <dt>Next</dt><dd>Tune it on older years only, and compare it with XGBoost and neural networks.</dd>
           </dl>
         </div>
       </div>
@@ -167,13 +159,12 @@
 
   <section class="block band" id="results">
     <div class="wrap">
-      <h2>Four strategies on real prices</h2>
+      <h2>Three strategies on real prices</h2>
       <p class="sub">Each starts with $100,000 on January 4, 2016 and runs to December 2, 2026, on the same stocks and with the same costs. The settings were picked in advance, not tuned on these results.</p>
       <div class="choices" role="group" aria-label="Strategy">
-        <button type="button" data-run="sma" aria-pressed="true"><strong>Moving-average crossover</strong></button>
-        <button type="button" data-run="momentum" aria-pressed="false"><strong>Monthly momentum</strong></button>
+        <button type="button" data-run="lightgbm" aria-pressed="true"><strong>LightGBM</strong></button>
         <button type="button" data-run="ridge" aria-pressed="false"><strong>Ridge regression</strong></button>
-        <button type="button" data-run="lightgbm" aria-pressed="false"><strong>LightGBM</strong></button>
+        <button type="button" data-run="momentum" aria-pressed="false"><strong>Monthly momentum</strong></button>
       </div>
       <div class="results">
         <div class="card chart-card">
@@ -190,6 +181,7 @@
         </div>
       </div>
       <p class="reading" id="run-reading"></p>
+      <p class="dropped">I also tested a moving-average rule and dropped it after seeing its result: it returned 185%, against 452% for buying and holding the same stocks.</p>
       <div class="grid cols-2 verdicts">
         <div class="card table-wrap">
           <h3>Can the models predict yet? Not measurably.</h3>
@@ -197,8 +189,8 @@
           <table>
             <thead><tr><th></th><th>Average score</th><th>Months above zero</th></tr></thead>
             <tbody>
-              <tr><td>Ridge regression</td><td>0.006</td><td>52%</td></tr>
               <tr><td>LightGBM</td><td>0.005</td><td>52%</td></tr>
+              <tr><td>Ridge regression</td><td>0.006</td><td>52%</td></tr>
               <tr><td>Monthly momentum</td><td>−0.003</td><td>50%</td></tr>
             </tbody>
           </table>
@@ -222,7 +214,7 @@
         </div>
         <div class="card">
           <h3>Frequent trading is fragile</h3>
-          <p>The two models replace their whole portfolio about eight or nine times a year. If each fill were 0.20% worse than the opening price instead of 0.05%, ridge regression would drop from 26.4% to 22.7% a year, and LightGBM from 29.0% to 25.7%.</p>
+          <p>The two models replace their whole portfolio about eight or nine times a year. If each fill were 0.20% worse than the opening price instead of 0.05%, LightGBM would drop from 29.0% to 25.7% a year, and ridge regression from 26.4% to 22.7%.</p>
         </div>
         <div class="card">
           <h3>One path, one setting</h3>
@@ -265,7 +257,7 @@
 </main>
 
 <footer class="site"><div class="wrap">© 2026 Sihan Liang · <a href="../index.html">Back to all projects</a></div></footer>
-<script src="results.js?v=2"></script>
-<script src="backtester.js?v=2"></script>
+<script src="results.js?v=3"></script>
+<script src="backtester.js?v=3"></script>
 </body>
 </html>

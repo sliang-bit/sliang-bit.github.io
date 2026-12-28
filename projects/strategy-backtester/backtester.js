@@ -109,7 +109,7 @@
     ['drawdown', t('Worst drawdown'), t('Largest fall from a peak'), (v) => percent(v)],
     ['turnover', t('Turnover per year'), t('Share of the portfolio traded'), orDash((v) => percent(v))],
   ];
-  const TITLES = { sma: t('Moving-average crossover'), momentum: t('Monthly momentum'), ridge: t('Ridge regression'), lightgbm: t('LightGBM') };
+  const TITLES = { lightgbm: t('LightGBM'), ridge: t('Ridge regression'), momentum: t('Monthly momentum') };
   const FIRST_YEAR = 2016;
 
   function monthName(i, style) {
@@ -133,7 +133,6 @@
     const last = run.months.length - 1;
     const ends = [dollars(run.months[last]), dollars(hold.months[last])];
     $('run-reading').textContent = {
-      sma: t('It ended with {0}, against {1} for buying and holding. It fell less at its worst, but it spent about a third of the money sitting in cash while prices rose.', ...ends),
       momentum: t('It ended with {0}, against {1} for buying and holding. This simple rule did better than both models here. The number is too good to believe, for the reasons below.', ...ends),
       ridge: t('It ended with {0}, against {1} for buying and holding, but at one point it had lost almost half its value. A high number like this is not proof that the model works, as the score below shows.', ...ends),
       lightgbm: t('It ended with {0}, against {1} for buying and holding, with a deeper fall on the way. It beat ridge regression here, but its predictions were not measurably better.', ...ends),
@@ -222,5 +221,5 @@
 
   drawWalk();
   drawDemo();
-  drawRun('sma');
+  drawRun('lightgbm');
 })();
