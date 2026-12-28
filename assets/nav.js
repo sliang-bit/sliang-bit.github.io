@@ -1,5 +1,6 @@
 // Entries in the bar at the top of every page.
 // To add one, add a line here: the label, then the page's path from the site's root folder.
+// Then raise the ?v= number on nav.js in every page, so browsers don't keep the old list.
 const NAV_ENTRIES = [
   ["Home", "index.html"],
   ["Projects", "projects/index.html"],
