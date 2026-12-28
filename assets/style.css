@@ -71,6 +71,8 @@ header.site > .wrap { display: flex; align-items: center; justify-content: space
 header.site a.brand { flex: none; line-height: 48px; font-weight: 700; text-decoration: none; color: var(--text-primary); }
 /* With more entries than fit beside the name, the menu moves to its own row and scrolls sideways. */
 nav.main { display: flex; gap: 4px; height: 56px; max-width: 100%; overflow-x: auto; }
+/* Wide screens: center the entries, with the name on the left. */
+@media (min-width: 761px) { header.site > .wrap { display: grid; grid-template-columns: 1fr auto 1fr; } header.site a.brand { justify-self: start; } }
 nav.main a { flex: none; display: flex; align-items: center; padding: 0 14px; border-bottom: 3px solid transparent; border-top: 3px solid transparent; text-decoration: none; color: var(--text-primary); font-size: 16px; font-weight: 600; white-space: nowrap; }
 nav.main a:hover { background: color-mix(in srgb, var(--surface-1) 35%, transparent); }
 nav.main a[aria-current] { border-bottom-color: var(--accent); }
