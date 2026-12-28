@@ -23,7 +23,7 @@
      --bar      top bar                       --tint    opening section and highlighted sections
      --bar-sub  "On this page" bar            --alt     second light color for cards
      --accent   buttons, links, step numbers  --art     picture behind the opening section */
-:root      { --bar: #d9dee5; --bar-sub: #e9edf1; --tint: #f1f3f6; --alt: #e9edf2; --accent: #3b5173; --art: url("art/ribbons.svg"); }  /* home page and project list: gray */
+:root      { --bar: #d9dee5; --bar-sub: #e9edf1; --tint: #f1f3f6; --alt: #e9edf2; --accent: #3b5173; }  /* home page and project list: gray */
 .t-orange  { --bar: #ffc78f; --bar-sub: #ffe6cb; --tint: #ffeedb; --alt: #fff4cf; --accent: #b4480f; --art: url("art/build.svg"); }  /* Home Depot */
 .t-flag    { --bar: #bcd3f5; --bar-sub: #fbdcdf; --tint: #eaf1fc; --alt: #fdeaec; --accent: #1f3f86; --art: url("art/flag.svg"); --series-2: #cf2f45; }  /* Delta vs. American: red and blue */
 .t-leaf    { --bar: #c4e5a8; --bar-sub: #e3f3d5; --tint: #f0f8e7; --alt: #fdf6d3; --accent: #39691f; --art: url("art/homes.svg"); }  /* household energy */
@@ -81,11 +81,12 @@ nav.sections a { text-decoration: none; color: var(--text-primary); font-size: 1
 nav.sections a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .hero { padding: 56px 0 44px; }
-.hero, .intro { position: relative; isolation: isolate; background: var(--tint); }
-.hero::before, .intro::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--art) right bottom / cover no-repeat; }
+.hero, .intro { background: var(--tint); }
+.hero { position: relative; isolation: isolate; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--art) right bottom / cover no-repeat; }
 .t-teal .hero::before { background-position: right top; background-size: auto 470px; } /* tall section with a screenshot */
-@media (max-width: 760px) { .hero::before, .intro::before { opacity: .55; } }
-@media (prefers-color-scheme: dark) { .hero::before, .intro::before { opacity: .1; } }
+@media (max-width: 760px) { .hero::before { opacity: .55; } }
+@media (prefers-color-scheme: dark) { .hero::before { opacity: .1; } }
 .hero.list { background: none; }
 .hero.list::before { content: none; }
 .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--text-secondary); font-weight: 600; }
