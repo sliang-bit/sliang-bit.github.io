@@ -134,15 +134,36 @@ footer.site { padding: 32px 0 48px; color: var(--text-secondary); font-size: 13p
 @media (max-width: 600px) { .project-card { grid-template-columns: 1fr; } .project-card img { width: 100%; } }
 @media (max-width: 600px) { nav.sections { display: none; } html { scroll-padding-top: 64px; } }
 
-/* Home page: short intro, then one large button to the projects */
-body.home { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
-.home main { width: 100%; flex: 1; display: flex; flex-direction: column; padding-bottom: 40px; }
-.intro { padding: clamp(48px, 10vh, 104px) 0 clamp(32px, 6vh, 56px); }
-.intro h1 { font-size: clamp(44px, 8vw, 80px); letter-spacing: -.02em; line-height: 1.05; margin: 0 0 20px; }
-.intro p { font-size: clamp(18px, 2.4vw, 22px); color: var(--text-secondary); margin: 0; }
-.projects-button { flex: 1; min-height: 220px; max-height: 420px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 32px clamp(24px, 6vw, 72px); border-radius: var(--radius); background: #1f6fcb; color: #fff; text-decoration: none; font-size: clamp(32px, 6vw, 60px); font-weight: 700; line-height: 1.1; letter-spacing: -.01em; transition: background .15s; }
+/* Home page: intro, button to all projects, three featured projects */
+.intro { background: var(--surface-1); border-bottom: 1px solid var(--border); padding: clamp(40px, 7vh, 76px) 0 clamp(36px, 6vh, 64px); }
+.intro .wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px 56px; align-items: end; }
+.intro h1 { font-size: clamp(44px, 7vw, 76px); letter-spacing: -.02em; line-height: 1.05; margin: 0 0 18px; }
+.intro p { font-size: 18px; color: var(--text-secondary); margin: 0; }
+.intro .about { font-size: 20px; line-height: 1.5; color: var(--text-primary); }
+.featured { padding: 28px 0 56px; }
+.featured h2 { margin: 36px 0 16px; }
+.projects-button { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 92px; padding: 20px clamp(24px, 4vw, 40px); border-radius: var(--radius); background: #1f6fcb; color: #fff; text-decoration: none; font-size: clamp(24px, 3.4vw, 32px); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; transition: background .15s; }
 .projects-button:hover { background: #185caa; }
-.projects-button:focus-visible { outline: 3px solid var(--text-primary); outline-offset: 4px; }
+.projects-button:focus-visible, .feature:focus-visible { outline: 3px solid var(--text-primary); outline-offset: 4px; }
 .projects-button svg { flex: none; width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
 .projects-button:hover svg { transform: translateX(8px); }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.feature { padding: 0; overflow: hidden; text-decoration: none; color: inherit; transition: border-color .15s; }
+.feature:hover { border-color: var(--accent); }
+.feature:hover h3 { color: var(--accent); }
+.feature-text { padding: 18px 20px 22px; }
+.feature h3 { font-size: 19px; line-height: 1.3; margin: 6px 0 8px; }
+.pic { display: block; width: 100%; height: auto; background: color-mix(in srgb, var(--series-1) 9%, var(--surface-1)); border-bottom: 1px solid var(--border); }
+.pic text { font-size: 15px; fill: var(--text-secondary); }
+.pic .strong { font-weight: 700; fill: var(--text-primary); }
+.pic .on { font-size: 20px; font-weight: 700; fill: #fff; }
+.pic .on.dark { fill: #191919; }
+.pic .s1 { fill: var(--series-1); }
+.pic .s2 { fill: var(--series-2); }
+.pic .panel { fill: var(--surface-1); stroke: var(--border); }
+.pic .avatar { fill: #69717a; }
+.pic .line { fill: var(--border); }
+.pic .dots { fill: none; stroke: var(--series-1); stroke-width: 4; stroke-linecap: round; opacity: .45; }
+.pic .ideal { stroke: var(--text-primary); stroke-width: 1.5; }
+@media (max-width: 860px) { .features, .intro .wrap { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .projects-button svg { transition: none; } .projects-button:hover svg { transform: none; } }
