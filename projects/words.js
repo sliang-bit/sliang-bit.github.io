@@ -20,5 +20,11 @@ addWords({
   "Teamwork": ["团队合作", "Trabajo en equipo"],
   "Start page of the stock trading game": ["股票交易游戏的开始页面", "Pantalla de inicio del juego bursátil"],
   "Python game · 2024, rebuilt in 2026": ["Python 游戏 · 2024 年制作，2026 年重做", "Juego en Python · 2024, rehecho en 2026"],
-  "A desktop game for practising daily trading on real historical prices, with AI opponents whose difficulty is measured by a backtest. You can play it in your browser.": ["一款用真实历史价格练习每日交易的桌面游戏，AI 对手的难度经过回测检验。可以直接在浏览器中玩。", "Un juego de escritorio para practicar la compraventa diaria con precios históricos reales, con rivales de IA cuya dificultad se mide con un backtest. Puedes jugarlo en tu navegador."]
+  "A desktop game for practising daily trading on real historical prices, with AI opponents whose difficulty is measured by a backtest. You can play it in your browser.": ["一款用真实历史价格练习每日交易的桌面游戏，AI 对手的难度经过回测检验。可以直接在浏览器中玩。", "Un juego de escritorio para practicar la compraventa diaria con precios históricos reales, con rivales de IA cuya dificultad se mide con un backtest. Puedes jugarlo en tu navegador."],
+  "Illustration of memory filled with blocks of different sizes": ["示意图：内存中排满大小不一的块", "Ilustración de la memoria llena de bloques de distintos tamaños"],
+  "Systems programming · 2025": ["系统编程 · 2025", "Programación de sistemas · 2025"],
+  "Writing a memory allocator in C": ["用 C 语言编写内存分配器", "Un asignador de memoria escrito en C"],
+  "My own version of malloc, the function that hands out memory to programs, written for Carnegie Mellon's computer systems course. Try the problem yourself on an interactive memory map.": ["我为卡内基梅隆大学计算机系统课程编写的 malloc，也就是为程序分配内存的函数。你可以在交互式内存图上亲自体验这个问题。", "Mi propia versión de malloc, la función que reparte memoria a los programas, escrita para el curso de sistemas informáticos de Carnegie Mellon. Prueba tú mismo el problema en un mapa de memoria interactivo."],
+  "Memory management": ["内存管理", "Gestión de memoria"],
+  "Performance": ["性能", "Rendimiento"]
 });

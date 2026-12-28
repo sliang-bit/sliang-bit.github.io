@@ -25,3 +25,4 @@ pages are in `assets/lang.js`), raise the `?v=` number on that file, and run `py
 - **Stock prices for the game:** for personal use only. The game's README describes the files it needs, and the browser version uses simulated prices.
 - **Airline 10-K filings:** available from [SEC EDGAR](https://www.sec.gov/edgar/search/).
 - **NodeBB team project:** the code belongs to the course's repository, so only the project page is here.
+- **Memory allocator:** Carnegie Mellon does not allow solutions to this assignment to be posted, so only the project page is here.
