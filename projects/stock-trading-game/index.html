@@ -1,95 +1,101 @@
 <!DOCTYPE html>
-<html lang="en" class="t-teal">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Simulated Stock Trading Game | Sihan Liang</title>
   <meta name="description" content="A Python game for practising daily stock trading on real historical prices, with AI opponents whose difficulty is measured by a backtest.">
-  <link rel="stylesheet" href="../../assets/style.css?v=12">
-  <script src="../../assets/lang.js?v=3"></script>
-  <script src="words.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=13">
+  <script src="../../assets/lang.js?v=4"></script>
+  <script src="words.js?v=2"></script>
+  <style>
+    .play-shot { position: relative; display: block; border-radius: var(--radius); overflow: hidden; }
+    .play-shot img { display: block; width: 100%; max-height: 62vh; object-fit: cover; object-position: top; filter: brightness(.72); transition: filter .15s; }
+    .play-shot:hover img { filter: none; }
+    .play-shot .btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 16px 34px; font-size: 22px; text-align: center; box-shadow: 0 6px 30px rgba(0, 0, 0, .5); }
+    .shot h3 { font-size: 17px; }
+    @media (max-width: 600px) { .play-shot img { height: 300px; } .play-shot .btn { font-size: 18px; padding: 14px 22px; } }
+  </style>
 </head>
 <body>
 <header class="site">
   <div class="wrap">
     <a class="brand" href="../../index.html">Sihan Liang</a>
-    <script src="../../assets/nav.js?v=4"></script>
+    <script src="../../assets/nav.js?v=5"></script>
   </div>
-  <nav class="sections" aria-label="On this page">
-    <div class="wrap">
-      <a href="#glance">Overview</a>
-      <a href="#changes">What changed</a>
-      <a href="#ai">AI opponents</a>
-      <a href="#results">Test results</a>
-      <a href="#modes">Game modes</a>
-      <a href="#play">Play it</a>
-    </div>
-  </nav>
 </header>
 
 <main>
   <section class="hero">
     <div class="wrap">
-      <div class="eyebrow">Project · Python game · 2024, rebuilt in 2026</div>
       <h1>Simulated Stock Trading Game</h1>
-      <p class="lede">
-        Would you have bought, held or sold? This desktop game drops you at a random point in a real stock's history
-        and asks you that question one trading day at a time. Version 2 adds AI opponents whose difficulty
-        is measured by a backtest over 28,046 rounds, not guessed.
-      </p>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">pygame-ce</span>
-        <span class="tag">Backtesting</span>
-        <span class="tag">Regression model</span>
-        <span class="tag">RSI and MACD</span>
-        <span class="tag">pandas</span>
-      </div>
+      <p class="lede">Buy, sell or hold, one trading day at a time. Play alone, with a friend, or against an AI.</p>
+      <a class="play-shot" href="play/index.html">
+        <img src="files/one-player-v2.jpg" alt="One-player mode in version 2: candlesticks and a volume chart on the left, prices, total revenue and trading buttons on the right">
+        <span class="btn primary">Play in your browser</span>
+      </a>
       <div class="btns">
-        <a class="btn primary" href="play/index.html">Play in your browser</a>
         <a class="btn" href="https://github.com/sliang-bit/sliang-bit.github.io/tree/main/sources/stock-trading-game" target="_blank" rel="noopener">View the code on GitHub</a>
         <a class="btn" href="https://drive.google.com/file/d/1sGqJ8UeIgb5qExj_1-BiBCdXqxmjB9rn/view?usp=sharing" target="_blank" rel="noopener">Watch the 2024 version (video)</a>
       </div>
-      <img class="cover" style="margin-top:28px" src="files/one-player-v2.jpg" alt="One-player mode in version 2: candlesticks and a volume chart on the left, prices, total revenue and trading buttons on the right">
     </div>
   </section>
 
-  <section class="block" id="glance">
+  <section class="block">
     <div class="wrap">
-      <h2>At a glance</h2>
-      <p class="sub">The prices are real, so every round replays a stretch of market history.</p>
-      <div class="grid cols-4">
-        <div class="card stat"><div class="label">Real stocks</div><div class="pair"><div class="v">10</div></div><div class="who">Listed in Shanghai, 2010–2024</div></div>
-        <div class="card stat"><div class="label">Rounds in the backtest</div><div class="pair"><div class="v">28,046</div></div><div class="who">Every round the default settings allow</div></div>
-        <div class="card stat"><div class="label">Hard AI win rate</div><div class="pair"><div class="v">71%</div></div><div class="who">Against five simulated players</div></div>
-        <div class="card stat"><div class="label">Game modes</div><div class="pair"><div class="v">3</div></div><div class="who">Solo, two players, versus AI</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block band" id="changes">
-    <div class="wrap">
-      <h2>What changed in version 2</h2>
-      <p class="sub">When I tested my 2024 version, all three AI levels won about half of their rounds. Easy, Medium and Hard were not really different, so I rebuilt the opponents and then the rest of the game.</p>
-      <div class="grid cols-2">
-        <div class="card">
-          <a href="files/original-one-player.jpg" target="_blank" rel="noopener"><img class="cover" src="files/original-one-player.jpg" alt="The 2024 version: a candlestick chart over a busy background, with plain text and outlined buttons" loading="lazy"></a>
-          <h3 style="margin-top:14px">2024: the original</h3>
-          <p>One candlestick chart, mouse only, and AIs that mixed chart patterns with random picks. Built with CMU Graphics.</p>
+      <div class="open" style="align-items: center">
+        <div class="card chart-card">
+          <h3>How often each AI wins</h3>
+          <div class="note">Share of rounds won, average over the five players. A tie counts as half a win.</div>
+          <div class="chart"><svg viewBox="0 0 480 240" role="img" aria-label="AI win rate: Easy 46%, Medium 60%, Hard 71%">
+            <line class="zero" x1="44" x2="470" y1="210.0" y2="210.0"/>
+            <line class="gridline" x1="44" x2="470" y1="155.0" y2="155.0"/>
+            <line class="gridline" x1="44" x2="470" y1="45.0" y2="45.0"/>
+            <text x="36" y="214.0" text-anchor="end">0%</text>
+            <text x="36" y="159.0" text-anchor="end">25%</text>
+            <text x="36" y="103.99999999999999" text-anchor="end">50%</text>
+            <text x="36" y="49.0" text-anchor="end">75%</text>
+            <path d="M82,210.0V112.8q0,-4 4,-4h48q4,0 4,4V210.0Z" fill="var(--series-1)"><title>Easy AI: wins 46% of rounds</title></path>
+            <text class="val" x="110" y="89.99999999999999" text-anchor="middle">46%</text><text x="110" y="230" text-anchor="middle">Easy</text>
+            <path d="M202,210.0V82.0q0,-4 4,-4h48q4,0 4,4V210.0Z" fill="var(--series-1)"><title>Medium AI: wins 60% of rounds</title></path>
+            <text class="val" x="230" y="70.0" text-anchor="middle">60%</text><text x="230" y="230" text-anchor="middle">Medium</text>
+            <path d="M322,210.0V57.79999999999998q0,-4 4,-4h48q4,0 4,4V210.0Z" fill="var(--series-1)"><title>Hard AI: wins 71% of rounds</title></path>
+            <text class="val" x="350" y="45.79999999999998" text-anchor="middle">71%</text><text x="350" y="230" text-anchor="middle">Hard</text>
+            <line x1="44" x2="470" y1="99.99999999999999" y2="99.99999999999999" stroke="var(--text-primary)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="470" y="91.99999999999999" text-anchor="end">Even odds</text>
+          </svg></div>
         </div>
-        <div class="card">
-          <a href="files/macd-chart.jpg" target="_blank" rel="noopener"><img class="cover" src="files/macd-chart.jpg" alt="Version 2: a clean layout with candlesticks, price lines and a MACD chart below" loading="lazy"></a>
-          <h3 style="margin-top:14px">2026: version 2</h3>
-          <p>A second chart for volume, RSI or MACD, price lines, and keyboard play. It runs on pygame-ce in a window you can resize.</p>
+        <div>
+          <h2>I rebuilt the AI opponents</h2>
+          <p class="sub">In my 2024 version, every AI level won about half its rounds. Now each one is tested over 28,046 rounds.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="ai">
+  <section class="block">
     <div class="wrap">
-      <h2>How the AI opponents decide</h2>
-      <p class="sub">Each level trades its own way. Medium and Hard also protect a lead by copying the player: when both sides hold the same position, the gap between them cannot change. No AI ever sees a future price.</p>
+      <details class="more">
+        <summary>Three ways to play</summary>
+        <div class="inside">
+      <div class="grid cols-3">
+        <div class="shot">
+          <a href="files/start-page-v2.jpg" target="_blank" rel="noopener"><img class="cover" src="files/start-page-v2.jpg" alt="Start page with the three game modes and the ranking board" loading="lazy"></a>
+          <h3 style="margin-top:14px">One player</h3>
+        </div>
+        <div class="shot">
+          <a href="files/versus-ai-v2.jpg" target="_blank" rel="noopener"><img class="cover" src="files/versus-ai-v2.jpg" alt="Versus-AI mode: the player's panel on the left, charts with RSI in the middle, the Hard AI on the right" loading="lazy"></a>
+          <h3 style="margin-top:14px">Versus an AI</h3>
+        </div>
+        <div class="shot">
+          <a href="files/two-players-v2.jpg" target="_blank" rel="noopener"><img class="cover" src="files/two-players-v2.jpg" alt="Two-player mode: a panel for each player on either side of a shared chart" loading="lazy"></a>
+          <h3 style="margin-top:14px">Two players</h3>
+        </div>
+      </div>
+        </div>
+      </details>
+      <details class="more">
+        <summary>How the AI opponents decide</summary>
+        <div class="inside">
       <div class="grid cols-3">
         <div class="card">
           <h3>Easy: trend chaser</h3>
@@ -104,35 +110,12 @@
           <p>A small regression on five chart features predicts the next day's change. Protects even a modest lead.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="block" id="results">
-    <div class="wrap">
-      <h2>Does the difficulty hold up?</h2>
-      <p class="sub">The backtest plays all 28,046 rounds against each of five simulated players, from one who chooses at random to one who always holds.</p>
-      <div class="grid cols-2">
-        <div class="card chart-card">
-          <h3>How often each AI wins</h3>
-          <div class="note">Share of rounds won, average over the five players. A tie counts as half a win.</div>
-          <div class="chart"><svg viewBox="0 0 480 240" role="img" aria-label="AI win rate: Easy 46%, Medium 60%, Hard 71%">
-            <line class="zero" x1="44" x2="470" y1="210.0" y2="210.0"/>
-            <line class="gridline" x1="44" x2="470" y1="155.0" y2="155.0"/>
-            <line class="gridline" x1="44" x2="470" y1="45.0" y2="45.0"/>
-            <text x="36" y="214.0" text-anchor="end">0%</text>
-            <text x="36" y="159.0" text-anchor="end">25%</text>
-            <text x="36" y="103.99999999999999" text-anchor="end">50%</text>
-            <text x="36" y="49.0" text-anchor="end">75%</text>
-            <path d="M82,210.0V112.8q0,-4 4,-4h48q4,0 4,4V210.0Z" fill="var(--accent)"><title>Easy AI: wins 46% of rounds</title></path>
-            <text class="val" x="110" y="89.99999999999999" text-anchor="middle">46%</text><text x="110" y="230" text-anchor="middle">Easy</text>
-            <path d="M202,210.0V82.0q0,-4 4,-4h48q4,0 4,4V210.0Z" fill="var(--accent)"><title>Medium AI: wins 60% of rounds</title></path>
-            <text class="val" x="230" y="70.0" text-anchor="middle">60%</text><text x="230" y="230" text-anchor="middle">Medium</text>
-            <path d="M322,210.0V57.79999999999998q0,-4 4,-4h48q4,0 4,4V210.0Z" fill="var(--accent)"><title>Hard AI: wins 71% of rounds</title></path>
-            <text class="val" x="350" y="45.79999999999998" text-anchor="middle">71%</text><text x="350" y="230" text-anchor="middle">Hard</text>
-            <line x1="44" x2="470" y1="99.99999999999999" y2="99.99999999999999" stroke="var(--text-primary)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="470" y="91.99999999999999" text-anchor="end">Even odds</text>
-          </svg></div>
         </div>
-        <div class="card table-wrap">
+      </details>
+      <details class="more">
+        <summary>Test results</summary>
+        <div class="inside">
+          <div class="card table-wrap">
           <table>
             <thead><tr><th></th><th>Easy</th><th>Medium</th><th>Hard</th></tr></thead>
             <tbody>
@@ -144,50 +127,26 @@
             </tbody>
           </table>
         </div>
-      </div>
-      <div class="grid cols-2" style="margin-top:16px">
+        </div>
+      </details>
+      <details class="more">
+        <summary>What changed in version 2</summary>
+        <div class="inside">
+      <div class="grid cols-2">
         <div class="card">
-          <h3>It did not just memorize old prices</h3>
-          <p>The Hard model was trained only on rounds that end before 2019. In later rounds, which it had never seen, it wins almost as often.</p>
+          <a href="files/original-one-player.jpg" target="_blank" rel="noopener"><img class="cover" src="files/original-one-player.jpg" alt="The 2024 version: a candlestick chart over a busy background, with plain text and outlined buttons" loading="lazy"></a>
+          <h3 style="margin-top:14px">2024: the original</h3>
+          <p>One candlestick chart, mouse only, and AIs that mixed chart patterns with random picks. Built with CMU Graphics.</p>
         </div>
         <div class="card">
-          <h3>It beats opponents, not the market</h3>
-          <p>Hard earns about the same as simply owning the stock. Its edge comes mostly from protecting a lead, not from predicting prices.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block band" id="modes">
-    <div class="wrap">
-      <h2>Three ways to play</h2>
-      <p class="sub">Each day you see the chart and the day's prices, then choose whether to own the stock. While you hold it, each day's percentage change is added to your score.</p>
-      <div class="grid cols-3">
-        <div class="card">
-          <a href="files/start-page-v2.jpg" target="_blank" rel="noopener"><img class="cover" src="files/start-page-v2.jpg" alt="Start page with the three game modes and the ranking board" loading="lazy"></a>
-          <h3 style="margin-top:14px">One player</h3>
-          <p>Trade at your own pace. The ten best results go on the ranking board.</p>
-        </div>
-        <div class="card">
-          <a href="files/versus-ai-v2.jpg" target="_blank" rel="noopener"><img class="cover" src="files/versus-ai-v2.jpg" alt="Versus-AI mode: the player's panel on the left, charts with RSI in the middle, the Hard AI on the right" loading="lazy"></a>
-          <h3 style="margin-top:14px">Versus an AI</h3>
-          <p>You choose first each day. The AI answers at once, and its last choice is shown.</p>
-        </div>
-        <div class="card">
-          <a href="files/two-players-v2.jpg" target="_blank" rel="noopener"><img class="cover" src="files/two-players-v2.jpg" alt="Two-player mode: a panel for each player on either side of a shared chart" loading="lazy"></a>
-          <h3 style="margin-top:14px">Two players</h3>
-          <p>Share one keyboard and trade the same stock on the same days. The higher total wins.</p>
+          <a href="files/macd-chart.jpg" target="_blank" rel="noopener"><img class="cover" src="files/macd-chart.jpg" alt="Version 2: a clean layout with candlesticks, price lines and a MACD chart below" loading="lazy"></a>
+          <h3 style="margin-top:14px">2026: version 2</h3>
+          <p>A second chart for volume, RSI or MACD, price lines, and keyboard play. It runs on pygame-ce in a window you can resize.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="block" id="play">
-    <div class="wrap">
-      <h2>Play it here</h2>
-      <p class="sub">The game's own Python code runs inside the web page, using Pyodide (Python compiled for browsers). There is nothing to install, and it loads in a few seconds on most connections.</p>
-      <div class="btns"><a class="btn primary" href="play/index.html">Play in your browser</a></div>
-      <p class="sub" style="margin-top:20px;font-size:13px">The browser version uses simulated prices, because the real ones are licensed for personal use only. The test results above come from the real prices. They were measured against simulated players, so results against real people will differ. The game is for practice and fun, and is not investment advice.</p>
+        </div>
+      </details>
+      <p class="fineprint">The browser version uses simulated prices, because the real ones are licensed for personal use only. The test results above come from the real prices. They were measured against simulated players, so results against real people will differ. The game is for practice and fun, and is not investment advice.</p>
     </div>
   </section>
 </main>

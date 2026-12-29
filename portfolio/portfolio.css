@@ -1,31 +1,27 @@
 /* Portfolio page */
-.portfolio-hero { padding: 44px 0 36px; }
-.portfolio-hero h1 { margin-top: 0; }
-.portfolio-hero .lede { margin: 0; }
-.as-of { margin: 10px 0 18px; font-size: 14px; color: var(--text-secondary); }
-.footnote { margin: 12px 0 0; font-size: 14px; color: var(--text-secondary); max-width: 760px; }
+.as-of { margin: 0 0 20px; font-size: 14px; color: var(--text-secondary); }
 .gain { color: var(--good-fg); }
 .loss { color: var(--bad-fg); }
 
 .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 14px 0; }
-.switch { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface-1); }
+.switch { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 .switch button { min-height: 44px; min-width: 44px; padding: 0 16px; border: 0; background: none; color: var(--text-primary); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .switch button + button { border-left: 1px solid var(--border); }
 .switch button:hover { background: var(--tint); }
-.switch button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.switch button[aria-pressed="true"] { background: var(--text-primary); color: var(--bg); }
 .switch button:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -4px; }
 
 .result { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-bottom: 12px; }
-.result .amount { font-size: 34px; line-height: 1.2; font-weight: 700; }
-.result .other { font-size: 18px; font-weight: 600; }
+.result .amount { font-size: clamp(48px, 8vw, 84px); letter-spacing: -.02em; line-height: 1.05; font-weight: 700; }
+.result .other { font-size: 24px; font-weight: 600; }
 .result .range { font-size: 14px; color: var(--text-secondary); }
 
 #chart { height: 320px; touch-action: pan-y; }
 #chart svg { height: 100%; }
 #chart svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-#chart .line { fill: none; stroke: var(--series-1); stroke-width: 2; stroke-linejoin: round; }
-#chart .area { fill: var(--series-1); opacity: .1; }
-#chart .dot { fill: var(--series-1); stroke: var(--surface-1); stroke-width: 2; }
+#chart .line { fill: none; stroke: var(--text-primary); stroke-width: 2; stroke-linejoin: round; }
+#chart .area { fill: var(--text-primary); opacity: .1; }
+#chart .dot { fill: var(--text-primary); stroke: var(--bg); stroke-width: 2; }
 #chart .crosshair { stroke: var(--text-secondary); stroke-width: 1; }
 .history-table { max-height: 320px; overflow-y: auto; }
 
@@ -33,7 +29,6 @@
   .switch { flex: 1 1 auto; }
   .switch button { flex: 1 1 auto; padding: 0 8px; }
   #chart { height: 260px; }
-  .chart-card { padding: 16px; }
 
   /* Holdings and trades: one block per row, each value beside its label */
   table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; }

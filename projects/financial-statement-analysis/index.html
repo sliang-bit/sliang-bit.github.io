@@ -1,115 +1,63 @@
 <!DOCTYPE html>
-<html lang="en" class="t-flag">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Airline Financial Statement Analysis: Delta vs. American | Sihan Liang</title>
   <meta name="description" content="A comparative equity and credit evaluation of Delta Air Lines and American Airlines, FY2023 to FY2025, built from their Form 10-K filings.">
-  <link rel="stylesheet" href="../../assets/style.css?v=12">
-  <script src="../../assets/lang.js?v=3"></script>
-  <script src="words.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=13">
+  <script src="../../assets/lang.js?v=4"></script>
+  <script src="words.js?v=2"></script>
+  <style>
+    .duel { table-layout: fixed; }
+    .duel th, .duel td, .duel th:first-child, .duel td:first-child { text-align: center; border: 0; padding: 10px 4px; }
+    .duel tr ~ tr > * { box-shadow: inset 0 1px var(--border); }
+    .duel thead :is(th, td) { font-size: 20px; letter-spacing: 0; text-transform: none; color: var(--text-primary); }
+    .duel tbody th { font-weight: 400; font-size: 15px; color: var(--text-secondary); }
+    .duel td { font-size: clamp(24px, 3.4vw, 36px); font-weight: 700; line-height: 1.2; }
+    .duel .call :is(td, th) { padding-top: 0; }
+    .duel .call td { font-size: clamp(56px, 13vw, 150px); line-height: .95; letter-spacing: -.02em; padding-bottom: 18px; }
+    .duel .dal { color: var(--series-1); } .duel .aal { color: var(--series-2); }
+    .duel thead .dal, .duel thead .aal { color: var(--text-primary); }
+    :lang(zh) .duel .call td { font-size: clamp(40px, 9vw, 110px); }
+    :lang(es) .duel .call td { font-size: clamp(18px, 6.2vw, 84px); }
+    @media (max-width: 600px) { .duel tbody th { font-size: 13px; } }
+  </style>
 </head>
 <body>
 <header class="site">
   <div class="wrap">
     <a class="brand" href="../../index.html">Sihan Liang</a>
-    <script src="../../assets/nav.js?v=4"></script>
+    <script src="../../assets/nav.js?v=5"></script>
   </div>
-  <nav class="sections" aria-label="On this page">
-    <div class="wrap">
-      <a href="#findings">Findings</a>
-      <a href="#charts">Charts</a>
-      <a href="#ratios">Ratios</a>
-      <a href="#verdict">Verdict</a>
-      <a href="#files">Files</a>
-    </div>
-  </nav>
 </header>
 
 <main>
   <section class="hero">
     <div class="wrap">
-      <div class="eyebrow">Project · Financial analysis · 2026</div>
-      <h1>Delta vs. American Airlines: a three-year financial statement analysis</h1>
-      <p class="lede">
-        Two airlines of almost exactly the same size fly the same number of seat-miles and fill the same share of seats.
-        So why does one earn a 9% operating margin while the other barely breaks even? This project pulls apart both
-        companies' FY2023 to FY2025 Form 10-K filings to answer that question, and ends with an equity call and a lending call for each.
-      </p>
-      <div class="tags">
-        <span class="tag">Vertical &amp; horizontal analysis</span>
-        <span class="tag">Airline unit economics (TRASM, CASM-Ex)</span>
-        <span class="tag">Free cash flow</span>
-        <span class="tag">Credit leverage</span>
-        <span class="tag">Valuation multiples</span>
-        <span class="tag">Excel</span>
-        <span class="tag">SEC Form 10-K</span>
-        <span class="tag">S&amp;P Capital IQ</span>
-      </div>
+      <h1>Delta vs. American Airlines</h1>
+      <p class="lede">They fly about the same number of seat-miles. Delta keeps far more of the money.</p>
+      <table class="duel">
+        <thead><tr><th scope="col" class="dal">Delta</th><td></td><th scope="col" class="aal">American</th></tr></thead>
+        <tbody>
+          <tr class="call"><td class="dal result-word">BUY</td><th scope="row">My call</th><td class="aal result-word">SELL</td></tr>
+          <tr><td>9.19%</td><th scope="row">Operating margin</th><td>2.69%</td></tr>
+          <tr><td>+$3.84B</td><th scope="row">Free cash flow</th><td>−$0.68B</td></tr>
+          <tr><td>1.9x</td><th scope="row">Net debt / EBITDA</th><td>9.0x</td></tr>
+          <tr><td>Yes</td><th scope="row">Would I lend to them?</th><td>No</td></tr>
+        </tbody>
+      </table>
       <div class="btns">
         <a class="btn primary" href="files/AAL_DAL_Financial_Statement_Analysis.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a>
-        <a class="btn" href="#files">Download the Excel models</a>
+        <a class="btn" href="files/DAL_2025_Financial_Statements.xlsx" download>Delta model (Excel)</a>
+        <a class="btn" href="files/AAL_2025_Financial_Statements.xlsx" download>American model (Excel)</a>
       </div>
     </div>
   </section>
 
-  <section class="block" id="findings">
+  <section class="block">
     <div class="wrap">
-      <h2>At a glance (FY2025)</h2>
-      <p class="sub">The headline numbers that drive the conclusion. Delta is shown in blue, American in red throughout the page.</p>
-      <div class="grid cols-4">
-        <div class="card stat">
-          <div class="label">Operating margin</div>
-          <div class="pair">
-            <div><div class="v">9.19%</div><div class="who"><i class="swatch sw-dal"></i>Delta</div></div>
-            <div><div class="v">2.69%</div><div class="who"><i class="swatch sw-aal"></i>American</div></div>
-          </div>
-        </div>
-        <div class="card stat">
-          <div class="label">Free cash flow</div>
-          <div class="pair">
-            <div><div class="v">+$3.84B</div><div class="who"><i class="swatch sw-dal"></i>Delta</div></div>
-            <div><div class="v">−$0.68B</div><div class="who"><i class="swatch sw-aal"></i>American</div></div>
-          </div>
-        </div>
-        <div class="card stat">
-          <div class="label">Net debt / EBITDA</div>
-          <div class="pair">
-            <div><div class="v">1.93x</div><div class="who"><i class="swatch sw-dal"></i>Delta</div></div>
-            <div><div class="v">8.98x</div><div class="who"><i class="swatch sw-aal"></i>American</div></div>
-          </div>
-        </div>
-        <div class="card stat">
-          <div class="label">Interest coverage</div>
-          <div class="pair">
-            <div><div class="v">10.1x</div><div class="who"><i class="swatch sw-dal"></i>Delta</div></div>
-            <div><div class="v">1.1x</div><div class="who"><i class="swatch sw-aal"></i>American</div></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid cols-3" style="margin-top:16px">
-        <div class="card tint-1">
-          <h3>Same size, different money</h3>
-          <p>Both carriers flew about 298 to 299 billion seat-miles at an 84% load factor. Delta still earned 3.01¢ more revenue per seat-mile (1.31¢ after removing its oil refinery), thanks to premium cabins and its SkyMiles / American Express card deal.</p>
-        </div>
-        <div class="card tint-2">
-          <h3>Costs moved the wrong way at American</h3>
-          <p>Non-fuel unit cost (CASM-Ex) rose 4.6% at American, driven by new labor contracts, against 2.4% at Delta. That cut American's per-seat-mile profit almost in half, to 0.49¢ against Delta's 1.95¢.</p>
-        </div>
-        <div class="card tint-3">
-          <h3>The balance sheet seals it</h3>
-          <p>Delta grew equity to $20.9B and cut net debt by $3.7B. American has negative book equity (−$3.7B), needed new borrowing to fund its fleet, and its earnings cover interest only 1.1 times.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block band" id="charts">
-    <div class="wrap">
-      <h2>The story in four charts</h2>
-      <p class="sub">Hover over a chart to see exact values. Each chart has a table view underneath.</p>
-      <div class="grid cols-2">
+      <div class="open">
         <div class="card chart-card">
           <h3>Operating margin, 2023–2025</h3>
           <div class="note">Operating income as a % of total operating revenue</div>
@@ -122,6 +70,16 @@
           <div class="legend"><span><i class="swatch sw-dal"></i>Delta</span><span><i class="swatch sw-aal"></i>American</span></div>
           <div class="chart" id="c-fcf"></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <details class="more">
+        <summary>Revenue and costs</summary>
+        <div class="inside">
+          <div class="grid cols-2">
         <div class="card chart-card">
           <h3>Unit economics, 2025</h3>
           <div class="note">Cents per available seat-mile (ASM)</div>
@@ -134,14 +92,12 @@
           <div class="legend"><span><i class="swatch sw-dal"></i>Delta</span><span><i class="swatch sw-aal"></i>American</span></div>
           <div class="chart" id="c-costs"></div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="ratios">
-    <div class="wrap">
-      <h2>Key ratios</h2>
-      <p class="sub">The stronger 2025 value in each row is in bold. Formulas and full calculations are in the report and the Excel models.</p>
+          </div>
+        </div>
+      </details>
+      <details class="more">
+        <summary>Key ratios</summary>
+        <div class="inside">
       <div class="card table-wrap">
         <table>
           <thead>
@@ -158,72 +114,20 @@
           </tbody>
         </table>
       </div>
-    </div>
-  </section>
-
-  <section class="block band" id="verdict">
-    <div class="wrap">
-      <h2>Recommendation</h2>
-      <p class="sub">The report closes with a decision for two audiences: an equity investor and a lender.</p>
-      <div class="grid cols-2">
-        <div class="card verdict">
-          <h3><i class="swatch sw-dal"></i> Delta Air Lines (DAL)</h3>
-          <div class="badges"><span class="badge good">Equity: BUY</span><span class="badge good">Lending: EXTEND LOAN</span></div>
-          <ul>
-            <li>Operating margin above 9% for three years running</li>
-            <li>$7.87B of cumulative free cash flow; covers capex 1.85 times</li>
-            <li>Positive equity of $20.9B and net debt / EBITDA of 1.9x</li>
-            <li>Cheaper on both P/E (9.1x) and EV/EBITDA (7.4x)</li>
-          </ul>
         </div>
-        <div class="card verdict">
-          <h3><i class="swatch sw-aal"></i> American Airlines (AAL)</h3>
-          <div class="badges"><span class="badge bad">Equity: SELL</span><span class="badge bad">Lending: DECLINE LOAN</span></div>
-          <ul>
-            <li>Operating margin fell from 5.75% to 2.69%; net margin 0.20%</li>
-            <li>Free cash flow turned negative (−$680M) as fleet spending rose</li>
-            <li>Negative book equity and net debt / EBITDA near 9x</li>
-            <li>Earnings cover interest only 1.1 times</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="method">
-    <div class="wrap">
-      <h2>How I built it</h2>
-      <div class="grid cols-2">
-        <ol class="steps">
+      </details>
+      <details class="more">
+        <summary>How I built it</summary>
+        <div class="inside">
+<ol class="steps">
           <li><strong>Collected the source data.</strong> Pulled the income statement, balance sheet and cash flow statement from each company's FY2025 Form 10-K (Excel and PDF versions), plus year-end share prices from S&amp;P Capital IQ.</li>
           <li><strong>Built the models in Excel.</strong> One workbook per company with vertical, horizontal, free cash flow, ratio and unit economics schedules.</li>
           <li><strong>Standardised the comparison.</strong> Mapped each company's line items to common categories and normalised non-GAAP metrics, for example removing Delta's third-party refinery sales from unit revenue.</li>
           <li><strong>Interpreted and decided.</strong> Wrote up what drives the gap, then turned it into an equity and a lending recommendation.</li>
         </ol>
-        <div>
-          <a href="files/AAL_DAL_Financial_Statement_Analysis.pdf" target="_blank" rel="noopener">
-            <img class="cover" src="files/report-cover-01.png" alt="First page of the report: executive summary and the American Airlines income statement table" loading="lazy">
-          </a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="files">
-    <div class="wrap">
-      <h2>Files</h2>
-      <div class="grid cols-3">
-        <a class="card" href="files/AAL_DAL_Financial_Statement_Analysis.pdf" target="_blank" rel="noopener" style="text-decoration:none">
-          <h3>Full report (PDF, 10 pages)</h3><p>Tables, analysis and recommendation with sources.</p>
-        </a>
-        <a class="card" href="files/DAL_2025_Financial_Statements.xlsx" download style="text-decoration:none">
-          <h3>Delta model (Excel)</h3><p>Income statement, balance sheet, cash flow, ratios and unit economics.</p>
-        </a>
-        <a class="card" href="files/AAL_2025_Financial_Statements.xlsx" download style="text-decoration:none">
-          <h3>American model (Excel)</h3><p>Same five schedules for American Airlines.</p>
-        </a>
-      </div>
-      <p class="sub" style="margin-top:16px;font-size:13px">Sources: American Airlines Group Inc. and Delta Air Lines, Inc. FY2025 Forms 10-K; S&amp;P Capital IQ year-end share prices. Percentages, spreads and ratios are my own calculations. Academic project, not investment or lending advice. Not affiliated with or endorsed by Delta Air Lines or American Airlines.</p>
+      </details>
+      <p class="fineprint">Fiscal year 2025 figures. Sources: American Airlines Group Inc. and Delta Air Lines, Inc. FY2025 Forms 10-K; S&amp;P Capital IQ year-end share prices. Percentages, spreads and ratios are my own calculations. Academic project, not investment or lending advice. Not affiliated with or endorsed by Delta Air Lines or American Airlines.</p>
     </div>
   </section>
 </main>

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" class="t-teal">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Play the Simulated Stock Trading Game | Sihan Liang</title>
   <meta name="description" content="Play the stock trading game in your browser, with nothing to install.">
-  <link rel="stylesheet" href="../../../assets/style.css?v=12">
-  <script src="../../../assets/lang.js?v=3"></script>
-  <script src="../words.js?v=1"></script>
+  <link rel="stylesheet" href="../../../assets/style.css?v=13">
+  <script src="../../../assets/lang.js?v=4"></script>
+  <script src="../words.js?v=2"></script>
   <style>
     .play { padding: 28px 0 40px; }
     .play h1 { margin: 4px 0 8px; font-size: clamp(26px, 3.4vw, 36px); }
@@ -17,9 +17,9 @@
     .stage:focus-within { border-color: var(--accent); }
     .stage:fullscreen { display: grid; place-items: center; border: 0; border-radius: 0; background: #1f2937; }
     .stage:fullscreen canvas { width: min(100vw, 192.5vh) !important; height: min(100vh, 51.95vw) !important; }
-    #cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center; color: #1f242c; background: #d5eff0; }
+    #cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center; color: var(--text-primary); background: var(--surface-1); }
     .play [hidden] { display: none !important; }
-    #cover .btn { font: inherit; font-size: 20px; font-weight: 600; padding: 12px 36px; cursor: pointer; background: #0e6468; color: #fff; }
+    #cover .btn { font: inherit; font-size: 20px; font-weight: 600; padding: 12px 36px; cursor: pointer; background: var(--text-primary); color: var(--bg); }
     #status { margin: 0; max-width: 520px; font-size: 15px; }
     .under { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; font-size: 14px; color: var(--text-secondary); }
     .under p { margin: 0; max-width: 820px; }
@@ -31,7 +31,7 @@
 <header class="site">
   <div class="wrap">
     <a class="brand" href="../../../index.html">Sihan Liang</a>
-    <script src="../../../assets/nav.js?v=4"></script>
+    <script src="../../../assets/nav.js?v=5"></script>
   </div>
 </header>
 

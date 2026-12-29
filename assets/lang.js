@@ -93,8 +93,6 @@ function pageIn(code) {
       translate(document.documentElement);
     } finally {
       document.documentElement.classList.remove("translating");
-      // The stripe under the top bar shows on pages whose <html> has no class attribute, not even an empty one.
-      if (!document.documentElement.classList.length) document.documentElement.removeAttribute("class");
     }
   });
 })();
@@ -107,45 +105,33 @@ addWords({
   "Anonymous": ["匿名", "Anónimo"],
   "Main": ["主导航", "Principal"],
   "Language": ["语言", "Idioma"],
-  "On this page": ["本页内容", "En esta página"],
   "Show as table": ["以表格显示", "Ver como tabla"],
   "© 2026 Sihan Liang ·": ["© 2026 Sihan Liang ·", "© 2026 Sihan Liang ·"],
   "{0} to {1}": ["{0} 至 {1}", "{0} a {1}"],
-  "Overview": ["概览", "Resumen"],
-  "Extending the NodeBB forum for the classroom": ["为课堂扩展 NodeBB 论坛", "Ampliación del foro NodeBB para el aula"],
-  "Node.js": ["Node.js", "Node.js"],
   "JavaScript": ["JavaScript", "JavaScript"],
-  "GitHub Actions": ["GitHub Actions", "GitHub Actions"],
-  "At a glance": ["一览", "De un vistazo"],
   "Back to all projects": ["返回全部项目", "Volver a todos los proyectos"],
-  "Findings": ["主要发现", "Resultados"],
   "Charts": ["图表", "Gráficos"],
-  "Verdict": ["结论", "Veredicto"],
-  "Files": ["文件", "Archivos"],
-  "Delta vs. American Airlines: a three-year financial statement analysis": ["达美航空与美国航空：三年财务报表分析", "Delta y American Airlines: análisis de tres años de estados financieros"],
   "Free cash flow": ["自由现金流", "Flujo de caja libre"],
   "Excel": ["Excel", "Excel"],
   "Read the full report (PDF)": ["阅读完整报告（PDF，英文）", "Leer el informe completo (PDF, en inglés)"],
-  "The story in four charts": ["四张图看懂全貌", "La historia en cuatro gráficos"],
   "Price / earnings": ["市盈率（P/E）", "Precio / beneficio (P/E)"],
   "EV / EBITDA": ["EV / EBITDA", "EV / EBITDA"],
   "Valuation across capital structures": ["适用于不同资本结构的估值指标", "Valoración comparable entre distintas estructuras de capital"],
-  "Recommendation": ["建议", "Recomendación"],
-  "Equity: SELL": ["股票：卖出", "Acciones: VENDER"],
   "How I built it": ["我的制作过程", "Cómo lo hice"],
-  "What is Home Depot worth? A discounted cash flow valuation": ["家得宝值多少钱？现金流折现估值", "¿Cuánto vale Home Depot? Una valoración por flujos de caja descontados"],
   "Python": ["Python", "Python"],
   "Actual": ["实际", "Real"],
   "Method": ["方法", "Método"],
-  "Predicting household energy use with machine learning": ["用机器学习预测家庭能耗", "Predicción del consumo de energía en los hogares con aprendizaje automático"],
-  "scikit-learn": ["scikit-learn", "scikit-learn"],
   "LightGBM": ["LightGBM", "LightGBM"],
-  "pandas": ["pandas", "pandas"],
   "Simulated Stock Trading Game": ["模拟股票交易游戏", "Juego de simulación bursátil"],
   "Backtesting": ["回测", "Backtesting"],
-  "Regression model": ["回归模型", "Modelo de regresión"],
-  "Home": ["首页", "Inicio"],
+  "Me": ["关于我", "Sobre mí"],
   "Projects": ["项目", "Proyectos"],
   "Skills": ["技能", "Habilidades"],
-  "Portfolio": ["投资组合", "Portafolio"]
+  "Portfolio": ["投资组合", "Portafolio"],
+  "© 2026 Sihan Liang": ["© 2026 Sihan Liang", "© 2026 Sihan Liang"],
+  "Delta vs. American Airlines": ["达美航空与美国航空", "Delta y American Airlines"],
+  "What is Home Depot worth?": ["家得宝值多少钱？", "¿Cuánto vale Home Depot?"],
+  "Trading strategies and backtesting system": ["交易策略与回测系统", "Estrategias de trading y sistema de backtesting"],
+  "Predicting home energy use": ["预测家庭能耗", "Predecir el consumo de energía en los hogares"],
+  "Extending the NodeBB forum": ["扩展 NodeBB 论坛", "Ampliación del foro NodeBB"]
 });

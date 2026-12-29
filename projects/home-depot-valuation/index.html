@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" class="t-orange">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Home Depot DCF Valuation | Sihan Liang</title>
   <meta name="description" content="A discounted cash flow valuation of The Home Depot as of November 17, 2026, built as a written report, an Excel model and a tested Python package.">
-  <link rel="stylesheet" href="../../assets/style.css?v=12">
-  <script src="../../assets/lang.js?v=3"></script>
-  <script src="words.js?v=1"></script>
-  <link rel="stylesheet" href="explorer.css">
+  <link rel="stylesheet" href="../../assets/style.css?v=13">
+  <script src="../../assets/lang.js?v=4"></script>
+  <script src="words.js?v=2"></script>
+  <link rel="stylesheet" href="explorer.css?v=2">
   <style>
     .sw-model { background: var(--series-1); }
     .sw-market { background: var(--series-2); }
     .heat td, .heat th { text-align: center; }
-    .heat td { border: 2px solid var(--surface-1); border-radius: 6px; color: var(--text-primary); }
+    .heat td { border: 2px solid var(--surface-1); color: var(--text-primary); }
     .heat td.base { font-weight: 700; outline: 2px solid var(--text-primary); outline-offset: -4px; }
     .heat tbody th { font-weight: 600; font-size: 13px; color: var(--text-secondary); white-space: nowrap; }
     @media (max-width: 600px) { .heat th, .heat td { padding: 8px 3px; font-size: 13px; } }
@@ -25,96 +25,23 @@
 <header class="site">
   <div class="wrap">
     <a class="brand" href="../../index.html">Sihan Liang</a>
-    <script src="../../assets/nav.js?v=4"></script>
+    <script src="../../assets/nav.js?v=5"></script>
   </div>
-  <nav class="sections" aria-label="On this page">
-    <div class="wrap">
-      <a href="#findings">Findings</a>
-      <a href="#try">Try it</a>
-      <a href="#charts">Charts</a>
-      <a href="#scenarios">Scenarios</a>
-      <a href="#verdict">Verdict</a>
-      <a href="#files">Files</a>
-    </div>
-  </nav>
 </header>
 
 <main>
   <section class="hero">
     <div class="wrap">
-      <div class="eyebrow">Project · Equity valuation · 2026</div>
-      <h1>What is Home Depot worth? A discounted cash flow valuation</h1>
-      <p class="lede">
-        Home Depot closed at $339.01 on November 17, 2026, the day it reported third-quarter results. This project
-        estimates what the business is worth from the cash it can generate, and arrives at $227.33 per share.
-        It then asks the reverse question: what would have to be true for the market price to be right?
-      </p>
-      <div class="tags">
-        <span class="tag">Discounted cash flow</span>
-        <span class="tag">WACC &amp; CAPM</span>
-        <span class="tag">Beta regression</span>
-        <span class="tag">Scenario analysis</span>
-        <span class="tag">Reverse DCF</span>
-        <span class="tag">Trading comparables</span>
-        <span class="tag">Excel</span>
-        <span class="tag">Python</span>
-      </div>
-      <div class="btns">
-        <a class="btn primary" href="files/HD_DCF_Report.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a>
-        <a class="btn" href="#try">Try your own assumptions</a>
-        <a class="btn" href="#files">Download the Excel and Python models</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="findings">
-    <div class="wrap">
-      <h2>At a glance</h2>
-      <p class="sub">My estimates are shown in blue and the market price in orange throughout the page.</p>
-      <div class="grid cols-4">
-        <div class="card stat">
-          <div class="label">Value per share</div>
-          <div class="pair">
-            <div><div class="v">$227.33</div><div class="who"><i class="swatch sw-model"></i>My estimate</div></div>
-            <div><div class="v">$339.01</div><div class="who"><i class="swatch sw-market"></i>Market price</div></div>
-          </div>
-        </div>
-        <div class="card stat">
-          <div class="label">Estimate vs. price</div>
-          <div class="pair"><div><div class="v">−32.9%</div><div class="who">Implied downside</div></div></div>
-        </div>
-        <div class="card stat">
-          <div class="label">Discount rate (WACC)</div>
-          <div class="pair"><div><div class="v">8.58%</div><div class="who">9.22% equity, 4.47% after-tax debt</div></div></div>
-        </div>
-        <div class="card stat">
-          <div class="label">Enterprise value</div>
-          <div class="pair"><div><div class="v">$277.2B</div><div class="who">57.8% from the terminal value</div></div></div>
-        </div>
-      </div>
-
-      <div class="grid cols-3" style="margin-top:16px">
-        <div class="card tint-1">
-          <h3>Sales grew, profit did not</h3>
-          <p>Revenue rose from $151.2B in fiscal 2021 to $164.7B in fiscal 2025, but operating income fell from $23.0B to $20.9B. Operating margin slid from a 15.3% peak in 2022 to 12.7%.</p>
-        </div>
-        <div class="card tint-2">
-          <h3>The price needs a different company</h3>
-          <p>To justify $339.01, operating margins would have to run about 5.2 points above my forecast every year, reaching 18.4% by 2035, or cash flow would have to grow 5.5% a year forever.</p>
-        </div>
-        <div class="card tint-3">
-          <h3>Other methods agree on direction</h3>
-          <p>The bull case reaches $278.96. Applying Lowe's trading multiples gives $264.34 on EV/EBITDA and $270.93 on P/E. All of them land below the market price.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block band" id="try">
-    <div class="wrap">
-      <h2>Try your own assumptions</h2>
-      <p class="sub">Move a slider and the whole ten-year model recalculates.</p>
+      <h1>What is Home Depot worth?</h1>
+      <p class="lede">My model says $227.33 a share. The market pays $339.01, so my call is to sell. Move the sliders to test it yourself.</p>
       <div class="card try">
+        <div>
+          <div class="note">Value per share</div>
+          <div class="big" id="t-value">$227.33</div>
+          <p class="said" id="t-said" aria-live="polite"></p>
+          <div class="vbar"><span>Your estimate</span><div class="lane"><i class="sw-model" id="b-value"></i><b id="n-value"></b></div></div>
+          <div class="vbar"><span>Market price</span><div class="lane"><i class="sw-market" id="b-price"></i><b>$339.01</b></div></div>
+        </div>
         <div>
           <div class="knob">
             <div class="top"><label for="k-growth">Sales growth, average per year</label><output id="o-growth" for="k-growth"></output></div>
@@ -136,29 +63,18 @@
             <button type="button" class="btn" id="p-price">Margins the price needs</button>
           </div>
         </div>
-        <div>
-          <div class="note">Value per share</div>
-          <div class="big" id="t-value">$227.33</div>
-          <p class="said" id="t-said" aria-live="polite"></p>
-          <div class="vbar"><span>Your estimate</span><div class="lane"><i class="sw-model" id="b-value"></i><b id="n-value"></b></div></div>
-          <div class="vbar"><span>Market price</span><div class="lane"><i class="sw-market" id="b-price"></i><b>$339.01</b></div></div>
-          <h3>Free cash flow by fiscal year</h3>
-          <div class="note"><span class="basekey"></span>marks my forecast</div>
-          <div class="fcf" id="t-fcf"></div>
-          <details class="table-view"><summary>Show as table</summary><div class="table-wrap"><table>
-            <thead><tr><th>Fiscal year</th><th>Your estimate</th><th>My forecast</th></tr></thead><tbody id="t-rows"></tbody>
-          </table></div></details>
-        </div>
-        <p class="fine">Growth and margin move by the same number of points in every forecast year. Growth after 2035 stays at 2.5% a year.</p>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="files/HD_DCF_Report.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a>
+        <a class="btn" href="files/Home_Depot_DCF.xlsx" download>Valuation model (Excel)</a>
+        <a class="btn" href="files/python-model.zip" download>Python model (ZIP)</a>
       </div>
     </div>
   </section>
 
-  <section class="block" id="charts">
+  <section class="block">
     <div class="wrap">
-      <h2>The story in four charts</h2>
-      <p class="sub">Hover over a chart to see exact values. The first three have a table view underneath.</p>
-      <div class="grid cols-2">
+      <div class="open">
         <div class="card chart-card">
           <h3>Value per share by method</h3>
           <div class="note">Range of estimates against the market price, $ per share</div>
@@ -171,26 +87,37 @@
           <div class="legend"><span><i class="swatch sw-model"></i>Actual, then my forecast</span><span><i class="swatch sw-market"></i>Needed to justify $339.01</span></div>
           <div class="chart" id="c-margin"></div>
         </div>
-        <div class="card chart-card">
-          <h3>Free cash flow forecast, 2026–2035</h3>
-          <div class="note">Free cash flow to the firm, full fiscal years, $ billions</div>
-          <div class="chart" id="c-fcf"></div>
-        </div>
-        <div class="card chart-card">
-          <h3>Value per share if the key assumptions change</h3>
-          <div class="note">Discount rate (rows) by perpetual growth rate (columns). Stronger color means higher; the base case is outlined.</div>
-          <div class="table-wrap"><table class="heat" id="c-heat"></table></div>
-          <p style="font-size:13px;margin-top:10px">None of the 25 combinations reaches $339.01. The closest is $321.15.</p>
-        </div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="scenarios">
+  <section class="block">
     <div class="wrap">
-      <h2>Bear, base and bull</h2>
-      <p class="sub">Three operating stories at the same 8.58% discount rate. Weighted by probability they average $231.46 per share.</p>
-      <div class="card table-wrap">
+      <details class="more">
+        <summary>Free cash flow by fiscal year</summary>
+        <div class="inside">
+          <div class="note"><span class="basekey"></span>marks my forecast</div>
+          <div class="fcf" id="t-fcf"></div>
+          <details class="table-view"><summary>Show as table</summary><div class="table-wrap"><table>
+            <thead><tr><th>Fiscal year</th><th>Your estimate</th><th>My forecast</th></tr></thead><tbody id="t-rows"></tbody>
+          </table></div></details>
+        <p class="fineprint">Growth and margin move by the same number of points in every forecast year. Growth after 2035 stays at 2.5% a year.</p>
+        </div>
+      </details>
+      <details class="more">
+        <summary>Value per share if the key assumptions change</summary>
+        <div class="inside">
+<div class="card chart-card">
+          <div class="note">Discount rate (rows) by perpetual growth rate (columns). Stronger color means higher; the base case is outlined.</div>
+          <div class="table-wrap"><table class="heat" id="c-heat"></table></div>
+          <p style="font-size:13px;margin-top:10px">None of the 25 combinations reaches $339.01. The closest is $321.15.</p>
+        </div>
+        </div>
+      </details>
+      <details class="more">
+        <summary>Bear, base and bull</summary>
+        <div class="inside">
+<div class="card table-wrap">
         <table>
           <thead><tr><th>Scenario</th><th>Probability</th><th>Margin in 2035</th><th>Perpetual growth</th><th>Value per share</th><th>% of price</th></tr></thead>
           <tbody>
@@ -200,8 +127,12 @@
           </tbody>
         </table>
       </div>
-      <h3 style="margin-top:28px">Against Lowe's, its closest competitor</h3>
-      <div class="card table-wrap">
+        </div>
+      </details>
+      <details class="more">
+        <summary>Against Lowe's, its closest competitor</summary>
+        <div class="inside">
+<div class="card table-wrap">
         <table>
           <thead><tr><th>Fiscal 2026 estimates</th><th>Home Depot</th><th>Lowe's</th><th>Home Depot at Lowe's multiple</th></tr></thead>
           <tbody>
@@ -211,79 +142,39 @@
           </tbody>
         </table>
       </div>
-    </div>
-  </section>
-
-  <section class="block band" id="verdict">
-    <div class="wrap">
-      <h2>Recommendation</h2>
-      <p class="sub">The call is about the price, not about the quality of the business.</p>
-      <div class="grid cols-2">
-        <div class="card verdict">
-          <h3>The Home Depot (HD)</h3>
-          <div class="badges"><span class="badge bad">Equity: SELL</span></div>
-          <ul>
-            <li>Estimated value is 67.1% of the market price</li>
-            <li>Even the bull case reaches only 82.3% of it</li>
-            <li>The margins the price needs are above anything in fiscal 2021–2025</li>
-            <li>Trades 24–25% above Lowe's on both multiples</li>
-          </ul>
         </div>
-        <div class="card">
-          <h3>What could prove this wrong</h3>
-          <ul class="plain">
+      </details>
+      <details class="more">
+        <summary>What could prove this wrong</summary>
+        <div class="inside">
+<ul class="plain">
             <li>A faster housing recovery, or stronger margins from the SRS and GMS professional distribution businesses.</li>
             <li>A lower equity risk premium. One point less, at 3.41%, lifts the value to about $269.</li>
             <li>Beta is uncertain. The estimate is 0.93, with a 95% confidence interval of 0.58 to 1.29.</li>
             <li>More than half of the value comes from after 2035, and Lowe's is the only peer in the comparison.</li>
           </ul>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="method">
-    <div class="wrap">
-      <h2>How I built it</h2>
-      <div class="grid cols-2">
-        <ol class="steps">
+      </details>
+      <details class="more">
+        <summary>How I built it</summary>
+        <div class="inside">
+<ol class="steps">
           <li><strong>Collected public data.</strong> Five years of financials from SEC filings, Treasury yields and the S&amp;P 500 from FRED, share prices from Yahoo Finance, and risk premiums from Aswath Damodaran at NYU Stern.</li>
           <li><strong>Estimated the cost of capital.</strong> Regressed 60 months of excess returns to get beta, then combined the cost of equity with a cost of debt based on Home Depot's A credit rating.</li>
           <li><strong>Forecast ten years of cash flow.</strong> Only the 21% of fiscal 2026 left after the valuation date is counted, and long-run growth has to be paid for with reinvestment.</li>
           <li><strong>Stress-tested the answer.</strong> Sensitivity grids, three scenarios, a reverse DCF and a comparison with Lowe's.</li>
           <li><strong>Rebuilt it in Python.</strong> The package reproduces the Excel result to the cent, with automated tests that check it.</li>
         </ol>
-        <div>
-          <a href="files/HD_DCF_Report.pdf" target="_blank" rel="noopener">
-            <img class="cover" src="files/report-cover.png" alt="First page of the report: Sell rating, key inputs, valuation outputs and investment thesis" loading="lazy">
-          </a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="files">
-    <div class="wrap">
-      <h2>Files</h2>
-      <div class="grid cols-3">
-        <a class="card" href="files/HD_DCF_Report.pdf" target="_blank" rel="noopener" style="text-decoration:none">
-          <h3>Full report (PDF, 13 pages)</h3><p>Investment summary, assumptions, scenarios, sourced exhibits and references.</p>
-        </a>
-        <a class="card" href="files/Home_Depot_DCF.xlsx" download style="text-decoration:none">
-          <h3>Valuation model (Excel)</h3><p>Inputs, beta regression, WACC, ten-year DCF, scenarios and Lowe's comparison.</p>
-        </a>
-        <a class="card" href="files/python-model.zip" download style="text-decoration:none">
-          <h3>Python model (ZIP)</h3><p>The same valuation as code, with an editable assumptions file, tests and a README.</p>
-        </a>
-      </div>
-      <p class="sub" style="margin-top:16px;font-size:13px">Sources: The Home Depot and Lowe's SEC filings; FRED; Yahoo Finance; Damodaran Online; S&amp;P Global Ratings. Full references are in the report. Academic project, not investment advice.</p>
+      </details>
+      <p class="fineprint">Priced on November 17, 2026. Sources: The Home Depot and Lowe's SEC filings; FRED; Yahoo Finance; Damodaran Online; S&amp;P Global Ratings. Full references are in the report. Academic project, not investment advice.</p>
     </div>
   </section>
 </main>
 
 <footer class="site"><div class="wrap">© 2026 Sihan Liang · <a href="../index.html">Back to all projects</a></div></footer>
 
-<script src="charts.js?v=2"></script>
+<script src="charts.js?v=3"></script>
 <script src="explorer.js?v=2"></script>
 </body>
 </html>

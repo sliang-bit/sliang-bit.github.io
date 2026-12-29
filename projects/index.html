@@ -4,103 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sihan Liang | Projects</title>
-  <link rel="stylesheet" href="../assets/style.css?v=12">
-  <script src="../assets/lang.js?v=3"></script>
-  <script src="words.js?v=6"></script>
+  <link rel="stylesheet" href="../assets/style.css?v=13">
+  <script src="../assets/lang.js?v=4"></script>
+  <script src="words.js?v=7"></script>
 </head>
 <body>
 <header class="site">
   <div class="wrap">
     <a class="brand" href="../index.html">Sihan Liang</a>
-    <script src="../assets/nav.js?v=4"></script>
+    <script src="../assets/nav.js?v=5"></script>
   </div>
 </header>
 <main>
-  <section class="hero list">
+  <section class="hero">
     <div class="wrap">
-      <h1>Projects</h1>
-      <div class="grid" style="margin-top:16px">
-        <a class="card project-card t-flag" href="financial-statement-analysis/index.html">
-          <img src="financial-statement-analysis/files/report-cover-01.png" alt="First page of the airline analysis report">
-          <div>
-            <div class="eyebrow">Financial analysis · 2026</div>
-            <h3>Delta vs. American Airlines: a three-year financial statement analysis</h3>
-            <p>Vertical, horizontal, cash flow, unit economics and ratio analysis of both airlines' FY2023–FY2025 10-Ks, ending in a BUY / EXTEND LOAN call on Delta and a SELL / DECLINE LOAN call on American.</p>
-            <div class="tags" style="margin:12px 0 0">
-              <span class="tag">Excel</span><span class="tag">Valuation</span><span class="tag">Credit analysis</span>
-            </div>
-          </div>
-        </a>
-        <a class="card project-card t-orange" href="home-depot-valuation/index.html">
-          <img src="home-depot-valuation/files/report-cover.png" alt="First page of the Home Depot valuation report">
-          <div>
-            <div class="eyebrow">Equity valuation · 2026</div>
-            <h3>What is Home Depot worth? A discounted cash flow valuation</h3>
-            <p>A ten-year cash flow model values Home Depot at $227.33 per share against a $339.01 market price, ending in a SELL call. Built in Excel, rebuilt in Python, and tested with scenarios, a reverse DCF and a comparison with Lowe's.</p>
-            <div class="tags" style="margin:12px 0 0">
-              <span class="tag">Excel</span><span class="tag">Python</span><span class="tag">Valuation</span><span class="tag">DCF</span>
-            </div>
-          </div>
-        </a>
-        <a class="card project-card t-coral" href="strategy-backtester/index.html">
-          <img src="strategy-backtester/files/dashboard.png" alt="Dashboard of the backtesting system">
-          <div>
-            <div class="eyebrow">Quantitative trading · In progress · 2026</div>
-            <h3>Developing trading strategies and a system to backtest them</h3>
-            <p>Two parts: three early trading strategies, led by two machine learning models, and the Python system that tests them on daily prices of 999 stocks. The system is almost ready, and the page shows why I don't trust the returns yet.</p>
-            <div class="tags" style="margin:12px 0 0">
-              <span class="tag">Python</span><span class="tag">Backtesting</span><span class="tag">Machine learning</span><span class="tag">LightGBM</span>
-            </div>
-          </div>
-        </a>
-        <a class="card project-card t-leaf" href="household-energy-modeling/index.html">
-          <img src="household-energy-modeling/files/poster.png" alt="Research poster on household energy modeling">
-          <div>
-            <div class="eyebrow">Statistical modeling · 2025</div>
-            <h3>Predicting household energy use with machine learning</h3>
-            <p>Carnegie Mellon research comparing seven kinds of model on 12,023 Arizona homes from NREL. Gradient boosting explains 64% of the variation in cooling energy and 73% in total energy, and shows which features of a home drive its use.</p>
-            <div class="tags" style="margin:12px 0 0">
-              <span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">LightGBM</span><span class="tag">Machine learning</span>
-            </div>
-          </div>
-        </a>
-        <a class="card project-card t-violet" href="campus-forum-features/index.html">
-          <img src="campus-forum-features/files/cover.png" alt="Illustration of an anonymous post, a forwarded post and a hot-topic ranking">
-          <div>
-            <div class="eyebrow">Software engineering · Team project · 2026</div>
-            <h3>Extending the NodeBB forum for the classroom</h3>
-            <p>A Carnegie Mellon team project that added anonymous posting, post forwarding, hot-topic sorting and translation to a large open-source forum, with automated load tests and security scans.</p>
-            <div class="tags" style="margin:12px 0 0">
-              <span class="tag">Node.js</span><span class="tag">JavaScript</span><span class="tag">GitHub Actions</span><span class="tag">Teamwork</span>
-            </div>
-          </div>
-        </a>
-        <a class="card project-card t-rose" href="memory-allocator/index.html">
-          <img src="memory-allocator/files/cover.png" alt="Illustration of memory filled with blocks of different sizes">
-          <div>
-            <div class="eyebrow">Systems programming · 2025</div>
-            <h3>Writing a memory allocator in C</h3>
-            <p>My own version of malloc, the function that hands out memory to programs, written for Carnegie Mellon's computer systems course. Try the problem yourself on an interactive memory map.</p>
-            <div class="tags" style="margin:12px 0 0">
-              <span class="tag">C</span><span class="tag">Memory management</span><span class="tag">Performance</span>
-            </div>
-          </div>
-        </a>
-        <a class="card project-card t-teal" href="stock-trading-game/index.html">
-          <img src="stock-trading-game/files/start-page-v2.jpg" alt="Start page of the stock trading game">
-          <div>
-            <div class="eyebrow">Python game · 2024, rebuilt in 2026</div>
-            <h3>Simulated Stock Trading Game</h3>
-            <p>A desktop game for practising daily trading on real historical prices, with AI opponents whose difficulty is measured by a backtest. You can play it in your browser.</p>
-            <div class="tags" style="margin:12px 0 0">
-              <span class="tag">Python</span><span class="tag">Backtesting</span><span class="tag">Regression model</span>
-            </div>
-          </div>
-        </a>
-      </div>
+      <h1 style="margin-bottom:20px">My projects</h1>
+      <ul class="work">
+        <li><a href="financial-statement-analysis/index.html">
+          <span class="result">Buy / Sell</span>
+          <div><h2>Delta vs. American Airlines</h2><p>Two airlines of the same size. I would buy one and sell the other.</p></div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+        </a></li>
+        <li><a href="home-depot-valuation/index.html">
+          <span class="result">$227.33</span>
+          <div><h2>What is Home Depot worth?</h2><p>The market pays $339.01. My cash flow model disagrees.</p></div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+        </a></li>
+        <li><a href="strategy-backtester/index.html">
+          <span class="result">999 stocks</span>
+          <div><h2>Trading strategies and backtesting system</h2><p>Machine learning picks the stocks, my system tests it. In progress.</p></div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+        </a></li>
+        <li><a href="household-energy-modeling/index.html">
+          <span class="result">73%</span>
+          <div><h2>Predicting home energy use</h2><p>How much of the variation in energy use across Arizona homes my best model explains.</p></div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+        </a></li>
+        <li><a href="campus-forum-features/index.html">
+          <span class="result">4 features</span>
+          <div><h2>Extending the NodeBB forum</h2><p>Added with my team to a large open-source forum.</p></div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+        </a></li>
+        <li><a href="memory-allocator/index.html">
+          <span class="result">15M a second</span>
+          <div><h2>Writing a memory allocator in C</h2><p>Requests my own version of malloc can handle.</p></div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+        </a></li>
+        <li><a href="stock-trading-game/index.html">
+          <span class="result">71% wins</span>
+          <div><h2>Simulated Stock Trading Game</h2><p>That is how often the hardest AI wins. Play it in your browser.</p></div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+        </a></li>
+      </ul>
     </div>
   </section>
 </main>
-<footer class="site"><div class="wrap">© 2026 Sihan Liang · <a href="../index.html">Home</a></div></footer>
+<footer class="site"><div class="wrap">© 2026 Sihan Liang</div></footer>
 </body>
 </html>
