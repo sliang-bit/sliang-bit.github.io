@@ -93,6 +93,8 @@ function pageIn(code) {
       translate(document.documentElement);
     } finally {
       document.documentElement.classList.remove("translating");
+      // The stripe under the top bar shows on pages whose <html> has no class attribute, not even an empty one.
+      if (!document.documentElement.classList.length) document.documentElement.removeAttribute("class");
     }
   });
 })();

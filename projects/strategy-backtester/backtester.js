@@ -213,7 +213,7 @@
     const x = (year) => m.l + (year - first) / years * (W - m.l - m.r), row = (H - m.t - m.b) / 11;
     for (let year = 2016; year <= 2026; year++) {
       const y = m.t + (year - 2016) * row;
-      el('rect', { x: x(first), y: y + 3, width: x(year) - x(first) - 2, height: row - 7, rx: 3, fill: 'var(--border)' }, svg);
+      el('rect', { x: x(first), y: y + 3, width: x(year) - x(first) - 2, height: row - 7, rx: 3, fill: 'var(--bar)' }, svg);
       el('rect', { x: x(year), y: y + 3, width: x(year + 1) - x(year), height: row - 7, rx: 3, fill: 'var(--series-1)' }, svg);
     }
     for (let year = first; year <= 2026; year += 2) label(svg, (x(year) + x(year + 1)) / 2, H - 6, year, { 'text-anchor': 'middle' });

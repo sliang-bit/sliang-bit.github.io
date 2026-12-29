@@ -4,11 +4,11 @@
 .loss { color: var(--bad-fg); }
 
 .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 14px 0; }
-.switch { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.switch { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface-1); }
 .switch button { min-height: 44px; min-width: 44px; padding: 0 16px; border: 0; background: none; color: var(--text-primary); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .switch button + button { border-left: 1px solid var(--border); }
 .switch button:hover { background: var(--tint); }
-.switch button[aria-pressed="true"] { background: var(--text-primary); color: var(--bg); }
+.switch button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .switch button:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -4px; }
 
 .result { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-bottom: 12px; }
@@ -19,9 +19,9 @@
 #chart { height: 320px; touch-action: pan-y; }
 #chart svg { height: 100%; }
 #chart svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-#chart .line { fill: none; stroke: var(--text-primary); stroke-width: 2; stroke-linejoin: round; }
-#chart .area { fill: var(--text-primary); opacity: .1; }
-#chart .dot { fill: var(--text-primary); stroke: var(--bg); stroke-width: 2; }
+#chart .line { fill: none; stroke: var(--series-1); stroke-width: 2; stroke-linejoin: round; }
+#chart .area { fill: var(--series-1); opacity: .1; }
+#chart .dot { fill: var(--series-1); stroke: var(--bg); stroke-width: 2; }
 #chart .crosshair { stroke: var(--text-secondary); stroke-width: 1; }
 .history-table { max-height: 320px; overflow-y: auto; }
 

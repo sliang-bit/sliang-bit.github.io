@@ -3,24 +3,66 @@
 @font-face { font-family: "Zilla Slab"; font-weight: 600; font-display: swap; src: url("fonts/zilla-slab-600.woff2") format("woff2"); }
 
 :root {
-  color-scheme: dark;
-  --text-primary: #ffffff;
-  --series-1: #6fb4ff; /* chart colors, the same on every page */
-  --series-2: #ff9166;
-  --good-bg: #17573a; --good-fg: #8be8ae;
-  --bad-bg: #6d2a2c;  --bad-fg: #ffaaa3;
+  color-scheme: light;
+  --surface-1: #ffffff;
+  --text-primary: #1f242c;
+  --text-secondary: #57606c;
+  --on-accent: #ffffff;
+  --paper: #ffffff;
+  --series-1: #257de0; /* chart colors; the airline theme swaps orange for red */
+  --series-2: #f47230;
+  --good-bg: #e6f4ea; --good-fg: #11642a;
+  --bad-bg: #fdecec;  --bad-fg: #a3262a;
   --radius: 6px;
   --maxw: 1080px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-/* One dark color per part of the site. Skills and Portfolio set theirs with a class on <html>.
-     --bg  page    --surface-1  panels    --border  lines    --text-secondary  quieter text
-     --accent  links, sliders and marks */
-:root        { --bg: #0b2345; --surface-1: #14325c; --border: #345481; --text-secondary: #c0cfe4; --accent: #8cc4ff; }  /* Me and Projects: navy */
-.t-skills    { --bg: #0b3a34; --surface-1: #134b43; --border: #35736a; --text-secondary: #bcd9d3; --accent: #86e2c6; }  /* Skills: green */
-.t-portfolio { --bg: #481a2b; --surface-1: #5b2538; --border: #8a4d62; --text-secondary: #e6c8d2; --accent: #ffbccd; }  /* Portfolio: wine red */
-:root, .t-skills, .t-portfolio { --grid: color-mix(in srgb, var(--border) 60%, transparent); --on-accent: var(--bg); --tint: var(--surface-1); }
+/* Theme colors. A project picks a theme with a class on its <html> tag, and its card on
+   the home and projects pages takes the same class. Pages without a class are gray.
+     --bar      top bar                       --tint    opening section and highlighted sections
+     --bar-sub  "On this page" bar            --alt     second light color for cards
+     --accent   buttons, links, step numbers  --art     picture behind the opening section */
+:root      { --bar: #d9dee5; --bar-sub: #e9edf1; --tint: #f1f3f6; --alt: #e9edf2; --accent: #3b5173; }  /* home page and project list: gray */
+.t-orange  { --bar: #ffc78f; --bar-sub: #ffe6cb; --tint: #ffeedb; --alt: #fff4cf; --accent: #b4480f; --art: url("art/build.svg"); }  /* Home Depot */
+.t-flag    { --bar: #bcd3f5; --bar-sub: #fbdcdf; --tint: #eaf1fc; --alt: #fdeaec; --accent: #1f3f86; --art: url("art/flag.svg"); --series-2: #cf2f45; }  /* Delta vs. American: red and blue */
+.t-leaf    { --bar: #c4e5a8; --bar-sub: #e3f3d5; --tint: #f0f8e7; --alt: #fdf6d3; --accent: #39691f; --art: url("art/homes.svg"); }  /* household energy */
+.t-violet  { --bar: #d2c6f5; --bar-sub: #e9e3fb; --tint: #f4f0fd; --alt: #e8f0fd; --accent: #5b3ba8; --art: url("art/talk.svg"); }  /* campus forum */
+.t-teal    { --bar: #a5dcdd; --bar-sub: #d5eff0; --tint: #e8f7f7; --alt: #eef1f3; --accent: #0e6468; --art: url("art/candles.svg"); }  /* trading game */
+.t-rose    { --bar: #f3bdd8; --bar-sub: #fbe1ee; --tint: #fdeff6; --alt: #eef1f8; --accent: #96296a; --art: url("art/blocks.svg"); }  /* memory allocator */
+.t-coral   { --bar: #ffbcae; --bar-sub: #ffe0d9; --tint: #fff1ed; --alt: #eef3f8; --accent: #a83a24; --art: url("art/curve.svg"); }  /* trading backtester */
+.t-gold    { --bar: #f3dd8f; --bar-sub: #faefc6; --tint: #fdf8e4; --alt: #f1f4f8; --accent: #7a5a00; }  /* portfolio */
+
+/* Shades worked out from the theme */
+:root, .t-orange, .t-flag, .t-leaf, .t-violet, .t-rose, .t-teal, .t-coral, .t-gold {
+  --bg: color-mix(in srgb, var(--tint) 30%, var(--paper));
+  --border: color-mix(in srgb, var(--bar) 60%, var(--paper));
+  --grid: color-mix(in srgb, var(--bar) 32%, var(--paper));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface-1: #1b1e23;
+    --text-primary: #eff1f4;
+    --text-secondary: #aab2bd;
+    --on-accent: #14181e;
+    --paper: #131518;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --good-bg: #13301c; --good-fg: #7fd99a;
+    --bad-bg: #3a1617;  --bad-fg: #f39a9b;
+  }
+  :root      { --bar: #343d49; --bar-sub: #282f38; --tint: #20262e; --alt: #262d36; --accent: #a9c1e6; }
+  .t-orange  { --bar: #6b3713; --bar-sub: #40260f; --tint: #2e2016; --alt: #302813; --accent: #ff9d5c; }
+  .t-flag    { --bar: #223a6b; --bar-sub: #46232a; --tint: #1b2438; --alt: #33202a; --accent: #9dbcf5; --series-2: #ee5a6c; }
+  .t-leaf    { --bar: #35531f; --bar-sub: #263a19; --tint: #1e2b16; --alt: #2f2b14; --accent: #a9d884; }
+  .t-violet  { --bar: #43337a; --bar-sub: #2e2650; --tint: #252037; --alt: #1f2740; --accent: #c3b0fb; }
+  .t-teal    { --bar: #175053; --bar-sub: #143a3c; --tint: #14292b; --alt: #22292d; --accent: #74cfd2; }
+  .t-rose    { --bar: #652a4b; --bar-sub: #432033; --tint: #331c28; --alt: #232833; --accent: #f5a5cd; }
+  .t-coral   { --bar: #6e2d21; --bar-sub: #47221b; --tint: #331e1a; --alt: #222933; --accent: #ff9e8a; }
+  .t-gold    { --bar: #57470f; --bar-sub: #3a3011; --tint: #282313; --alt: #22272e; --accent: #ebcb62; }
+}
 
 /* Chinese: the headline font has no Chinese characters, so name fonts that do. */
 :root:lang(zh) { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif; }
@@ -37,7 +79,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
 
 /* Top bar */
-header.site { background: var(--bg); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 5; }
+header.site { background: var(--bar); position: sticky; top: 0; z-index: 5; }
 header.site > .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; column-gap: 20px; min-height: 56px; }
 header.site a.brand { flex: none; line-height: 48px; font-weight: 700; text-decoration: none; color: var(--text-primary); }
 /* With more entries than fit beside the name, the menu moves to its own row and scrolls sideways. */
@@ -45,7 +87,7 @@ nav.main { display: flex; gap: 4px; height: 56px; max-width: 100%; overflow-x: a
 /* Wide screens: center the entries, with the name on the left. */
 @media (min-width: 761px) { header.site > .wrap { display: grid; grid-template-columns: 1fr auto 1fr; } header.site a.brand { justify-self: start; } }
 nav.main a { flex: none; display: flex; align-items: center; padding: 0 14px; border-bottom: 3px solid transparent; border-top: 3px solid transparent; text-decoration: none; color: var(--text-primary); font-size: 16px; font-weight: 600; white-space: nowrap; }
-nav.main a:hover { background: var(--surface-1); }
+nav.main a:hover { background: color-mix(in srgb, var(--surface-1) 35%, transparent); }
 nav.main a[aria-current] { border-bottom-color: var(--accent); }
 nav.main a:focus-visible, nav.languages a:focus-visible { outline-offset: -3px; }
 /* Language links, at the right end of the bar */
@@ -62,13 +104,19 @@ h2 { font-size: 27px; line-height: 1.2; margin: 0 0 16px; }
 h3 { font-size: 19px; line-height: 1.25; margin: 0 0 6px; }
 
 /* The top of a project page: name, one sentence, and the most important thing, large */
-.hero { padding: 32px 0 36px; }
+.hero { padding: 32px 0 36px; position: relative; isolation: isolate; background: var(--tint); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--art, none) right top / auto 470px no-repeat; }
+@media (max-width: 760px) { .hero::before { opacity: .45; } }
+@media (prefers-color-scheme: dark) { .hero::before { opacity: .1; } }
+/* Me, project list and Skills: a stripe with one color per project */
+html:not([class]) header.site::after { content: ""; display: block; height: 5px; background: linear-gradient(to right, #ffb26b 14.3%, #7da7ea 14.3% 28.6%, #9fd077 28.6% 42.9%, #b19cee 42.9% 57.1%, #ec94c0 57.1% 71.4%, #6cc5c8 71.4% 85.7%, #ff9d8a 85.7%); }
+html:not([class]) .hero { background: none; }
 .lede { font-size: 18px; line-height: 1.5; color: var(--text-secondary); max-width: 780px; text-wrap: pretty; margin: 0 0 24px; }
 .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-.btn { display: inline-block; padding: 9px 18px; border-radius: var(--radius); border: 1px solid var(--border); background: transparent; color: var(--text-primary); text-decoration: none; font-size: 15px; font-weight: 600; }
-.btn:hover { border-color: var(--text-primary); }
-.btn.primary, .btn[aria-pressed="true"] { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg); }
-.btn.primary:hover { background: color-mix(in srgb, var(--text-primary) 86%, var(--bg)); }
+.btn { display: inline-block; padding: 9px 18px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); text-decoration: none; font-size: 15px; font-weight: 600; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary, .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text-primary)); }
 
 section.block { padding: 28px 0; }
 section.block > .wrap > p.sub, .more p.sub { color: var(--text-secondary); margin: 0 0 16px; max-width: 720px; }
@@ -78,11 +126,11 @@ section.block > .wrap > p.sub, .more p.sub { color: var(--text-secondary); margi
 .grid { display: grid; gap: 16px; }
 .grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
 .grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.card { background: var(--surface-1); border-radius: var(--radius); padding: 20px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
 .card p { margin: 0; color: var(--text-secondary); font-size: 15px; }
 /* Charts and pictures sit straight on the page */
 .open { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 32px 48px; }
-.open .chart-card { background: none; padding: 0; }
+.open .chart-card { background: none; border: 0; padding: 0; }
 
 /* A few large figures in a row */
 .figures-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px 40px; margin: 0; }
@@ -142,30 +190,31 @@ footer.site { padding: 20px 0 32px; color: var(--text-secondary); font-size: 13p
 
 /* Project list: the result first, large, then the project's name */
 .work { list-style: none; margin: 0; padding: 0; }
-.work a { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr) auto; gap: 4px 32px; align-items: center; padding: 14px 0; border-top: 1px solid var(--border); color: var(--text-primary); text-decoration: none; }
-.work li:last-child a { border-bottom: 1px solid var(--border); }
+.work li + li { margin-top: 8px; }
+.work a { background: var(--tint); display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr) auto; gap: 4px 32px; align-items: center; padding: 12px 20px; border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-primary); text-decoration: none; }
 .work .result { font-size: clamp(32px, 4vw, 44px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: var(--accent); white-space: nowrap; }
 .work h2 { font-size: 23px; margin: 0; }
 .work p { margin: 0; color: var(--text-secondary); font-size: 15px; }
 .work svg, .projects-button svg { flex: none; width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
-.work a:hover { background: var(--surface-1); box-shadow: -16px 0 0 var(--surface-1), 16px 0 0 var(--surface-1); }
+.work a:hover { border-color: var(--accent); }
 .work a:hover svg, .projects-button:hover svg { transform: translateX(6px); }
 @media (max-width: 700px) { .work a { grid-template-columns: minmax(0, 1fr) auto; } .work .result { grid-column: 1 / -1; } }
 
 /* Me: one screen, no scrolling. The photo runs to the right edge, the button across the bottom. */
 .me { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
 .me main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 42vw); grid-template-rows: minmax(0, 1fr) auto; }
+.me main { background: var(--tint); }
 .me .who { align-self: center; padding: 24px 32px 24px max(20px, calc((100vw - var(--maxw)) / 2 + 20px)); }
 .me h1 { font-size: clamp(50px, 7.4vw, 104px); line-height: .95; letter-spacing: -.02em; margin: 0 0 24px; }
 .me .who p { font-size: clamp(16px, 1.5vw, 20px); color: var(--text-secondary); margin: 0; }
 .me .btns { margin-top: 28px; }
 .me .btns .btn { font-size: 17px; padding: 11px 24px; }
-.photo { position: relative; min-height: 0; background: var(--surface-1); display: grid; place-items: center; color: var(--text-secondary); }
+.photo { position: relative; min-height: 0; background: var(--bar-sub); display: grid; place-items: center; color: var(--text-secondary); }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.projects-button { grid-column: 1 / -1; background: var(--text-primary); color: var(--bg); text-decoration: none; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; }
+.projects-button { grid-column: 1 / -1; background: var(--accent); color: var(--on-accent); text-decoration: none; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; }
 .projects-button .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: clamp(20px, 3.6vh, 34px); padding-bottom: clamp(20px, 3.6vh, 34px); }
-.projects-button:hover { background: var(--accent); }
-.projects-button:focus-visible { outline-offset: -6px; outline-color: var(--bg); }
+.projects-button:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text-primary)); }
+.projects-button:focus-visible { outline-offset: -6px; outline-color: var(--on-accent); }
 @media (max-width: 760px) {
   .me main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(120px, 1fr) auto auto; }
   .me .photo { order: -1; }

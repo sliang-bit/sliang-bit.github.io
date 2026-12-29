@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="t-rose">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,8 @@
   <script src="../../assets/lang.js?v=4"></script>
   <script src="words.js?v=2"></script>
   <style>
-    :root { --small: #bfe0ff; --medium: #6fb4ff; --large: #2f7fd6; --baseline: #8a9bb5; }
+    :root { --small: #e58ab8; --medium: #bf4488; --large: #7d1f55; --baseline: #b3b9c2; }
+    @media (prefers-color-scheme: dark) { :root { --small: #f3b3d2; --medium: #d9609f; --large: #a03a74; --baseline: #5f6771; } }
     .controls { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end; margin-bottom: 16px; }
     .controls .label { font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
     .group { display: flex; flex-wrap: wrap; gap: 8px; }
