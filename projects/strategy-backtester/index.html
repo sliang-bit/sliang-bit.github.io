@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../../assets/style.css?v=15">
   <link rel="stylesheet" href="backtester.css?v=4">
   <script src="../../assets/lang.js?v=4"></script>
-  <script src="words.js?v=6"></script>
+  <script src="words.js?v=7"></script>
 </head>
 <body>
 <header class="site">
@@ -49,8 +49,8 @@
     <div class="wrap">
       <h2>Why I don't trust these returns yet</h2>
       <div class="grid cols-3 doubts">
-        <div><h3>The models can't predict yet</h3><p>Their ranking of stocks scores 0.005 and 0.006, where 0 is guessing.</p></div>
-        <div><h3>The stock list knows the future</h3><p>It holds the largest companies of 2026, so the ones that failed are missing.</p></div>
+        <div><h3>My models can't predict yet</h3><p>Their ranking of stocks scores 0.005 and 0.006, where 0 is guessing.</p></div>
+        <div><h3>My stock list knows the future</h3><p>It holds the largest companies of 2026, so the ones that failed are missing.</p></div>
         <div><h3>Frequent trading is fragile</h3><p>With slightly worse prices on each trade, LightGBM drops from 29.0% to 25.7% a year.</p></div>
       </div>
     </div>
@@ -99,7 +99,7 @@
   <section class="block">
     <div class="wrap">
       <details class="more">
-        <summary>How each strategy works</summary>
+        <summary>How each of my strategies works</summary>
         <div class="inside">
       <div class="grid cols-2">
         <div class="card lead">
@@ -129,13 +129,13 @@
       </div>
       <div class="learning">
         <div>
-          <h3>The models only learn from the past</h3>
+          <h3>My models only learn from the past</h3>
           <p>Every January the models are trained again on all the months whose outcome is already known, then used for the year ahead. They never see the year they are predicting.</p>
           <div class="legend"><span><i class="box learn"></i>Learns from</span><span><i class="box predict"></i>Predicts</span></div>
           <div class="chart" id="c-walk"></div>
         </div>
         <div>
-          <h3>What the models look at</h3>
+          <h3>What my models look at</h3>
           <p>Ten inputs per stock, all from price and trading volume. Each is turned into a rank among all stocks that month, so extreme values cannot dominate.</p>
           <dl class="inputs">
             <dt>Past price moves</dt><dd>12-month return, 6-month return, latest month, distance below the 1-year high</dd>
@@ -147,10 +147,10 @@
         </div>
       </details>
       <details class="more">
-        <summary>What the system does today</summary>
+        <summary>What my system does today</summary>
         <div class="inside">
       <div class="system">
-        <figure><a href="files/dashboard.png" target="_blank" rel="noopener"><img class="cover" src="files/dashboard.png" alt="The backtester's dashboard: settings on the left, and on the right the return, Sharpe ratio, worst drawdown and portfolio value of a test on four stocks"></a><figcaption>The dashboard in its first version, testing a moving-average rule on four stocks.</figcaption></figure>
+        <figure><a href="files/dashboard.png" target="_blank" rel="noopener"><img class="cover" src="files/dashboard.png" alt="The backtester's dashboard: settings on the left, and on the right the return, Sharpe ratio, worst drawdown and portfolio value of a test on four stocks"></a><figcaption>My dashboard in its first version, testing a moving-average rule on four stocks.</figcaption></figure>
         <ol class="steps">
           <li><strong>Decide at the close.</strong> The strategy sees prices up to that day's close, and nothing later.</li>
           <li><strong>Trade at the next open.</strong> No trade uses a price that was already gone when the decision was made.</li>
@@ -163,7 +163,7 @@
         </div>
       </details>
       <details class="more">
-        <summary>Can the models predict yet? Not measurably.</summary>
+        <summary>Can my models predict yet? Not measurably.</summary>
         <div class="inside">
           <p class="sub">Every month I compare the predicted order of the stocks with the order that really followed. A score of 1 is perfect and 0 is guessing. All three are too close to zero to tell apart from guessing.</p>
           <div class="card table-wrap">
@@ -181,14 +181,14 @@
       <details class="more">
         <summary>Then why are the returns so high?</summary>
         <div class="inside">
-          <p class="sub">High returns without good predictions are a warning sign. The three stock-picking portfolios moved 1.3 to 1.4 times as much as the S&amp;P 500 during years when it mostly rose. They also chose from a list of companies already known to have done well, and a few big winners can carry a portfolio of 50 stocks.</p>
+          <p class="sub">High returns without good predictions are a warning sign. My three stock-picking portfolios moved 1.3 to 1.4 times as much as the S&amp;P 500 during years when it mostly rose. They also chose from a list of companies already known to have done well, and a few big winners can carry a portfolio of 50 stocks.</p>
         </div>
       </details>
       <details class="more">
         <summary>Costs still left out</summary>
         <div class="inside">
           <p class="sub">There are no taxes and no interest on idle cash, and an order never moves the price, however large it is.</p>
-          <p class="sub">These results use one group of settings over one stretch of mostly rising history. The system can tune settings on older data and test them once on newer data, but that test has not been run yet.</p>
+          <p class="sub">These results use one group of settings over one stretch of mostly rising history. My system can tune settings on older data and test them once on newer data, but I have not run that test yet.</p>
         </div>
       </details>
       <details class="more">
@@ -196,7 +196,7 @@
         <div class="inside">
       <div class="grid cols-2">
         <div class="card">
-          <h3>The system</h3>
+          <h3>My system</h3>
           <ul class="plan">
             <li><strong>Use the stock list as it was.</strong> Rank only the companies that were in the group on each past date, including those that later disappeared. This matters most, because it decides whether any result can be believed.</li>
             <li><strong>Run the test on unseen years.</strong> Choose settings on older years, then try the winner once on newer ones.</li>
@@ -205,19 +205,19 @@
           </ul>
         </div>
         <div class="card">
-          <h3>All the strategies</h3>
+          <h3>All my strategies</h3>
           <ul class="plan">
             <li><strong>Match the strategy to the industry's risk.</strong> An idea for later: track how much each industry's prices swing over time, sort industries into safety levels, and use a different strategy for each level. Riskier industries can bring bigger gains and bigger losses.</li>
-            <li><strong>Trade less.</strong> The strategies place thousands of orders over these years. I want to act on only the strongest signals, and keep a stock until its rank falls well below the cutoff.</li>
+            <li><strong>Trade less.</strong> My strategies place thousands of orders over these years. I want to act on only the strongest signals, and keep a stock until its rank falls well below the cutoff.</li>
             <li><strong>Bet on differences.</strong> Own the best-ranked stocks and short the worst, so the result depends less on the market.</li>
           </ul>
         </div>
       </div>
         </div>
       </details>
-      <p class="fineprint">Each strategy starts with $100,000 on January 4, 2016 and runs to December 2, 2026. The settings were picked in advance, not tuned on these results.</p>
+      <p class="fineprint">Each strategy starts with $100,000 on January 4, 2016 and runs to December 2, 2026. I picked the settings in advance and did not tune them on these results.</p>
       <p class="fineprint">I also tested a moving-average rule and dropped it after seeing its result: it returned 185%, against 452% for buying and holding the same stocks.</p>
-      <p class="fineprint">Price data: Tiingo, licensed for personal use, so prices and the data files are not shared here. The stock list was built from Nasdaq's public stock screener on December 3, 2026. The results are simulated, not from real trades. This page describes a personal project. It is not investment advice or a recommendation to buy or sell any security. Past performance, simulated or real, does not guarantee future results.</p>
+      <p class="fineprint">Price data: Tiingo, licensed for personal use, so I don't share prices or the data files here. I built the stock list from Nasdaq's public stock screener on December 3, 2026. The results are simulated, not from real trades. This page describes my personal project. It is not investment advice or a recommendation to buy or sell any security. Past performance, simulated or real, does not guarantee future results.</p>
     </div>
   </section>
 </main>

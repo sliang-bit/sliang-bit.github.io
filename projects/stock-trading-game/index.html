@@ -7,7 +7,7 @@
   <meta name="description" content="A Python game for practising daily stock trading on real historical prices, with AI opponents whose difficulty is measured by a backtest.">
   <link rel="stylesheet" href="../../assets/style.css?v=15">
   <script src="../../assets/lang.js?v=4"></script>
-  <script src="words.js?v=2"></script>
+  <script src="words.js?v=3"></script>
   <style>
     .play-shot { position: relative; display: block; border-radius: var(--radius); overflow: hidden; }
     .play-shot img { display: block; width: 100%; max-height: 62vh; object-fit: cover; object-position: top; filter: brightness(.72); transition: filter .15s; }
@@ -44,7 +44,7 @@
     <div class="wrap">
       <div class="open" style="align-items: center">
         <div class="card chart-card">
-          <h3>How often each AI wins</h3>
+          <h3>How often each of my AIs wins</h3>
           <div class="note">Share of rounds won, average over the five players. A tie counts as half a win.</div>
           <div class="chart"><svg viewBox="0 0 480 240" role="img" aria-label="AI win rate: Easy 46%, Medium 60%, Hard 71%">
             <line class="zero" x1="44" x2="470" y1="210.0" y2="210.0"/>
@@ -65,7 +65,7 @@
         </div>
         <div>
           <h2>I rebuilt the AI opponents</h2>
-          <p class="sub">In my 2024 version, every AI level won about half its rounds. Now each one is tested over 28,046 rounds.</p>
+          <p class="sub">In my 2024 version, every AI level won about half its rounds. Now I have tested each one over 28,046 rounds.</p>
         </div>
       </div>
     </div>
@@ -93,7 +93,7 @@
         </div>
       </details>
       <details class="more">
-        <summary>How the AI opponents decide</summary>
+        <summary>How my AI opponents decide</summary>
         <div class="inside">
       <div class="grid cols-3">
         <div class="card">
@@ -129,13 +129,13 @@
         </div>
       </details>
       <details class="more">
-        <summary>What changed in version 2</summary>
+        <summary>What I changed in version 2</summary>
         <div class="inside">
       <div class="grid cols-2">
         <div class="card">
           <a href="files/original-one-player.jpg" target="_blank" rel="noopener"><img class="cover" src="files/original-one-player.jpg" alt="The 2024 version: a candlestick chart over a busy background, with plain text and outlined buttons" loading="lazy"></a>
           <h3 style="margin-top:14px">2024: the original</h3>
-          <p>One candlestick chart, mouse only, and AIs that mixed chart patterns with random picks. Built with CMU Graphics.</p>
+          <p>One candlestick chart, mouse only, and AIs that mixed chart patterns with random picks. I built it with CMU Graphics.</p>
         </div>
         <div class="card">
           <a href="files/macd-chart.jpg" target="_blank" rel="noopener"><img class="cover" src="files/macd-chart.jpg" alt="Version 2: a clean layout with candlesticks, price lines and a MACD chart below" loading="lazy"></a>
@@ -145,7 +145,7 @@
       </div>
         </div>
       </details>
-      <p class="fineprint">The browser version uses simulated prices, because the real ones are licensed for personal use only. The test results above come from the real prices. They were measured against simulated players, so results against real people will differ. The game is for practice and fun, and is not investment advice.</p>
+      <p class="fineprint">The browser version uses simulated prices, because the real ones are licensed for personal use only. The test results above come from the real prices. I measured them against simulated players, so results against real people will differ. The game is for practice and fun, and is not investment advice.</p>
     </div>
   </section>
 </main>

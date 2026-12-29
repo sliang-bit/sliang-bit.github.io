@@ -7,7 +7,7 @@
   <meta name="description" content="Machine learning models that predict cooling and total energy use for 12,023 Arizona homes in NREL's ResStock dataset. Research at Carnegie Mellon University.">
   <link rel="stylesheet" href="../../assets/style.css?v=15">
   <script src="../../assets/lang.js?v=4"></script>
-  <script src="words.js?v=2"></script>
+  <script src="words.js?v=3"></script>
   <style>
     .sw-cooling { background: var(--series-1); }
     .sw-total { background: var(--series-2); }
@@ -37,7 +37,7 @@
           <h1>Predicting home energy use</h1>
           <p class="lede">I compared seven kinds of machine learning model on 12,023 Arizona homes.</p>
           <dl class="figures-row">
-            <div><dt>of the variation in total energy use explained by the best model</dt><dd>73%</dd></div>
+            <div><dt>of the variation in total energy use explained by my best model</dt><dd>73%</dd></div>
             <div><dt>for cooling energy alone</dt><dd>64%</dd></div>
           </dl>
           <div class="btns">
@@ -48,7 +48,7 @@
           <p class="aside">With Lauren Janicke and Destine Nock, Carnegie Mellon University.</p>
         </div>
         <div class="card chart-card">
-          <h3>Each dot is a home the model had never seen</h3>
+          <h3>Each dot is a home my model had never seen</h3>
           <div class="chart" id="c-scatter-total"></div>
         </div>
       </div>
@@ -76,7 +76,7 @@
   <section class="block">
     <div class="wrap">
       <details class="more">
-        <summary>Comparing the models</summary>
+        <summary>Comparing my models</summary>
         <div class="inside">
           <div class="grid cols-2">
         <div class="card chart-card">
@@ -91,7 +91,7 @@
           <div class="chart" id="c-scatter-cooling"></div>
         </div>
           </div>
-      <p class="aside">The models were re-run for this chart on one shared train/test split and outlier filter, using the settings in the project code, with default settings for linear regression, random forest and the cooling LightGBM. The k-nearest neighbors model uses 10 neighbors.</p>
+      <p class="aside">I re-ran the models for this chart on one shared train/test split and outlier filter, using the settings in the project code, with default settings for linear regression, random forest and the cooling LightGBM. The k-nearest neighbors model uses 10 neighbors.</p>
         </div>
       </details>
       <details class="more">
@@ -138,7 +138,7 @@
           </div>
           <div class="card">
             <h3>Some inputs add noise</h3>
-            <p>Dropping the heating system, water heater or pool made the cooling model slightly better. Each result is a single training run, so changes of a few percent should not be read as real effects.</p>
+            <p>Dropping the heating system, water heater or pool made my cooling model slightly better. Each result is a single training run, so changes of a few percent should not be read as real effects.</p>
           </div>
         </div>
           </div>
@@ -148,7 +148,7 @@
       <details class="more">
         <summary>Selected experiments: cooling energy</summary>
         <div class="inside">
-          <p class="sub">A sample from the experiment log. Error is test MSE in millions of kWh², and lower is better. The best run in each group is in bold.</p>
+          <p class="sub">A sample from my experiment log. Error is test MSE in millions of kWh², and lower is better. The best run in each group is in bold.</p>
       <div class="card table-wrap">
         <table>
           <thead><tr><th>Experiment</th><th class="l">Setting</th><th>Test MSE (M)</th></tr></thead>
@@ -166,7 +166,7 @@
           </tbody>
         </table>
       </div>
-      <p class="aside">The first two groups were run without an outlier filter. Filtering removes the hardest homes from the test set too, so part of the drop from 7.95 to 5.64 comes from an easier test, not a better model.</p>
+      <p class="aside">I ran the first two groups without an outlier filter. Filtering removes the hardest homes from the test set too, so part of the drop from 7.95 to 5.64 comes from an easier test, not a better model.</p>
         </div>
       </details>
       <details class="more">
@@ -192,12 +192,12 @@
         <summary>How I built it</summary>
         <div class="inside">
 <ol class="steps">
-          <li><strong>Prepared the data.</strong> Selected 18 inputs, converted text such as income ranges and setpoints into numbers, and grouped the remaining inputs into categories.</li>
-          <li><strong>Filtered outliers.</strong> Compared three rules and kept the interquartile one, which drops homes above Q3 + 1.5 × IQR. It removed about 200 homes for each target.</li>
-          <li><strong>Built one pipeline for every model.</strong> Missing values filled, numbers standardized and categories one-hot encoded, all fitted on the training data only.</li>
-          <li><strong>Split 70 / 30.</strong> Trained on about 8,270 homes and tested on about 3,550, with a fixed random seed.</li>
-          <li><strong>Tuned the settings.</strong> Tried configurations by hand, then ran randomized searches: 50 candidates with 5-fold cross-validation for gradient boosting, and 30 with 3-fold for LightGBM.</li>
-          <li><strong>Interpreted the results.</strong> Combined feature importance with the variable-removal test to see what the models rely on.</li>
+          <li><strong>Prepared the data.</strong> I selected 18 inputs, converted text such as income ranges and setpoints into numbers, and grouped the remaining inputs into categories.</li>
+          <li><strong>Filtered outliers.</strong> I compared three rules and kept the interquartile one, which drops homes above Q3 + 1.5 × IQR. It removed about 200 homes for each target.</li>
+          <li><strong>Built one pipeline for every model.</strong> I filled in missing values, standardized numbers and one-hot encoded categories, all fitted on the training data only.</li>
+          <li><strong>Split 70 / 30.</strong> I trained on about 8,270 homes and tested on about 3,550, with a fixed random seed.</li>
+          <li><strong>Tuned the settings.</strong> I tried configurations by hand, then ran randomized searches: 50 candidates with 5-fold cross-validation for gradient boosting, and 30 with 3-fold for LightGBM.</li>
+          <li><strong>Interpreted the results.</strong> I combined feature importance with the variable-removal test to see what my models rely on.</li>
         </ol>
         </div>
       </details>

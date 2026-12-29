@@ -1,5 +1,6 @@
 // Text of this page in the other languages: "English": ["Chinese", "Spanish"]. See assets/lang.js.
 addWords({
+  "My skills": ["我的技能", "Mis habilidades"],
   "Skills | Sihan Liang": ["技能 | Sihan Liang", "Habilidades | Sihan Liang"],
   "Finance, data, programming and robotics skills of Sihan Liang, with the projects and courses behind them.": ["Sihan Liang 的金融、数据、编程与机器人技能，以及背后的项目和课程。", "Habilidades de Sihan Liang en finanzas, datos, programación y robótica, con los proyectos y cursos que las respaldan."],
   "Learning now": ["正在学习", "Aprendiendo ahora"],
@@ -32,8 +33,8 @@ addWords({
   "Robotics": ["机器人", "Robótica"],
   "Arduino": ["Arduino", "Arduino"],
   "CAD (Onshape)": ["CAD（Onshape）", "CAD (Onshape)"],
-  "Courses": ["课程", "Cursos"],
-  "Taken at Carnegie Mellon, apart from self-study.": ["除自学外，均修读于卡内基梅隆大学。", "Cursados en Carnegie Mellon, salvo el estudio por mi cuenta."],
+  "My courses": ["我的课程", "Mis cursos"],
+  "I took these at Carnegie Mellon, apart from self-study.": ["除自学外，均为我在卡内基梅隆大学修读的课程。", "Los cursé en Carnegie Mellon, salvo el estudio por mi cuenta."],
   "Computer science, software engineering and robotics": ["计算机科学、软件工程与机器人", "Informática, ingeniería de software y robótica"],
   "Fundamentals of Programming and Computer Science": ["编程与计算机科学基础", "Fundamentos de programación e informática"],
   "Principles of Imperative Computation": ["命令式计算原理", "Principios de computación imperativa"],

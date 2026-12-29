@@ -7,7 +7,7 @@
   <meta name="description" content="A discounted cash flow valuation of The Home Depot as of November 17, 2026, built as a written report, an Excel model and a tested Python package.">
   <link rel="stylesheet" href="../../assets/style.css?v=15">
   <script src="../../assets/lang.js?v=4"></script>
-  <script src="words.js?v=2"></script>
+  <script src="words.js?v=3"></script>
   <link rel="stylesheet" href="explorer.css?v=2">
   <style>
     .sw-model { background: var(--series-1); }
@@ -38,7 +38,7 @@
           <div class="note">Value per share</div>
           <div class="big" id="t-value">$227.33</div>
           <p class="said" id="t-said" aria-live="polite"></p>
-          <div class="vbar"><span>Your estimate</span><div class="lane"><i class="sw-model" id="b-value"></i><b id="n-value"></b></div></div>
+          <div class="vbar"><span>My estimate</span><div class="lane"><i class="sw-model" id="b-value"></i><b id="n-value"></b></div></div>
           <div class="vbar"><span>Market price</span><div class="lane"><i class="sw-market" id="b-price"></i><b>$339.01</b></div></div>
         </div>
         <div>
@@ -76,7 +76,7 @@
       <div class="open">
         <div class="card chart-card">
           <h3>Value per share by method</h3>
-          <div class="note">Range of estimates against the market price, $ per share</div>
+          <div class="note">Range of my estimates against the market price, $ per share</div>
           <div class="legend"><span><i class="swatch sw-model"></i>My estimates</span><span><i class="swatch sw-market"></i>Market price</span></div>
           <div class="chart" id="c-range"></div>
         </div>
@@ -98,13 +98,13 @@
           <div class="note"><span class="basekey"></span>marks my forecast</div>
           <div class="fcf" id="t-fcf"></div>
           <details class="table-view"><summary>Show as table</summary><div class="table-wrap"><table>
-            <thead><tr><th>Fiscal year</th><th>Your estimate</th><th>My forecast</th></tr></thead><tbody id="t-rows"></tbody>
+            <thead><tr><th>Fiscal year</th><th>With these settings</th><th>My forecast</th></tr></thead><tbody id="t-rows"></tbody>
           </table></div></details>
         <p class="fineprint">Growth and margin move by the same number of points in every forecast year. Growth after 2035 stays at 2.5% a year.</p>
         </div>
       </details>
       <details class="more">
-        <summary>Value per share if the key assumptions change</summary>
+        <summary>Value per share if my key assumptions change</summary>
         <div class="inside">
 <div class="card chart-card">
           <div class="note">Discount rate (rows) by perpetual growth rate (columns). Stronger color means higher; the base case is outlined.</div>
@@ -144,12 +144,12 @@
         </div>
       </details>
       <details class="more">
-        <summary>What could prove this wrong</summary>
+        <summary>What could prove me wrong</summary>
         <div class="inside">
 <ul class="plain">
             <li>A faster housing recovery, or stronger margins from the SRS and GMS professional distribution businesses.</li>
             <li>A lower equity risk premium. One point less, at 3.41%, lifts the value to about $269.</li>
-            <li>Beta is uncertain. The estimate is 0.93, with a 95% confidence interval of 0.58 to 1.29.</li>
+            <li>Beta is uncertain. My estimate is 0.93, with a 95% confidence interval of 0.58 to 1.29.</li>
             <li>More than half of the value comes from after 2035, and Lowe's is the only peer in the comparison.</li>
           </ul>
         </div>
@@ -158,11 +158,11 @@
         <summary>How I built it</summary>
         <div class="inside">
 <ol class="steps">
-          <li><strong>Collected public data.</strong> Five years of financials from SEC filings, Treasury yields and the S&amp;P 500 from FRED, share prices from Yahoo Finance, and risk premiums from Aswath Damodaran at NYU Stern.</li>
-          <li><strong>Estimated the cost of capital.</strong> Regressed 60 months of excess returns to get beta, then combined the cost of equity with a cost of debt based on Home Depot's A credit rating.</li>
-          <li><strong>Forecast ten years of cash flow.</strong> Only the 21% of fiscal 2026 left after the valuation date is counted, and long-run growth has to be paid for with reinvestment.</li>
-          <li><strong>Stress-tested the answer.</strong> Sensitivity grids, three scenarios, a reverse DCF and a comparison with Lowe's.</li>
-          <li><strong>Rebuilt it in Python.</strong> The package reproduces the Excel result to the cent, with automated tests that check it.</li>
+          <li><strong>Collected public data.</strong> I took five years of financials from SEC filings, Treasury yields and the S&amp;P 500 from FRED, share prices from Yahoo Finance, and risk premiums from Aswath Damodaran at NYU Stern.</li>
+          <li><strong>Estimated the cost of capital.</strong> I regressed 60 months of excess returns to get beta, then combined the cost of equity with a cost of debt based on Home Depot's A credit rating.</li>
+          <li><strong>Forecast ten years of cash flow.</strong> I count only the 21% of fiscal 2026 left after the valuation date, and long-run growth has to be paid for with reinvestment.</li>
+          <li><strong>Stress-tested the answer.</strong> I ran sensitivity grids, three scenarios, a reverse DCF and a comparison with Lowe's.</li>
+          <li><strong>Rebuilt it in Python.</strong> My package reproduces the Excel result to the cent, with automated tests that check it.</li>
         </ol>
         </div>
       </details>
