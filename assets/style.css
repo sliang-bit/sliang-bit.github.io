@@ -81,11 +81,8 @@ a { color: var(--accent); text-underline-offset: 3px; }
 /* Top bar */
 header.site { background: var(--bar); position: sticky; top: 0; z-index: 5; }
 header.site > .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; column-gap: 20px; min-height: 56px; }
-header.site a.brand { flex: none; line-height: 48px; font-weight: 700; text-decoration: none; color: var(--text-primary); }
-/* With more entries than fit beside the name, the menu moves to its own row and scrolls sideways. */
-nav.main { display: flex; gap: 4px; height: 56px; max-width: 100%; overflow-x: auto; }
-/* Wide screens: center the entries, with the name on the left. */
-@media (min-width: 761px) { header.site > .wrap { display: grid; grid-template-columns: 1fr auto 1fr; } header.site a.brand { justify-self: start; } }
+/* With more entries than fit, the menu scrolls sideways. */
+nav.main { display: flex; gap: 4px; height: 56px; margin-left: -14px; max-width: calc(100% + 14px); overflow-x: auto; }
 nav.main a { flex: none; display: flex; align-items: center; padding: 0 14px; border-bottom: 3px solid transparent; border-top: 3px solid transparent; text-decoration: none; color: var(--text-primary); font-size: 16px; font-weight: 600; white-space: nowrap; }
 nav.main a:hover { background: color-mix(in srgb, var(--surface-1) 35%, transparent); }
 nav.main a[aria-current] { border-bottom-color: var(--accent); }
@@ -96,7 +93,7 @@ nav.languages a { display: flex; align-items: center; min-height: 48px; padding:
 nav.languages a:last-child { margin-right: -8px; }
 nav.languages a:hover, nav.languages a[aria-current] { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
 nav.languages a[aria-current] { font-weight: 700; text-decoration-color: var(--accent); }
-@media (max-width: 760px) { nav.main { order: 1; flex: 1 0 100%; height: 48px; } nav.main a:first-child { margin-left: -14px; } }  /* phones: the menu sits in a row below */
+@media (max-width: 760px) { nav.main { flex: 1 0 100%; height: 48px; gap: 0; margin-left: -9px; max-width: calc(100% + 18px); } nav.main a { padding: 0 9px; } nav.main:lang(es) a { padding: 0 7px; font-size: 14px; } nav.languages { margin-left: -8px; } nav.languages a { min-height: 40px; } }  /* phones: the languages sit in a row below */
 
 h1, h2, h3, .projects-button, .result-word { font-family: "Zilla Slab", Rockwell, Georgia, serif; font-weight: 600; }
 h1 { font-size: clamp(32px, 4.4vw, 46px); line-height: 1.08; margin: 0 0 8px; text-wrap: balance; }
@@ -197,12 +194,12 @@ footer.site { padding: 20px 0 32px; color: var(--text-secondary); font-size: 13p
 .work p { margin: 0; color: var(--text-secondary); font-size: 15px; }
 .work svg, .projects-button svg { flex: none; width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
 .work a:hover { border-color: var(--accent); }
-.work a:hover svg, .projects-button:hover svg { transform: translateX(6px); }
+.work a:hover svg { transform: translateX(6px); }
 @media (max-width: 700px) { .work a { grid-template-columns: minmax(0, 1fr) auto; } .work .result { grid-column: 1 / -1; } }
 
-/* Me: one screen, no scrolling. The photo runs to the right edge, the button across the bottom. */
+/* Me: one screen, no scrolling. The photo fills the right side. */
 .me { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
-.me main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 42vw); grid-template-rows: minmax(0, 1fr) auto; }
+.me main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 42vw); }
 .me main { background: var(--tint); }
 .me .who { align-self: center; padding: 24px 32px 24px max(20px, calc((100vw - var(--maxw)) / 2 + 20px)); }
 .me h1 { font-size: clamp(50px, 7.4vw, 104px); line-height: .95; letter-spacing: -.02em; margin: 0 0 24px; }
@@ -211,16 +208,21 @@ footer.site { padding: 20px 0 32px; color: var(--text-secondary); font-size: 13p
 .me .btns .btn { font-size: 17px; padding: 11px 24px; }
 .photo { position: relative; min-height: 0; background: var(--bar-sub); display: grid; place-items: center; color: var(--text-secondary); }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.projects-button { grid-column: 1 / -1; background: var(--accent); color: var(--on-accent); text-decoration: none; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; }
-.projects-button .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: clamp(20px, 3.6vh, 34px); padding-bottom: clamp(20px, 3.6vh, 34px); }
-.projects-button:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text-primary)); }
-.projects-button:focus-visible { outline-offset: -6px; outline-color: var(--on-accent); }
+/* The button drifts through the projects' colors. Pointing at it raises the stripe along its bottom to fill it. */
+.projects-button { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 28px; margin-top: 36px; padding: 22px 32px 26px; border-radius: 12px; background: #3b5173; color: #fff; text-decoration: none; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.1; box-shadow: 0 6px 18px rgba(20, 30, 50, .22); animation: project-colors 21s linear infinite; transition: transform .2s, box-shadow .2s, color .15s; }
+.projects-button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, #ffc78f, #bcd3f5, #c4e5a8, #d2c6f5, #f3bdd8, #a5dcdd, #ffbcae); transform: translateY(calc(100% - 6px)); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.projects-button:is(:hover, :focus-visible) { color: #1f242c; transform: translateY(-4px); box-shadow: 0 14px 30px rgba(20, 30, 50, .3); }
+.projects-button:is(:hover, :focus-visible)::before { transform: none; }
+.projects-button:is(:hover, :focus-visible) svg { transform: translateX(10px); }
+.projects-button:active { transform: translateY(0) scale(.97); box-shadow: 0 3px 8px rgba(20, 30, 50, .3); }
+@keyframes project-colors { 0%, 100% { background-color: #3b5173; } 14% { background-color: #1f3f86; } 28% { background-color: #0e6468; } 42% { background-color: #39691f; } 57% { background-color: #b4480f; } 71% { background-color: #96296a; } 86% { background-color: #5b3ba8; } }
 @media (max-width: 760px) {
-  .me main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(120px, 1fr) auto auto; }
+  .me main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(120px, 1fr) auto; }
   .me .photo { order: -1; }
   .me .who { padding: 20px; }
   .me h1 { margin-bottom: 12px; }
   .me .btns { margin-top: 18px; }
+  .projects-button { display: flex; justify-content: space-between; margin-top: 20px; padding: 18px 24px 22px; }
   .me .btns .btn { padding: 11px 18px; font-size: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .work svg, .projects-button svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .work svg, .projects-button, .projects-button::before, .projects-button svg { transition: none; animation: none; } }
