@@ -185,12 +185,13 @@ td .hint { display: block; font-size: 12px; color: var(--text-secondary); }
 .cover { width: 100%; border-radius: var(--radius); display: block; }
 footer.site { padding: 20px 0 32px; color: var(--text-secondary); font-size: 13px; }
 
-/* Projects: one block per project, sized by importance, all on the first screen */
+/* Projects: one block per project, sized by importance, all on the first screen.
+   Blocks are white with a border in the project's color, and fill with its light color when pointed at. */
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .board { max-width: 1320px; margin: 0 auto; padding: 16px 20px; display: grid; gap: 12px; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1.55fr) minmax(0, 1fr); height: calc(100vh - 61px); height: calc(100dvh - 61px); min-height: 560px; max-height: 940px; }
-.tile { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; padding: 20px 24px; border-radius: 12px; background: var(--bar); color: var(--text-primary); text-decoration: none; transition: transform .2s, box-shadow .2s; }
-.tile:is(:hover, :focus-visible) { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(20, 30, 50, .22); }
-.tile:active { transform: scale(.99); }
+.tile { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; padding: 20px 24px; border: 2px solid var(--bar); border-radius: 12px; background: var(--surface-1); color: var(--text-primary); text-decoration: none; transition: background-color .25s, border-color .25s; }
+.tile:is(:hover, :focus-visible, :active) { background: var(--bar-sub); border-color: var(--accent); }
+.tile.t-flag:is(:hover, :focus-visible, :active) { background: var(--bar); }  /* its --bar-sub is red */
 .tile h2 { margin: 0; line-height: 1.05; font-size: clamp(22px, 2.3vw, 31px); text-wrap: balance; }
 .first { grid-column: span 7; }
 .second { grid-column: span 5; }
@@ -208,11 +209,13 @@ footer.site { padding: 20px 0 32px; color: var(--text-secondary); font-size: 13p
 .keys span { display: flex; align-items: center; gap: 6px; }
 .keys i { width: 16px; height: 3px; background: var(--accent); }
 .keys .hold { height: 2px; background: var(--text-primary); opacity: .55; }
-.tile.t-flag::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--art) right bottom / auto 150% no-repeat; mask-image: linear-gradient(transparent 30%, #000 62%); }
+.tile.t-flag::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--art) right bottom / auto 150% no-repeat; mask-image: linear-gradient(transparent 30%, #000 62%); filter: grayscale(1); transition: filter .25s; }
+.tile.t-flag:is(:hover, :focus-visible, :active)::before { filter: none; }
+@media (hover: none) { .tile.t-flag::before { filter: none; } }  /* touch screens have no pointer, so the picture keeps its colors */
 @media (prefers-color-scheme: dark) { .tile.t-flag::before { opacity: .4; } }
 .bars { margin-top: auto; display: grid; gap: 6px; font-size: 14px; }
 .bars span { padding: 7px 12px; border-radius: 4px; background: var(--accent); color: var(--on-accent); white-space: nowrap; }
-.bars span + span { background: var(--surface-1); color: var(--text-primary); }
+.bars span + span { background: color-mix(in srgb, var(--text-primary) 13%, var(--surface-1)); color: var(--text-primary); }
 .bars b { font-size: 20px; margin-right: 4px; }
 @media (max-width: 1000px) { .bars { font-size: 11px; line-height: 1.2; } .bars b { display: block; margin: 0; } .bars span { padding: 5px 8px; } }
 .small { grid-column: span 4; display: grid; gap: 12px; }
@@ -258,4 +261,4 @@ footer.site { padding: 20px 0 32px; color: var(--text-secondary); font-size: 13p
   .me .btns .btn { padding: 11px 18px; font-size: 16px; }
   .me .projects-button { justify-self: stretch; justify-content: space-between; margin-top: 20px; padding: 18px 24px; font-size: 26px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile, .projects-button, .projects-button svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile, .tile::before, .projects-button, .projects-button svg { transition: none; } }
