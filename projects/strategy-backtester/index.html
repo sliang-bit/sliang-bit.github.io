@@ -5,72 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trading Strategies and Backtesting System | Sihan Liang</title>
   <meta name="description" content="A work in progress in two parts: developing trading strategies, two of them machine learning so far, and building the Python system that backtests them on daily prices of about 1,000 stocks.">
-  <link rel="stylesheet" href="../../assets/style.css?v=12">
-  <link rel="stylesheet" href="backtester.css?v=3">
-  <script src="../../assets/lang.js?v=3"></script>
-  <script src="words.js?v=5"></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=13">
+  <link rel="stylesheet" href="backtester.css?v=4">
+  <script src="../../assets/lang.js?v=4"></script>
+  <script src="words.js?v=6"></script>
 </head>
 <body>
 <header class="site">
   <div class="wrap">
     <a class="brand" href="../../index.html">Sihan Liang</a>
-    <script src="../../assets/nav.js?v=4"></script>
+    <script src="../../assets/nav.js?v=5"></script>
   </div>
-  <nav class="sections" aria-label="On this page">
-    <div class="wrap">
-      <a href="#system">The system</a>
-      <a href="#try">Try it</a>
-      <a href="#models">Strategies</a>
-      <a href="#results">Results</a>
-      <a href="#limits">What to doubt</a>
-      <a href="#next">What's next</a>
-    </div>
-  </nav>
 </header>
 
 <main>
   <section class="hero">
     <div class="wrap">
-      <div class="eyebrow">Project · Quantitative trading · 2026</div>
-      <h1>Developing trading strategies and a system to backtest them</h1>
-      <p class="lede">
-        This project has two parts. One is developing trading strategies: three early ones so far, led by two machine learning models. The other is the backtesting system that tests them by replaying history. It is easy to get a beautiful answer that is wrong, so I am building my own, where every trade can be checked by hand.
-      </p>
-      <p class="progress-note"><strong>Currently working on this.</strong> The backtesting system is almost ready. The strategies are early, simple versions that I am still developing. Last updated in December 2026.</p>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">pandas</span>
-        <span class="tag">NumPy</span>
-        <span class="tag">scikit-learn</span>
-        <span class="tag">LightGBM</span>
-        <span class="tag">Streamlit</span>
-        <span class="tag">Backtesting</span>
+      <h1>Trading strategies and backtesting system</h1>
+      <p class="lede">I'm developing strategies that pick stocks, and the Python system that tests them on past prices. <strong>This is work in progress. The returns look high, and I don't trust them yet.</strong></p>
+      <div class="choices" role="group" aria-label="Strategy">
+        <button type="button" data-run="lightgbm" aria-pressed="true"><strong>LightGBM</strong></button>
+        <button type="button" data-run="ridge" aria-pressed="false"><strong>Ridge regression</strong></button>
+        <button type="button" data-run="momentum" aria-pressed="false"><strong>Monthly momentum</strong></button>
       </div>
+      <div class="results">
+        <div class="card chart-card">
+          <h3 id="run-title" hidden></h3>
+          <div class="note">Value of $100,000 at the end of each month. Equal steps up the chart are equal percentage gains.</div>
+          <div class="legend"><span><i class="key k-fast"></i>Strategy</span><span><i class="key k-hold"></i>Buy and hold</span></div>
+          <div class="chart" id="c-equity"></div>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th></th><th>Strategy</th><th>Buy and hold</th><th>S&amp;P 500 fund</th></tr></thead>
+            <tbody id="run-stats"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="reading" id="run-reading"></p>
     </div>
   </section>
 
-  <section class="block" id="system">
+  <section class="block">
     <div class="wrap">
-      <h2>What the system does today</h2>
-      <p class="sub">It reads daily prices for 999 stocks listed on the NYSE and Nasdaq, simulates a portfolio day by day, and compares each strategy with simply buying the same stocks and holding them.</p>
-      <div class="system">
-        <figure><a href="files/dashboard.png" target="_blank" rel="noopener"><img class="cover" src="files/dashboard.png" alt="The backtester's dashboard: settings on the left, and on the right the return, Sharpe ratio, worst drawdown and portfolio value of a test on four stocks"></a><figcaption>The dashboard in its first version, testing a moving-average rule on four stocks.</figcaption></figure>
-        <ol class="steps">
-          <li><strong>Decide at the close.</strong> The strategy sees prices up to that day's close, and nothing later.</li>
-          <li><strong>Trade at the next open.</strong> No trade uses a price that was already gone when the decision was made.</li>
-          <li><strong>Pay for it.</strong> Every order costs $1 and is filled 0.05% worse than the opening price.</li>
-          <li><strong>Check for cheating.</strong> Each run is repeated with the future hidden at three dates. If a past decision changes, the result is marked as not valid.</li>
-          <li><strong>Explain every trade.</strong> The dashboard shows why each order happened and the arithmetic behind its profit.</li>
-          <li><strong>Compare with the market.</strong> Every result stands next to an S&amp;P 500 fund, a Nasdaq fund and holding the same stocks.</li>
-        </ol>
+      <h2>Why I don't trust these returns yet</h2>
+      <div class="grid cols-3 doubts">
+        <div><h3>The models can't predict yet</h3><p>Their ranking of stocks scores 0.005 and 0.006, where 0 is guessing.</p></div>
+        <div><h3>The stock list knows the future</h3><p>It holds the largest companies of 2026, so the ones that failed are missing.</p></div>
+        <div><h3>Frequent trading is fragile</h3><p>With slightly worse prices on each trade, LightGBM drops from 29.0% to 25.7% a year.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="block band" id="try">
+  <section class="block">
     <div class="wrap">
       <h2>See how a backtest works</h2>
-      <p class="sub">A simple example on made-up prices, running in your browser. It owns the stock while its fast average is above its slow average. This shows how testing works and is not one of my strategies.</p>
+      <p class="sub">Made-up prices and a simple rule: own the stock while its fast average is above its slow average.</p>
       <div class="card try">
         <div class="knobs">
           <div class="knob">
@@ -107,10 +97,11 @@
     </div>
   </section>
 
-  <section class="block" id="models">
+  <section class="block">
     <div class="wrap">
-      <h2>How each strategy works</h2>
-      <p class="sub">Machine learning is my priority, so the two models that learn from data come first, followed by one fixed rule. All three are early versions, so each comes with a known drawback and the improvement I plan next.</p>
+      <details class="more">
+        <summary>How each strategy works</summary>
+        <div class="inside">
       <div class="grid cols-2">
         <div class="card lead">
           <h3>LightGBM</h3>
@@ -154,38 +145,29 @@
           </dl>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="block band" id="results">
-    <div class="wrap">
-      <h2>Three strategies on real prices</h2>
-      <p class="sub">Each starts with $100,000 on January 4, 2016 and runs to December 2, 2026, on the same stocks and with the same costs. The settings were picked in advance, not tuned on these results.</p>
-      <div class="choices" role="group" aria-label="Strategy">
-        <button type="button" data-run="lightgbm" aria-pressed="true"><strong>LightGBM</strong></button>
-        <button type="button" data-run="ridge" aria-pressed="false"><strong>Ridge regression</strong></button>
-        <button type="button" data-run="momentum" aria-pressed="false"><strong>Monthly momentum</strong></button>
-      </div>
-      <div class="results">
-        <div class="card chart-card">
-          <h3 id="run-title"></h3>
-          <div class="note">Value of $100,000 at the end of each month. Equal steps up the chart are equal percentage gains.</div>
-          <div class="legend"><span><i class="key k-fast"></i>Strategy</span><span><i class="key k-hold"></i>Buy and hold</span></div>
-          <div class="chart" id="c-equity"></div>
         </div>
-        <div class="card table-wrap">
-          <table>
-            <thead><tr><th></th><th>Strategy</th><th>Buy and hold</th><th>S&amp;P 500 fund</th></tr></thead>
-            <tbody id="run-stats"></tbody>
-          </table>
-        </div>
+      </details>
+      <details class="more">
+        <summary>What the system does today</summary>
+        <div class="inside">
+      <div class="system">
+        <figure><a href="files/dashboard.png" target="_blank" rel="noopener"><img class="cover" src="files/dashboard.png" alt="The backtester's dashboard: settings on the left, and on the right the return, Sharpe ratio, worst drawdown and portfolio value of a test on four stocks"></a><figcaption>The dashboard in its first version, testing a moving-average rule on four stocks.</figcaption></figure>
+        <ol class="steps">
+          <li><strong>Decide at the close.</strong> The strategy sees prices up to that day's close, and nothing later.</li>
+          <li><strong>Trade at the next open.</strong> No trade uses a price that was already gone when the decision was made.</li>
+          <li><strong>Pay for it.</strong> Every order costs $1 and is filled 0.05% worse than the opening price.</li>
+          <li><strong>Check for cheating.</strong> Each run is repeated with the future hidden at three dates. If a past decision changes, the result is marked as not valid.</li>
+          <li><strong>Explain every trade.</strong> The dashboard shows why each order happened and the arithmetic behind its profit.</li>
+          <li><strong>Compare with the market.</strong> Every result stands next to an S&amp;P 500 fund, a Nasdaq fund and holding the same stocks.</li>
+        </ol>
       </div>
-      <p class="reading" id="run-reading"></p>
-      <p class="dropped">I also tested a moving-average rule and dropped it after seeing its result: it returned 185%, against 452% for buying and holding the same stocks.</p>
-      <div class="grid cols-2 verdicts">
-        <div class="card table-wrap">
-          <h3>Can the models predict yet? Not measurably.</h3>
-          <p>Every month I compare the predicted order of the stocks with the order that really followed. A score of 1 is perfect and 0 is guessing. All three are too close to zero to tell apart from guessing.</p>
+        </div>
+      </details>
+      <details class="more">
+        <summary>Can the models predict yet? Not measurably.</summary>
+        <div class="inside">
+          <p class="sub">Every month I compare the predicted order of the stocks with the order that really followed. A score of 1 is perfect and 0 is guessing. All three are too close to zero to tell apart from guessing.</p>
+          <div class="card table-wrap">
           <table>
             <thead><tr><th></th><th>Average score</th><th>Months above zero</th></tr></thead>
             <tbody>
@@ -194,44 +176,25 @@
               <tr><td>Monthly momentum</td><td>−0.003</td><td>50%</td></tr>
             </tbody>
           </table>
+          </div>
         </div>
-        <div class="card">
-          <h3>Then why are the returns so high?</h3>
-          <p>High returns without good predictions are a warning sign. The three stock-picking portfolios moved 1.3 to 1.4 times as much as the S&amp;P 500 during years when it mostly rose. They also chose from a list of companies already known to have done well, and a few big winners can carry a portfolio of 50 stocks.</p>
+      </details>
+      <details class="more">
+        <summary>Then why are the returns so high?</summary>
+        <div class="inside">
+          <p class="sub">High returns without good predictions are a warning sign. The three stock-picking portfolios moved 1.3 to 1.4 times as much as the S&amp;P 500 during years when it mostly rose. They also chose from a list of companies already known to have done well, and a few big winners can carry a portfolio of 50 stocks.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="limits">
-    <div class="wrap">
-      <h2>Why I don't trust these returns yet</h2>
-      <p class="sub">The engine follows its rules correctly. The bigger problems are in what it is given.</p>
-      <div class="grid cols-2">
-        <div class="card">
-          <h3>The stock list knows the future</h3>
-          <p>The list is the largest companies of December 2026, so companies that failed or shrank since 2016 are missing. This lifts every result here, and probably the stock-picking strategies most, because they choose among known survivors.</p>
+      </details>
+      <details class="more">
+        <summary>Costs still left out</summary>
+        <div class="inside">
+          <p class="sub">There are no taxes and no interest on idle cash, and an order never moves the price, however large it is.</p>
+          <p class="sub">These results use one group of settings over one stretch of mostly rising history. The system can tune settings on older data and test them once on newer data, but that test has not been run yet.</p>
         </div>
-        <div class="card">
-          <h3>Frequent trading is fragile</h3>
-          <p>The two models replace their whole portfolio about eight or nine times a year. If each fill were 0.20% worse than the opening price instead of 0.05%, LightGBM would drop from 29.0% to 25.7% a year, and ridge regression from 26.4% to 22.7%.</p>
-        </div>
-        <div class="card">
-          <h3>One path, one setting</h3>
-          <p>These results use one group of settings over one stretch of mostly rising history. The system can tune settings on older data and test them once on newer data, but that test has not been run yet.</p>
-        </div>
-        <div class="card">
-          <h3>Costs still left out</h3>
-          <p>There are no taxes and no interest on idle cash, and an order never moves the price, however large it is.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block band" id="next">
-    <div class="wrap">
-      <h2>Where this is going</h2>
-      <p class="sub">These are the directions I am exploring. None of them is finished.</p>
+      </details>
+      <details class="more">
+        <summary>Where this is going</summary>
+        <div class="inside">
       <div class="grid cols-2">
         <div class="card">
           <h3>The system</h3>
@@ -251,6 +214,10 @@
           </ul>
         </div>
       </div>
+        </div>
+      </details>
+      <p class="fineprint">Each strategy starts with $100,000 on January 4, 2016 and runs to December 2, 2026. The settings were picked in advance, not tuned on these results.</p>
+      <p class="fineprint">I also tested a moving-average rule and dropped it after seeing its result: it returned 185%, against 452% for buying and holding the same stocks.</p>
       <p class="fineprint">Price data: Tiingo, licensed for personal use, so prices and the data files are not shared here. The stock list was built from Nasdaq's public stock screener on December 3, 2026. The results are simulated, not from real trades. This page describes a personal project. It is not investment advice or a recommendation to buy or sell any security. Past performance, simulated or real, does not guarantee future results.</p>
     </div>
   </section>
@@ -258,6 +225,6 @@
 
 <footer class="site"><div class="wrap">© 2026 Sihan Liang · <a href="../index.html">Back to all projects</a></div></footer>
 <script src="results.js?v=3"></script>
-<script src="backtester.js?v=3"></script>
+<script src="backtester.js?v=4"></script>
 </body>
 </html>

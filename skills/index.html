@@ -5,200 +5,175 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Skills | Sihan Liang</title>
   <meta name="description" content="Finance, data, programming and robotics skills of Sihan Liang, with the projects and courses behind them.">
-  <link rel="stylesheet" href="../assets/style.css?v=12">
-  <script src="../assets/lang.js?v=3"></script>
-  <script src="words.js?v=6"></script>
+  <link rel="stylesheet" href="../assets/style.css?v=13">
+  <script src="../assets/lang.js?v=4"></script>
+  <script src="words.js?v=7"></script>
   <style>
-    .hero.list { padding-bottom: 8px; }
-    .skill-group { padding: 28px 0 12px; }
-    .skill-group ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--text-primary); }
-    .skill-group li { display: grid; grid-template-columns: 250px 1fr 340px; gap: 6px 28px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--border); }
-    .skill-group h3, .skill-group p { margin: 0; }
-    .skill-group p { color: var(--text-secondary); }
-    /* A project link takes its color from the project's theme class */
-    .used-in { grid-column: 3; display: flex; flex-wrap: wrap; gap: 8px; }
-    .used-in a { padding: 5px 12px; border-radius: 6px; background: var(--bar); color: var(--text-primary); font-size: 14px; font-weight: 600; text-decoration: none; }
-    .used-in a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .used-in a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .skills { columns: 2 440px; column-gap: 56px; margin-top: 28px; }
+    .skills > div { break-inside: avoid; padding-bottom: 36px; }
+    .skills h2 { margin-bottom: 8px; }
+    .skills ul { list-style: none; margin: 0; padding: 0; }
+    .skills li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 20px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--border); }
+    .skills h3 { font-size: 18px; margin: 0; }
+    .skills p { margin: 0; font-size: 15px; color: var(--text-secondary); }
+    .used-in { font-size: 15px; }
+    .used-in { display: flex; flex-wrap: wrap; gap: 6px; }
+    .used-in a { padding: 2px 10px; border-radius: 4px; background: var(--bar); color: var(--text-primary); text-decoration: none; }
+    .used-in a:hover { text-decoration: underline; }
     /* For a skill in progress, put <span class="learning">Learning now</span> after its name, inside the h3 */
-    .learning { display: inline-block; padding: 2px 8px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font: 600 12px/1.5 system-ui, sans-serif; white-space: nowrap; vertical-align: 2px; }
-    .courses { padding: 32px 0 56px; }
-    .courses p { margin: 0 0 24px; color: var(--text-secondary); }
-    .course-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; }
-    .courses h3 { padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-    .courses ul { list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 1.45; }
-    .courses ul + h3 { margin-top: 32px; }
-    .courses li { display: grid; grid-template-columns: 70px 1fr; padding: 5px 0; }
-    .courses li span:first-child { white-space: nowrap; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-    @media (max-width: 900px) {
-      .course-groups { grid-template-columns: 1fr; }
-      .skill-group li { grid-template-columns: 1fr; }
-      .used-in { grid-column: 1; margin-top: 4px; }
-      .used-in a { padding: 9px 14px; }
-    }
+    .learning { display: inline-block; padding: 1px 8px; border-radius: 4px; background: var(--accent); color: var(--on-accent); font: 600 12px/1.5 system-ui, sans-serif; white-space: nowrap; vertical-align: 2px; }
+    .course-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px 40px; }
+    .course-groups ul { list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 1.45; }
+    .course-groups ul + h3 { margin-top: 28px; }
+    .course-groups li { display: grid; grid-template-columns: 70px 1fr; padding: 4px 0; }
+    .course-groups li span:first-child { white-space: nowrap; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body>
 <header class="site">
   <div class="wrap">
     <a class="brand" href="../index.html">Sihan Liang</a>
-    <script src="../assets/nav.js?v=4"></script>
+    <script src="../assets/nav.js?v=5"></script>
   </div>
 </header>
 <main>
-  <section class="hero list">
+  <section class="hero">
     <div class="wrap">
       <h1>Skills</h1>
-      <p class="lede">What I've learned and what I'm learning, with the projects and courses behind it. Each project has its own color.</p>
+      <div class="skills">
+        <div>
+        <h2>Finance</h2>
+        <ul>
+          <li>
+            <h3>Reading financial reports</h3>
+            <div class="used-in">
+              <a class="t-flag" href="../projects/financial-statement-analysis/index.html">Delta vs. American</a>
+            </div>
+          </li>
+          <li>
+            <h3>Company valuation</h3>
+            <div class="used-in">
+              <a class="t-orange" href="../projects/home-depot-valuation/index.html">Home Depot valuation</a>
+            </div>
+          </li>
+          <li>
+            <h3>Ratio and credit analysis</h3>
+            <div class="used-in">
+              <a class="t-flag" href="../projects/financial-statement-analysis/index.html">Delta vs. American</a>
+            </div>
+          </li>
+          <li>
+            <h3>Excel modeling</h3>
+            <div class="used-in">
+              <a class="t-flag" href="../projects/financial-statement-analysis/index.html">Delta vs. American</a>
+              <a class="t-orange" href="../projects/home-depot-valuation/index.html">Home Depot valuation</a>
+            </div>
+          </li>
+        </ul>
+        </div>
+        <div>
+        <h2>Data and statistics</h2>
+        <ul>
+          <li>
+            <h3>Machine learning</h3>
+            <div class="used-in">
+              <a class="t-leaf" href="../projects/household-energy-modeling/index.html">Household energy</a>
+              <a class="t-coral" href="../projects/strategy-backtester/index.html">Trading strategies and backtesting system</a>
+            </div>
+          </li>
+          <li>
+            <h3>Regression</h3>
+            <div class="used-in">
+              <a class="t-orange" href="../projects/home-depot-valuation/index.html">Home Depot valuation</a>
+              <a class="t-leaf" href="../projects/household-energy-modeling/index.html">Household energy</a>
+              <a class="t-teal" href="../projects/stock-trading-game/index.html">Stock trading game</a>
+            </div>
+          </li>
+          <li>
+            <h3>Backtesting</h3>
+            <div class="used-in">
+              <a class="t-coral" href="../projects/strategy-backtester/index.html">Trading strategies and backtesting system</a>
+              <a class="t-teal" href="../projects/stock-trading-game/index.html">Stock trading game</a>
+            </div>
+          </li>
+          <li>
+            <h3>Preparing data</h3>
+            <div class="used-in">
+              <a class="t-leaf" href="../projects/household-energy-modeling/index.html">Household energy</a>
+            </div>
+          </li>
+        </ul>
+        </div>
+        <div>
+        <h2>Programming</h2>
+        <ul>
+          <li>
+            <h3>Python</h3>
+            <div class="used-in">
+              <a class="t-orange" href="../projects/home-depot-valuation/index.html">Home Depot valuation</a>
+              <a class="t-leaf" href="../projects/household-energy-modeling/index.html">Household energy</a>
+              <a class="t-teal" href="../projects/stock-trading-game/index.html">Stock trading game</a>
+            </div>
+          </li>
+          <li>
+            <h3>C</h3>
+            <div class="used-in">
+              <a class="t-rose" href="../projects/memory-allocator/index.html">Memory allocator</a>
+            </div>
+          </li>
+          <li>
+            <h3>C++</h3>
+            <p>Database systems, self-taught (15-445)</p>
+          </li>
+          <li>
+            <h3>JavaScript and TypeScript</h3>
+            <div class="used-in">
+              <a class="t-violet" href="../projects/campus-forum-features/index.html">Classroom forum</a>
+            </div>
+          </li>
+          <li>
+            <h3>R</h3>
+            <p>Probability (36-225)</p>
+          </li>
+          <li>
+            <h3>Standard ML</h3>
+            <p>Functional programming (15-150, 15-210)</p>
+          </li>
+          <li>
+            <h3>MySQL and databases <span class="learning">Learning now</span></h3>
+            <p>Database systems, self-taught (15-445)</p>
+          </li>
+          <li>
+            <h3>LaTeX</h3>
+            <p>All my courses</p>
+          </li>
+          <li>
+            <h3>Shell</h3>
+          </li>
+        </ul>
+        </div>
+        <div>
+        <h2>Robotics</h2>
+        <ul>
+          <li>
+            <h3>Arduino</h3>
+            <p>Robotics (16-235)</p>
+          </li>
+          <li>
+            <h3>CAD (Onshape)</h3>
+            <p>Robotics (16-235)</p>
+          </li>
+        </ul>
+        </div>
+      </div>
     </div>
   </section>
-  <section class="skill-group">
+  <section class="block" id="courses">
     <div class="wrap">
-      <h2>Finance</h2>
-      <ul>
-        <li>
-          <h3>Reading financial reports</h3>
-          <p>Broke down three years of annual reports from two airlines: income statement, balance sheet and cash flow.</p>
-          <div class="used-in">
-            <a class="t-flag" href="../projects/financial-statement-analysis/index.html">Delta vs. American</a>
-          </div>
-        </li>
-        <li>
-          <h3>Company valuation</h3>
-          <p>Built a ten-year discounted cash flow model, then checked it with scenarios, a reverse DCF and a comparison with Lowe's.</p>
-          <div class="used-in">
-            <a class="t-orange" href="../projects/home-depot-valuation/index.html">Home Depot valuation</a>
-          </div>
-        </li>
-        <li>
-          <h3>Ratio and credit analysis</h3>
-          <p>Compared profitability, debt and interest coverage, then decided whether to lend to each airline.</p>
-          <div class="used-in">
-            <a class="t-flag" href="../projects/financial-statement-analysis/index.html">Delta vs. American</a>
-          </div>
-        </li>
-        <li>
-          <h3>Excel modeling</h3>
-          <p>Built a workbook for each airline and a full valuation model for Home Depot.</p>
-          <div class="used-in">
-            <a class="t-flag" href="../projects/financial-statement-analysis/index.html">Delta vs. American</a>
-            <a class="t-orange" href="../projects/home-depot-valuation/index.html">Home Depot valuation</a>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </section>
-  <section class="skill-group">
-    <div class="wrap">
-      <h2>Data and statistics</h2>
-      <ul>
-        <li>
-          <h3>Machine learning</h3>
-          <p>Compared seven kinds of model on 12,023 homes, from linear regression to neural networks. Now training two models to rank stocks.</p>
-          <div class="used-in">
-            <a class="t-leaf" href="../projects/household-energy-modeling/index.html">Household energy</a>
-            <a class="t-coral" href="../projects/strategy-backtester/index.html">Trading strategies and backtesting system</a>
-          </div>
-        </li>
-        <li>
-          <h3>Regression</h3>
-          <p>Used it to estimate a stock's beta, predict home energy use and train a trading opponent.</p>
-          <div class="used-in">
-            <a class="t-orange" href="../projects/home-depot-valuation/index.html">Home Depot valuation</a>
-            <a class="t-leaf" href="../projects/household-energy-modeling/index.html">Household energy</a>
-            <a class="t-teal" href="../projects/stock-trading-game/index.html">Stock trading game</a>
-          </div>
-        </li>
-        <li>
-          <h3>Backtesting</h3>
-          <p>Building a system that tests trading strategies on daily stock prices. Also tested three game opponents over 28,046 rounds.</p>
-          <div class="used-in">
-            <a class="t-coral" href="../projects/strategy-backtester/index.html">Trading strategies and backtesting system</a>
-            <a class="t-teal" href="../projects/stock-trading-game/index.html">Stock trading game</a>
-          </div>
-        </li>
-        <li>
-          <h3>Preparing data</h3>
-          <p>Narrowed 290 columns to 18 inputs, turned text into numbers and filtered outliers.</p>
-          <div class="used-in">
-            <a class="t-leaf" href="../projects/household-energy-modeling/index.html">Household energy</a>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </section>
-  <section class="skill-group">
-    <div class="wrap">
-      <h2>Programming</h2>
-      <ul>
-        <li>
-          <h3>Python</h3>
-          <p>Used for a valuation model, machine learning research and a trading game.</p>
-          <div class="used-in">
-            <a class="t-orange" href="../projects/home-depot-valuation/index.html">Home Depot valuation</a>
-            <a class="t-leaf" href="../projects/household-energy-modeling/index.html">Household energy</a>
-            <a class="t-teal" href="../projects/stock-trading-game/index.html">Stock trading game</a>
-          </div>
-        </li>
-        <li>
-          <h3>C</h3>
-          <p>Wrote a memory allocator for Carnegie Mellon's computer systems course.</p>
-          <div class="used-in">
-            <a class="t-rose" href="../projects/memory-allocator/index.html">Memory allocator</a>
-          </div>
-        </li>
-        <li>
-          <h3>C++</h3>
-          <p>Used for database systems (15-445), which I'm teaching myself.</p>
-        </li>
-        <li>
-          <h3>JavaScript and TypeScript</h3>
-          <p>Learned in Carnegie Mellon's software engineering course (17-313), where my team added features to a large open-source forum.</p>
-          <div class="used-in">
-            <a class="t-violet" href="../projects/campus-forum-features/index.html">Classroom forum</a>
-          </div>
-        </li>
-        <li>
-          <h3>R</h3>
-          <p>Learned in a probability course (36-225) at Carnegie Mellon.</p>
-        </li>
-        <li>
-          <h3>Standard ML</h3>
-          <p>Used for functional programming in two Carnegie Mellon courses (15-150 and 15-210).</p>
-        </li>
-        <li>
-          <h3>MySQL and databases <span class="learning">Learning now</span></h3>
-          <p>Teaching myself database systems (15-445).</p>
-        </li>
-        <li>
-          <h3>LaTeX</h3>
-          <p>Used throughout my courses, including machine learning.</p>
-        </li>
-        <li>
-          <h3>Shell</h3>
-        </li>
-      </ul>
-    </div>
-  </section>
-  <section class="skill-group">
-    <div class="wrap">
-      <h2>Robotics</h2>
-      <ul>
-        <li>
-          <h3>Arduino</h3>
-          <p>Learned in a robotics course (16-235) at Carnegie Mellon.</p>
-        </li>
-        <li>
-          <h3>CAD (Onshape)</h3>
-          <p>Learned in the same robotics course (16-235).</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-  <section class="courses" id="courses">
-    <div class="wrap">
-      <h2>Courses</h2>
-      <p>Taken at Carnegie Mellon, apart from self-study.</p>
+      <details class="more">
+        <summary>Courses</summary>
+        <div class="inside">
+          <p class="sub">Taken at Carnegie Mellon, apart from self-study.</p>
       <div class="course-groups">
         <div>
           <h3>Computer science, software engineering and robotics</h3>
@@ -248,9 +223,11 @@
           </ul>
         </div>
       </div>
+        </div>
+      </details>
     </div>
   </section>
 </main>
-<footer class="site"><div class="wrap">© 2026 Sihan Liang · <a href="../index.html">Home</a></div></footer>
+<footer class="site"><div class="wrap">© 2026 Sihan Liang</div></footer>
 </body>
 </html>

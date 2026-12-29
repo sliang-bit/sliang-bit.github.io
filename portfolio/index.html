@@ -5,40 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio | Sihan Liang</title>
   <meta name="description" content="Sihan Liang's own stock portfolio: profit and loss, current holdings and recent trades.">
-  <link rel="stylesheet" href="../assets/style.css?v=12">
-  <script src="../assets/lang.js?v=3"></script>
-  <script src="words.js?v=1"></script>
-  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="../assets/style.css?v=13">
+  <script src="../assets/lang.js?v=4"></script>
+  <script src="words.js?v=2"></script>
+  <link rel="stylesheet" href="portfolio.css?v=2">
 </head>
 <body>
 <header class="site">
   <div class="wrap">
     <a class="brand" href="../index.html">Sihan Liang</a>
-    <script src="../assets/nav.js?v=4"></script>
+    <script src="../assets/nav.js?v=5"></script>
   </div>
-  <nav class="sections" aria-label="On this page">
-    <div class="wrap">
-      <a href="#performance">Profit and loss</a>
-      <a href="#holdings">Holdings</a>
-      <a href="#trades">Trades</a>
-      <a href="market-views/index.html">Market views</a>
-    </div>
-  </nav>
 </header>
 
 <main>
-  <section class="hero portfolio-hero">
+  <section class="hero" id="performance">
     <div class="wrap">
       <h1>My portfolio</h1>
-      <p class="lede">My own account at Interactive Brokers: how it has done, what I hold, and what I traded in the past 30 days.</p>
       <p class="as-of">Updated daily at 8 PM Eastern Time. <span id="as-of" role="status">Loading figures…</span></p>
-      <div class="btns"><a class="btn primary" href="market-views/index.html">My market views</a></div>
-    </div>
-  </section>
-
-  <section class="block" id="performance">
-    <div class="wrap">
-      <h2>Profit and loss</h2>
       <div class="controls">
         <div class="switch" id="periods" role="group" aria-label="Period">
           <button type="button" data-period="1m">1 month</button>
@@ -51,7 +35,7 @@
           <button type="button" data-unit="pct" aria-label="Percent">%</button>
         </div>
       </div>
-      <div class="card chart-card">
+      <div class="chart-card">
         <div class="result" aria-live="polite">
           <span class="amount" id="result-main"></span>
           <span class="other" id="result-other"></span>
@@ -68,11 +52,11 @@
           </div>
         </details>
       </div>
-      <p class="footnote">Both figures count from the start of the chosen period, and deposits are not counted as profit. The percentage is a time-weighted return, so money added during the period does not change it.</p>
+      <div class="btns"><a class="btn" href="market-views/index.html">My market views</a></div>
     </div>
   </section>
 
-  <section class="block band" id="holdings">
+  <section class="block" id="holdings">
     <div class="wrap">
       <h2>Current holdings</h2>
       <div class="card">
@@ -97,11 +81,12 @@
           </table>
         </div>
       </div>
-      <p class="footnote">This page is a personal record of my own account, shared for information only. It is not investment advice or a recommendation to buy or sell any security. Figures are a snapshot, are unaudited and may be out of date. Past performance does not guarantee future results. This site is not affiliated with or endorsed by Interactive Brokers.</p>
+      <p class="fineprint">Both figures count from the start of the chosen period, and deposits are not counted as profit. The percentage is a time-weighted return, so money added during the period does not change it.</p>
+      <p class="fineprint">This page is a personal record of my own account, shared for information only. It is not investment advice or a recommendation to buy or sell any security. Figures are a snapshot, are unaudited and may be out of date. Past performance does not guarantee future results. This site is not affiliated with or endorsed by Interactive Brokers.</p>
     </div>
   </section>
 </main>
-<footer class="site"><div class="wrap">© 2026 Sihan Liang · <a href="../index.html">Home</a></div></footer>
+<footer class="site"><div class="wrap">© 2026 Sihan Liang</div></footer>
 <script src="portfolio.js?v=3"></script>
 </body>
 </html>

@@ -5,14 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Statistical Modeling of Household Energy | Sihan Liang</title>
   <meta name="description" content="Machine learning models that predict cooling and total energy use for 12,023 Arizona homes in NREL's ResStock dataset. Research at Carnegie Mellon University.">
-  <link rel="stylesheet" href="../../assets/style.css?v=12">
-  <script src="../../assets/lang.js?v=3"></script>
-  <script src="words.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=13">
+  <script src="../../assets/lang.js?v=4"></script>
+  <script src="words.js?v=2"></script>
   <style>
     .sw-cooling { background: var(--series-1); }
     .sw-total { background: var(--series-2); }
     .aside { font-size: 13px; color: var(--text-secondary); margin: 16px 0 0; max-width: 760px; }
     .card p.aside { font-size: 13px; margin-top: 14px; }
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 28px 48px; align-items: center; }
+    .split h3 { font-size: 17px; }
+    .split .figures-row { grid-template-columns: 1.5fr 1fr; }
+    .split .figures-row dd:first-of-type { font-size: clamp(48px, 7vw, 84px); }
+    .split .figures-row > * { justify-content: flex-end; }
+    @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
     td.l, th.l { text-align: left; }
   </style>
 </head>
@@ -20,104 +26,78 @@
 <header class="site">
   <div class="wrap">
     <a class="brand" href="../../index.html">Sihan Liang</a>
-    <script src="../../assets/nav.js?v=4"></script>
+    <script src="../../assets/nav.js?v=5"></script>
   </div>
-  <nav class="sections" aria-label="On this page">
-    <div class="wrap">
-      <a href="#findings">Findings</a>
-      <a href="#data">Data</a>
-      <a href="#models">Models</a>
-      <a href="#drivers">Drivers</a>
-      <a href="#method">Method</a>
-      <a href="#files">Files</a>
-    </div>
-  </nav>
 </header>
 
 <main>
   <section class="hero">
     <div class="wrap">
-      <div class="eyebrow">Project · Statistical modeling · 2025</div>
-      <h1>Predicting household energy use with machine learning</h1>
-      <p class="lede">
-        How much energy does a home need, and what decides it? This research project trained and compared seven kinds of
-        model on 12,023 Arizona homes from the U.S. National Renewable Energy Laboratory (NREL), predicting each home's
-        yearly cooling and total energy use from 18 facts about the building, its equipment and the people in it.
-      </p>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">scikit-learn</span>
-        <span class="tag">LightGBM</span>
-        <span class="tag">pandas</span>
-        <span class="tag">Gradient boosting</span>
-        <span class="tag">Neural networks</span>
-        <span class="tag">Hyperparameter tuning</span>
-        <span class="tag">Feature importance</span>
-      </div>
-      <div class="btns">
-        <a class="btn primary" href="files/NREL_Training_Research_poster.pdf" target="_blank" rel="noopener">View the research poster (PDF)</a>
-        <a class="btn" href="files/training-code.zip" download>Download the code</a>
-      </div>
-      <p class="aside">With Lauren Janicke and Destine Nock, Carnegie Mellon University.</p>
-    </div>
-  </section>
-
-  <section class="block" id="findings">
-    <div class="wrap">
-      <h2>At a glance</h2>
-      <p class="sub">There are two prediction targets. Cooling energy is shown in blue and total energy in orange throughout the page. All scores are on homes the models never saw in training.</p>
-      <div class="grid cols-4">
-        <div class="card stat">
-          <div class="label">Best model</div>
-          <div class="pair">
-            <div><div class="v" style="font-size:17px">Gradient boosting</div><div class="who"><i class="swatch sw-cooling"></i>Cooling</div></div>
-            <div><div class="v" style="font-size:17px">LightGBM</div><div class="who"><i class="swatch sw-total"></i>Total</div></div>
+      <div class="split">
+        <div>
+          <h1>Predicting home energy use</h1>
+          <p class="lede">I compared seven kinds of machine learning model on 12,023 Arizona homes.</p>
+          <dl class="figures-row">
+            <div><dt>of the variation in total energy use explained by the best model</dt><dd>73%</dd></div>
+            <div><dt>for cooling energy alone</dt><dd>64%</dd></div>
+          </dl>
+          <div class="btns">
+            <a class="btn primary" href="files/NREL_Training_Research_poster.pdf" target="_blank" rel="noopener">View the research poster (PDF)</a>
+            <a class="btn" href="files/training-code.zip" download>Download the code</a>
+            <a class="btn" href="files/experiment-log.txt" target="_blank" rel="noopener">Experiment log (text)</a>
           </div>
+          <p class="aside">With Lauren Janicke and Destine Nock, Carnegie Mellon University.</p>
         </div>
-        <div class="card stat">
-          <div class="label">Variation explained (R²)</div>
-          <div class="pair">
-            <div><div class="v">64%</div><div class="who"><i class="swatch sw-cooling"></i>Cooling</div></div>
-            <div><div class="v">73%</div><div class="who"><i class="swatch sw-total"></i>Total</div></div>
-          </div>
-        </div>
-        <div class="card stat">
-          <div class="label">Typical error (RMSE), kWh a year</div>
-          <div class="pair">
-            <div><div class="v">2,375</div><div class="who"><i class="swatch sw-cooling"></i>Cooling</div></div>
-            <div><div class="v">4,581</div><div class="who"><i class="swatch sw-total"></i>Total</div></div>
-          </div>
-        </div>
-        <div class="card stat">
-          <div class="label">Average test home, kWh a year</div>
-          <div class="pair">
-            <div><div class="v">5,571</div><div class="who"><i class="swatch sw-cooling"></i>Cooling</div></div>
-            <div><div class="v">16,072</div><div class="who"><i class="swatch sw-total"></i>Total</div></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid cols-3" style="margin-top:16px">
-        <div class="card tint-1">
-          <h3>The building sets the cooling bill</h3>
-          <p>Building type, cooling system and floor area carry 61% of the cooling model's importance. What the home is matters far more than who lives in it.</p>
-        </div>
-        <div class="card tint-2">
-          <h3>Total energy has no single driver</h3>
-          <p>Floor area leads with only 11%, followed closely by the number of occupants, the age of the home and the thermostat settings. Total use is the sum of many small habits and features.</p>
-        </div>
-        <div class="card tint-3">
-          <h3>Boosted trees win, but not by much</h3>
-          <p>Gradient boosting beat linear regression by 7 to 9 points of R² on both targets, because decision trees can capture how features combine instead of adding up separate effects.</p>
+        <div class="card chart-card">
+          <h3>Each dot is a home the model had never seen</h3>
+          <div class="chart" id="c-scatter-total"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="block band" id="data">
+  <section class="block">
     <div class="wrap">
-      <h2>The data</h2>
-      <p class="sub">The source is NREL's ResStock, a dataset of representative U.S. homes whose energy use is computed by physics-based simulation. This project uses the Arizona homes, where cooling is about a third of all household energy.</p>
+      <h2>What drives energy use</h2>
+      <div class="open">
+        <div class="card chart-card">
+          <h3>Cooling energy: a few big drivers</h3>
+          <div class="note">Share of importance, gradient boosting</div>
+          <div class="chart" id="c-imp-cooling"></div>
+        </div>
+        <div class="card chart-card">
+          <h3>Total energy: many small ones</h3>
+          <div class="note">Share of importance, LightGBM</div>
+          <div class="chart" id="c-imp-total"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <details class="more">
+        <summary>Comparing the models</summary>
+        <div class="inside">
+          <div class="grid cols-2">
+        <div class="card chart-card">
+          <h3>Test R² by model</h3>
+          <div class="note">Higher is better</div>
+          <div class="legend"><span><i class="swatch sw-cooling"></i>Cooling</span><span><i class="swatch sw-total"></i>Total</span></div>
+          <div class="chart" id="c-models"></div>
+        </div>
+        <div class="card chart-card">
+          <h3>Cooling energy, gradient boosting</h3>
+          <div class="note">3,547 test homes. The heaviest users are underestimated.</div>
+          <div class="chart" id="c-scatter-cooling"></div>
+        </div>
+          </div>
+      <p class="aside">The models were re-run for this chart on one shared train/test split and outlier filter, using the settings in the project code, with default settings for linear regression, random forest and the cooling LightGBM. The k-nearest neighbors model uses 10 neighbors.</p>
+        </div>
+      </details>
+      <details class="more">
+        <summary>The data</summary>
+        <div class="inside">
       <div class="grid cols-2">
         <div class="card chart-card">
           <h3>Average energy use by home type</h3>
@@ -141,76 +121,12 @@
           <p class="aside">Total energy is net of rooftop solar, so 45 homes that generate more than they use have a negative total. 933 homes have no cooling system at all.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="block" id="models">
-    <div class="wrap">
-      <h2>Comparing the models</h2>
-      <p class="sub">Each model was scored on the same held-out 30% of homes. R² is the share of home-to-home variation a model explains: 0 is no better than guessing the average, 1 is perfect.</p>
-      <div class="grid cols-2">
-        <div class="card chart-card">
-          <h3>Test R² by model</h3>
-          <div class="note">Higher is better</div>
-          <div class="legend"><span><i class="swatch sw-cooling"></i>Cooling</span><span><i class="swatch sw-total"></i>Total</span></div>
-          <div class="chart" id="c-models"></div>
         </div>
-        <div class="grid" style="align-content:start">
-          <div class="card">
-            <h3>Gradient boosting and LightGBM are nearly tied</h3>
-            <p>Both build hundreds of small decision trees, each one correcting the last. They finish within 0.01 of each other on both targets. The poster reports gradient boosting for cooling and tuned LightGBM for total energy.</p>
-          </div>
-          <div class="card">
-            <h3>More training is not always better</h3>
-            <p>Histogram gradient boosting ran for 5,000 rounds and overfit: with its default 100 rounds it scores 0.65 and 0.73, level with the leaders.</p>
-          </div>
-          <div class="card">
-            <h3>Neural networks came close</h3>
-            <p>A small network with two hidden layers (32 and 16 units) beat the larger ones tested, but still trailed the boosted trees on this table of about 12,000 rows.</p>
-          </div>
-        </div>
-      </div>
-      <p class="aside">The models were re-run for this chart on one shared train/test split and outlier filter, using the settings in the project code, with default settings for linear regression, random forest and the cooling LightGBM. The k-nearest neighbors model uses 10 neighbors.</p>
-
-      <h2 style="margin-top:36px">Predicted against actual</h2>
-      <p class="sub">Each dot is one test home. Dots on the line are perfect predictions. Hover to read a home's values.</p>
-      <div class="grid cols-2">
-        <div class="card chart-card">
-          <h3>Cooling energy, gradient boosting</h3>
-          <div class="note">3,547 test homes. The heaviest users are underestimated.</div>
-          <div class="chart" id="c-scatter-cooling"></div>
-        </div>
-        <div class="card chart-card">
-          <h3>Total energy, LightGBM</h3>
-          <div class="note">3,545 test homes. Homes with negative use have rooftop solar, which is not an input.</div>
-          <div class="chart" id="c-scatter-total"></div>
-        </div>
-      </div>
-      <p class="aside">Points come from a re-run of the project code. The total energy model reproduces the poster's error exactly (MSE 20,988,192 kWh²). The cooling model lands within 0.3% of it (5,655,395 against 5,638,390 kWh²).</p>
-    </div>
-  </section>
-
-  <section class="block band" id="drivers">
-    <div class="wrap">
-      <h2>What drives energy use</h2>
-      <p class="sub">Feature importance measures how much each input contributes to a model's decisions. The shares for all 18 inputs add up to 100%; the top eight are shown.</p>
-      <div class="grid cols-2">
-        <div class="card chart-card">
-          <h3>Cooling energy: a few big drivers</h3>
-          <div class="note">Share of importance, gradient boosting</div>
-          <div class="chart" id="c-imp-cooling"></div>
-        </div>
-        <div class="card chart-card">
-          <h3>Total energy: many small ones</h3>
-          <div class="note">Share of importance, LightGBM</div>
-          <div class="chart" id="c-imp-total"></div>
-        </div>
-      </div>
-      <p class="aside">These shares count each input once. The poster's "Building Geometry" row (0.314 and 0.168) also included building type and floor area, so its values differ from the ones here. The two models measure importance differently (error reduction for gradient boosting, number of splits for LightGBM), so compare rankings, not sizes, between the charts.</p>
-
-      <h2 style="margin-top:36px">Testing it another way: remove one variable at a time</h2>
-      <p class="sub">As a cross-check, a neural network for cooling was retrained 18 times, each time without one input. If the error jumps, the model needed that input.</p>
-      <div class="grid cols-2">
+      </details>
+      <details class="more">
+        <summary>Testing it another way: remove one variable at a time</summary>
+        <div class="inside">
+          <div class="grid cols-2">
         <div class="card chart-card">
           <h3>Change in cooling error when a variable is removed</h3>
           <div class="note">Change in test MSE against the full model (8.32M kWh²)</div>
@@ -226,31 +142,14 @@
             <p>Dropping the heating system, water heater or pool made the cooling model slightly better. Each result is a single training run, so changes of a few percent should not be read as real effects.</p>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="method">
-    <div class="wrap">
-      <h2>How I built it</h2>
-      <div class="grid cols-2">
-        <ol class="steps">
-          <li><strong>Prepared the data.</strong> Selected 18 inputs, converted text such as income ranges and setpoints into numbers, and grouped the remaining inputs into categories.</li>
-          <li><strong>Filtered outliers.</strong> Compared three rules and kept the interquartile one, which drops homes above Q3 + 1.5 × IQR. It removed about 200 homes for each target.</li>
-          <li><strong>Built one pipeline for every model.</strong> Missing values filled, numbers standardized and categories one-hot encoded, all fitted on the training data only.</li>
-          <li><strong>Split 70 / 30.</strong> Trained on about 8,270 homes and tested on about 3,550, with a fixed random seed.</li>
-          <li><strong>Tuned the settings.</strong> Tried configurations by hand, then ran randomized searches: 50 candidates with 5-fold cross-validation for gradient boosting, and 30 with 3-fold for LightGBM.</li>
-          <li><strong>Interpreted the results.</strong> Combined feature importance with the variable-removal test to see what the models rely on.</li>
-        </ol>
-        <div>
-          <a href="files/NREL_Training_Research_poster.pdf" target="_blank" rel="noopener">
-            <img class="cover" src="files/poster.png" alt="Research poster: Statistical Modeling of NREL Household Energy with Machine Learning Methods" loading="lazy">
-          </a>
+          </div>
+      <p class="aside">These shares count each input once. The poster's "Building Geometry" row (0.314 and 0.168) also included building type and floor area, so its values differ from the ones here. The two models measure importance differently (error reduction for gradient boosting, number of splits for LightGBM), so compare rankings, not sizes, between the charts.</p>
         </div>
-      </div>
-
-      <h2 style="margin-top:36px">Selected experiments: cooling energy</h2>
-      <p class="sub">A sample from the experiment log. Error is test MSE in millions of kWh², and lower is better. The best run in each group is in bold.</p>
+      </details>
+      <details class="more">
+        <summary>Selected experiments: cooling energy</summary>
+        <div class="inside">
+          <p class="sub">A sample from the experiment log. Error is test MSE in millions of kWh², and lower is better. The best run in each group is in bold.</p>
       <div class="card table-wrap">
         <table>
           <thead><tr><th>Experiment</th><th class="l">Setting</th><th>Test MSE (M)</th></tr></thead>
@@ -269,12 +168,11 @@
         </table>
       </div>
       <p class="aside">The first two groups were run without an outlier filter. Filtering removes the hardest homes from the test set too, so part of the drop from 7.95 to 5.64 comes from an easier test, not a better model.</p>
-    </div>
-  </section>
-
-  <section class="block band" id="limits">
-    <div class="wrap">
-      <h2>Limits and next steps</h2>
+        </div>
+      </details>
+      <details class="more">
+        <summary>Limits and next steps</summary>
+        <div class="inside">
       <div class="grid cols-3">
         <div class="card">
           <h3>Simulated homes, one state</h3>
@@ -289,24 +187,22 @@
           <p>Hourly or seasonal loads could improve accuracy, especially for total energy. Hybrid and deep learning models are another direction, with real-time management in smart buildings as the goal.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="block" id="files">
-    <div class="wrap">
-      <h2>Files</h2>
-      <div class="grid cols-3">
-        <a class="card" href="files/NREL_Training_Research_poster.pdf" target="_blank" rel="noopener" style="text-decoration:none">
-          <h3>Research poster (PDF)</h3><p>Background, method, results and discussion on one page.</p>
-        </a>
-        <a class="card" href="files/training-code.zip" download style="text-decoration:none">
-          <h3>Training code (Python, zip)</h3><p>Eleven scripts covering the models, tuning and variable-removal tests.</p>
-        </a>
-        <a class="card" href="files/experiment-log.txt" target="_blank" rel="noopener" style="text-decoration:none">
-          <h3>Experiment log (text)</h3><p>Raw notes with the settings and scores of each run.</p>
-        </a>
-      </div>
-      <p class="sub" style="margin-top:16px;font-size:13px">Data: <a href="https://resstock.nrel.gov/datasets" target="_blank" rel="noopener">NREL ResStock</a>. Thanks to Lauren Janicke, Professor Destine Nock and the SURA program. This work is partially supported by the National Science Foundation Graduate Research Fellowship Program under Grant No. DGE2140739. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the National Science Foundation.</p>
+        </div>
+      </details>
+      <details class="more">
+        <summary>How I built it</summary>
+        <div class="inside">
+<ol class="steps">
+          <li><strong>Prepared the data.</strong> Selected 18 inputs, converted text such as income ranges and setpoints into numbers, and grouped the remaining inputs into categories.</li>
+          <li><strong>Filtered outliers.</strong> Compared three rules and kept the interquartile one, which drops homes above Q3 + 1.5 × IQR. It removed about 200 homes for each target.</li>
+          <li><strong>Built one pipeline for every model.</strong> Missing values filled, numbers standardized and categories one-hot encoded, all fitted on the training data only.</li>
+          <li><strong>Split 70 / 30.</strong> Trained on about 8,270 homes and tested on about 3,550, with a fixed random seed.</li>
+          <li><strong>Tuned the settings.</strong> Tried configurations by hand, then ran randomized searches: 50 candidates with 5-fold cross-validation for gradient boosting, and 30 with 3-fold for LightGBM.</li>
+          <li><strong>Interpreted the results.</strong> Combined feature importance with the variable-removal test to see what the models rely on.</li>
+        </ol>
+        </div>
+      </details>
+      <p class="fineprint">Data: <a href="https://resstock.nrel.gov/datasets" target="_blank" rel="noopener">NREL ResStock</a>. Thanks to Lauren Janicke, Professor Destine Nock and the SURA program. This work is partially supported by the National Science Foundation Graduate Research Fellowship Program under Grant No. DGE2140739. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the National Science Foundation.</p>
     </div>
   </section>
 </main>
@@ -314,6 +210,6 @@
 <footer class="site"><div class="wrap">© 2026 Sihan Liang · <a href="../index.html">Back to all projects</a></div></footer>
 
 <script src="predictions.js"></script>
-<script src="charts.js?v=2"></script>
+<script src="charts.js?v=3"></script>
 </body>
 </html>

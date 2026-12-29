@@ -1,5 +1,5 @@
 /* Slider section of the Home Depot page. Colors come from assets/style.css. */
-.try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px 44px; padding: clamp(18px, 3vw, 32px); }
+.try { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px 44px; align-items: center; padding: clamp(18px, 3vw, 32px); }
 .knob + .knob { margin-top: 22px; }
 .knob .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .knob label { font-weight: 600; }
@@ -9,20 +9,19 @@
 .knob input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, var(--accent) var(--fill, 50%), var(--border) var(--fill, 50%)); }
 .knob input::-moz-range-track { height: 8px; border-radius: 4px; background: var(--border); }
 .knob input::-moz-range-progress { height: 8px; border-radius: 4px; background: var(--accent); }
-.knob input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface-1); box-shadow: 0 1px 5px rgba(60, 30, 10, .4); }
-.knob input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface-1); box-shadow: 0 1px 5px rgba(60, 30, 10, .4); }
+.knob input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface-1); box-shadow: 0 1px 5px rgba(0, 0, 0, .4); }
+.knob input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface-1); box-shadow: 0 1px 5px rgba(0, 0, 0, .4); }
 .knob input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
 .presets { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .presets button { font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; cursor: pointer; }
 .presets button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.big { font-size: clamp(48px, 7vw, 68px); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; }
-.card .said { margin: 6px 0 20px; min-height: 4.6em; }
+.big { font-size: clamp(60px, 10vw, 112px); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; }
+.card .said { margin: 10px 0 20px; min-height: 3.2em; }
 .vbar { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 12px; font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
 .vbar .lane { display: flex; align-items: center; gap: 8px; }
 .vbar i { flex: none; height: 24px; border-radius: 0 4px 4px 0; }
 .vbar b { color: var(--text-primary); font-size: 14px; font-variant-numeric: tabular-nums; }
-.try h3 { font-size: 17px; margin: 22px 0 0; }
 .try .note { font-size: 13px; color: var(--text-secondary); }
 .fcf { position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; height: 142px; margin-top: 8px; }
 .fcf .col { position: relative; border-bottom: 1px solid var(--text-secondary); margin-bottom: 20px; }
@@ -31,5 +30,4 @@
 .fcf u { position: absolute; left: 50%; width: min(32px, 96%); transform: translateX(-50%); border-top: 2px solid var(--text-primary); }
 .fcf span { position: absolute; top: 100%; left: 0; right: 0; text-align: center; font-size: 12px; line-height: 20px; color: var(--text-secondary); }
 .basekey { display: inline-block; width: 16px; border-top: 2px solid var(--text-primary); vertical-align: middle; margin-right: 4px; }
-.fine { font-size: 13px !important; grid-column: 1 / -1; }
 @media (max-width: 760px) { .try { grid-template-columns: minmax(0, 1fr); } }

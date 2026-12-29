@@ -3,7 +3,7 @@
 // Then add the label's translations at the end of lang.js, and raise the ?v= numbers of both files in
 // every page, so browsers don't keep the old list.
 const NAV_ENTRIES = [
-  ["Home", "index.html"],
+  ["Me", "index.html"],
   ["Projects", "projects/index.html"],
   ["Skills", "skills/index.html"],
   ["Portfolio", "portfolio/index.html"],

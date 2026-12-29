@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Writing a Memory Allocator in C | Sihan Liang</title>
   <meta name="description" content="A memory allocator written in C for Carnegie Mellon's computer systems course, explained with a memory map you can play with and measured test results.">
-  <link rel="stylesheet" href="../../assets/style.css?v=12">
-  <script src="../../assets/lang.js?v=3"></script>
-  <script src="words.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=13">
+  <script src="../../assets/lang.js?v=4"></script>
+  <script src="words.js?v=2"></script>
   <style>
     :root { --small: #e58ab8; --medium: #bf4488; --large: #7d1f55; --baseline: #b3b9c2; }
     @media (prefers-color-scheme: dark) { :root { --small: #f3b3d2; --medium: #d9609f; --large: #a03a74; --baseline: #5f6771; } }
@@ -15,7 +15,6 @@
     .controls .label { font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
     .group { display: flex; flex-wrap: wrap; gap: 8px; }
     .controls .btn { cursor: pointer; font-family: inherit; min-height: 44px; }
-    .controls .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
     .controls .btn:disabled { opacity: .5; cursor: default; }
     .key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
     .small { background: var(--small); } .medium { background: var(--medium); } .large { background: var(--large); }
@@ -51,61 +50,15 @@
 <header class="site">
   <div class="wrap">
     <a class="brand" href="../../index.html">Sihan Liang</a>
-    <script src="../../assets/nav.js?v=4"></script>
+    <script src="../../assets/nav.js?v=5"></script>
   </div>
-  <nav class="sections" aria-label="On this page">
-    <div class="wrap">
-      <a href="#glance">Overview</a>
-      <a href="#try">Try it</a>
-      <a href="#results">Results</a>
-      <a href="#gains">Improvements</a>
-      <a href="#design">The challenge</a>
-      <a href="#credits">What is shown</a>
-    </div>
-  </nav>
 </header>
 
 <main>
   <section class="hero">
     <div class="wrap">
-      <div class="eyebrow">Systems programming · Course project · 2025</div>
       <h1>Writing a memory allocator in C</h1>
-      <p class="lede">
-        Every program keeps asking for memory and handing it back. Something has to decide where each piece goes,
-        quickly and without wasting space. In C that job belongs to a function called malloc, and for Carnegie Mellon's
-        computer systems course I wrote my own.
-      </p>
-      <div class="tags">
-        <span class="tag">C</span>
-        <span class="tag">Memory management</span>
-        <span class="tag">Data structures</span>
-        <span class="tag">Performance</span>
-        <span class="tag">Debugging</span>
-      </div>
-      <div class="btns">
-        <a class="btn primary" href="#try">Play with the memory map</a>
-        <a class="btn" href="#gains">See the improvements</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="glance">
-    <div class="wrap">
-      <h2>At a glance</h2>
-      <p class="sub">Measured by running my allocator on the course's test programs in December 2026.</p>
-      <div class="grid cols-4">
-        <div class="card stat"><div class="label">Tests handled correctly</div><div class="pair"><div class="v">26 of 26</div></div><div class="who">20 scored, 6 unscored</div></div>
-        <div class="card stat"><div class="label">Requests in the scored tests</div><div class="pair"><div class="v">1.47 million</div></div><div class="who">Asking for memory or giving it back</div></div>
-        <div class="card stat"><div class="label">Average memory use</div><div class="pair"><div class="v">68.5%</div></div><div class="who">Peak data stored ÷ memory taken, 16 tests</div></div>
-        <div class="card stat"><div class="label">Speed</div><div class="pair"><div class="v">15 million</div></div><div class="who">Requests per second on a 2.3 GHz server</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block band" id="try">
-    <div class="wrap">
-      <h2>You are the memory allocator</h2>
-      <p class="sub">This strip is a tiny memory of 128 units. Ask for blocks, then click a colored block to give it back. Watch the gaps: free space only helps if it's in one piece.</p>
+      <p class="lede">Programs keep asking for memory and giving it back. I wrote the function that decides where each piece goes. Try the job yourself: ask for blocks, then click one to give it back.</p>
       <div class="card">
         <div class="controls">
           <div>
@@ -141,72 +94,69 @@
           <div><div class="label">Requests refused</div><div class="v" id="f-no"></div></div>
         </div>
       </div>
-      <div class="card" style="margin-top:16px">
-        <h3>The same program under each rule</h3>
-        <p>The sample program makes the same requests every time. Only the rule changes.</p>
-        <div class="table-wrap" style="margin-top:10px">
-          <table id="compare">
-            <thead><tr><th>Rule</th><th>Requests met</th><th>Requests refused</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p style="margin-top:12px;font-size:13px">One made-up program, so the order can change with another. These are textbook rules, simplified for this page. It isn't my allocator's code.</p>
-      </div>
     </div>
   </section>
 
-  <section class="block" id="results">
+  <section class="block">
     <div class="wrap">
       <h2>How my allocator did</h2>
-      <p class="sub">Share of the memory taken from the system that held real data at the busiest moment. Higher is better.</p>
+      <dl class="figures-row">
+        <div><dt>Tests handled correctly</dt><dd>26 of 26</dd></div>
+        <div><dt>Requests per second</dt><dd>15 million</dd></div>
+        <div><dt>Average memory use</dt><dd>68.5%</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <details class="more">
+        <summary>Results by type of program</summary>
+        <div class="inside">
       <div class="card">
         <div class="legend"><span><i class="swatch mine"></i>My allocator</span><span><i class="swatch base"></i>Never reuses memory</span></div>
         <div class="bars" id="bars"></div>
         <p style="margin-top:18px;font-size:13px">Each bar averages a group of four tests. The gray baseline is a simple example that came with the course. It ran out of memory on one of the four mixed programs, so its first bar averages the other three.</p>
       </div>
-      <div class="grid cols-3" style="margin-top:16px">
-        <div class="card"><h3>What went well</h3><p>On programs that mix strings, arrays and records, 88% of the memory taken held real data at the peak.</p></div>
-        <div class="card"><h3>What is hard</h3><p>Word counting makes huge numbers of tiny requests. Each block needs its own bookkeeping and rounding, so memory use falls to 53%.</p></div>
-        <div class="card"><h3>Correctness</h3><p>All 26 of the course's tests give correct results, including resizing blocks without losing any data.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block band" id="gains">
-    <div class="wrap">
-      <h2>What tuning gained</h2>
-      <p class="sub">I compared the final version with variants of it on the same scored tests. No variant beat it on both space and speed.</p>
+        </div>
+      </details>
+      <details class="more">
+        <summary>What tuning gained</summary>
+        <div class="inside">
       <div class="grid cols-2">
         <div class="card"><h3>Space: 6.6 points more</h3><p>Average memory use. Higher is better.</p><div class="bars wide" id="space"></div></div>
         <div class="card"><h3>Time: about twice as fast</h3><p>Million requests per second. Higher is better.</p><div class="bars wide" id="time"></div></div>
       </div>
-      <p class="sub" style="margin-top:16px;font-size:13px">Each chart shows the weakest variant for that measure, so they are two different variants. Measured in December 2026 on one 2.3 GHz server. Speeds vary a little from run to run.</p>
-    </div>
-  </section>
-
-  <section class="block" id="design">
-    <div class="wrap">
-      <h2>What any allocator has to balance</h2>
-      <div style="max-width:760px;margin-top:16px">
-        <ol class="steps">
+      <p class="fineprint">Each chart shows the weakest variant for that measure, so they are two different variants. Measured in December 2026 on one 2.3 GHz server. Speeds vary a little from run to run.</p>
+        </div>
+      </details>
+      <details class="more">
+        <summary>The same program under each rule</summary>
+        <div class="inside">
+          <div class="table-wrap" style="margin-top:10px">
+          <table id="compare">
+            <thead><tr><th>Rule</th><th>Requests met</th><th>Requests refused</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+          <p class="fineprint">One made-up program, so the order can change with another. These are textbook rules, simplified for this page. It isn't my allocator's code.</p>
+        </div>
+      </details>
+      <details class="more">
+        <summary>What any allocator has to balance</summary>
+        <div class="inside">
+<ol class="steps">
           <li><strong>Find space fast.</strong> A program can ask millions of times, so each search for a gap has to be short.</li>
           <li><strong>Waste little.</strong> Small leftover gaps add up, until there is enough room in total but no single gap is big enough.</li>
           <li><strong>Never corrupt data.</strong> One wrong byte breaks someone else's data, often long after the mistake.</li>
           <li><strong>Prove that it works.</strong> Memory bugs stay hidden, so testing takes as much care as the design.</li>
         </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="block band" id="credits">
-    <div class="wrap">
-      <h2>What is shown here, and what isn't</h2>
-      <div class="grid cols-3">
-        <div class="card"><h3>The code</h3><p>Carnegie Mellon doesn't allow solutions to this assignment to be posted publicly, so this page has no code and doesn't describe how mine is built.</p></div>
-        <div class="card"><h3>The course</h3><p>Built in Fall 2025 for <a href="https://www.cs.cmu.edu/~213/" target="_blank" rel="noopener">15-213 Introduction to Computer Systems</a>. The course provided the starting file, the test programs and the baseline.</p></div>
-        <div class="card"><h3>The memory map</h3><p>Written from scratch for this page. It shows textbook rules in a simplified form, not how my allocator works.</p></div>
-      </div>
-      <p class="sub" style="margin-top:16px;font-size:13px">This is a personal portfolio page, not affiliated with or endorsed by Carnegie Mellon University.</p>
+        </div>
+      </details>
+      <p class="fineprint">Measured by running my allocator on the course's test programs in December 2026, on one 2.3 GHz server. Memory use is the peak data stored ÷ memory taken, over 16 tests.</p>
+      <p class="fineprint">Carnegie Mellon doesn't allow solutions to this assignment to be posted publicly, so this page has no code and doesn't describe how mine is built.</p>
+      <p class="fineprint">Built in Fall 2025 for <a href="https://www.cs.cmu.edu/~213/" target="_blank" rel="noopener">15-213 Introduction to Computer Systems</a>. The course provided the starting file, the test programs and the baseline.</p>
+      <p class="fineprint">This is a personal portfolio page, not affiliated with or endorsed by Carnegie Mellon University.</p>
     </div>
   </section>
 </main>

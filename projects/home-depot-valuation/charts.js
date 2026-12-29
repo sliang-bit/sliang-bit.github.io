@@ -124,30 +124,6 @@
       years.map((yr, i) => [yr, pct(model[i]), implied[i] === null ? '—' : pct(implied[i])]));
   })();
 
-  // ---------- Free cash flow bars ----------
-  (function () {
-    const fcf = [16360, 16897, 17278, 17752, 18589, 19296, 19990, 20669, 21329, 21967];
-    const W = 480, H = 260, m = { t: 22, r: 10, b: 30, l: 44 };
-    const c = chart('c-fcf', W, H), svg = c.svg;
-    const y = v => m.t + (25000 - v) / 25000 * (H - m.t - m.b);
-    const bn = v => billions(v / 1000, 1, true);
-    [0, 5000, 10000, 15000, 20000, 25000].forEach(v => {
-      el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: v ? 'gridline' : 'zero' }, svg);
-      text(svg, m.l - 6, y(v) + 4, billions(v / 1000, 0, true), { 'text-anchor': 'end' });
-    });
-    const band = (W - m.l - m.r) / fcf.length, bw = 24, r = 4;
-    fcf.forEach((v, i) => {
-      const cx = m.l + band * (i + 0.5), x0 = cx - bw / 2, x1 = cx + bw / 2;
-      el('path', { d: `M${x0},${y(0)}V${y(v) + r}Q${x0},${y(v)} ${x0 + r},${y(v)}H${x1 - r}Q${x1},${y(v)} ${x1},${y(v) + r}V${y(0)}Z`, fill: MODEL }, svg);
-      if (i === 0 || i === fcf.length - 1) text(svg, cx, y(v) - 6, bn(v), { 'text-anchor': 'middle', class: 'val' });
-      text(svg, cx, H - 8, 2026 + i, { 'text-anchor': 'middle' });
-      const hit = el('rect', { x: m.l + band * i, y: m.t, width: band, height: H - m.t - m.b, fill: 'transparent' }, svg);
-      hit.addEventListener('mousemove', e => c.show(`<b>${t('Fiscal {0}', 2026 + i)}</b><div class="row">${bn(v)}</div>`, e));
-      hit.addEventListener('mouseleave', c.hide);
-    });
-    tableView(c.host, ['Fiscal year', 'Free cash flow'].map(t), fcf.map((v, i) => [2026 + i, bn(v)]));
-  })();
-
   // ---------- Sensitivity grid ----------
   (function () {
     const growth = ['1.5%', '2.0%', '2.5%', '3.0%', '3.5%'];
