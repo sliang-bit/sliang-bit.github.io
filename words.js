@@ -8,6 +8,5 @@ addWords({
   "LinkedIn": ["领英 LinkedIn", "LinkedIn"],
   "Email": ["电子邮件", "Correo"],
   "Resume": ["简历", "Currículum"],
-  "Photo coming soon": ["照片即将上传", "Foto próximamente"],
   "View My Projects": ["查看我的项目", "Ver mis proyectos"]
 });

@@ -231,34 +231,31 @@ footer.site { padding: 20px 0 32px; color: var(--text-secondary); font-size: 13p
   .small { gap: 8px; } .small .tile { padding: 14px 16px; }
 }
 
-/* Me: one screen, no scrolling. A tall photo stands on the right; a wide one lies under the name. */
+/* Me: one screen, no scrolling. A tall photo stands on the right; a wide one lies beside the name. */
 .me { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; background: var(--tint); }
 .me main { flex: 1; width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 32px 20px; display: grid; column-gap: 56px; align-content: center; }
 .me .tall { grid-template: "name photo" 1fr "about photo" auto "go photo" 1fr / minmax(0, 1fr) auto; }
-.me .wide { grid-template: "name name" auto "photo about" auto "photo go" auto / auto minmax(0, 1fr); column-gap: 48px; justify-content: start; }
+.me .wide { grid-template: "name photo" auto "about photo" auto "go go" auto / minmax(0, 1fr) auto; }
 .me h1 { grid-area: name; align-self: end; font-size: clamp(50px, 7.4vw, 96px); line-height: .95; letter-spacing: -.02em; margin: 0 0 24px; }
 .about { grid-area: about; }
 .about p { font-size: clamp(16px, 1.5vw, 20px); color: var(--text-secondary); margin: 0; }
 .me .btns { margin-top: 28px; }
 .me .btns .btn { font-size: 17px; padding: 11px 24px; }
 .photo { grid-area: photo; align-self: center; aspect-ratio: var(--shape); position: relative; overflow: hidden; border-radius: 8px; background: var(--bar-sub); display: grid; place-items: center; color: var(--text-secondary); }
-.tall .photo { width: min(36vw, 400px, (100vh - 150px) * var(--shape)); }
-.wide .photo { align-self: start; width: min(50vw, 580px, (100vh - 260px) * var(--shape)); }
-.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.tall .photo { width: min(32vw, 330px, (100vh - 200px) * var(--shape)); }
+.wide .photo { width: min(38vw, 440px, (100vh - 330px) * var(--shape)); }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 85% 28%; }
 .projects-button { grid-area: go; justify-self: start; align-self: start; display: inline-flex; align-items: center; gap: 28px; margin-top: 36px; padding: 20px 30px; border-radius: 8px; background: #3b5173; color: #fff; text-decoration: none; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; transition: background-color .2s; }
 .projects-button:is(:hover, :focus-visible, :active) { background: #b4480f; }
 .projects-button:is(:hover, :focus-visible) svg { transform: translateX(6px); }
-.wide .projects-button { align-self: end; font-size: clamp(22px, 2.4vw, 32px); }
+.wide .projects-button { justify-self: stretch; justify-content: space-between; margin-top: 44px; padding: 32px 40px; font-size: clamp(32px, 4.2vw, 54px); }
 @media (max-width: 760px) {
   .me main { padding: 20px; align-content: stretch; }
-  .me .tall { grid-template: "photo" minmax(110px, 1fr) "name" auto "about" auto "go" auto / minmax(0, 1fr); }
-  .me .wide { grid-template: "name" auto "photo" minmax(110px, 1fr) "about" auto "go" auto / minmax(0, 1fr); justify-content: stretch; }
-  .me .wide .about { margin-top: 16px; }
+  .me :is(.tall, .wide) { grid-template: "photo" minmax(165px, 1fr) "name" auto "about" auto "go" auto / minmax(0, 1fr); }
   .me .photo { width: 100%; height: 100%; aspect-ratio: auto; max-height: 420px; }
   .me h1 { margin: 20px 0 12px; }
-  .me .wide h1 { margin-top: 0; }
   .me .btns { margin-top: 18px; }
   .me .btns .btn { padding: 11px 18px; font-size: 16px; }
-  .me .projects-button { justify-self: stretch; justify-content: space-between; margin-top: 20px; padding: 18px 24px; }
+  .me .projects-button { justify-self: stretch; justify-content: space-between; margin-top: 20px; padding: 18px 24px; font-size: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile, .projects-button, .projects-button svg { transition: none; } }

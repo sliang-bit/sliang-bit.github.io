@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sihan Liang</title>
   <meta name="description" content="Personal website of Sihan Liang: Bachelor of Computational and Applied Mathematics, Minor in Computer Science, Carnegie Mellon University. Pursuing finance and quantitative analysis.">
-  <link rel="stylesheet" href="assets/style.css?v=16">
+  <link rel="stylesheet" href="assets/style.css?v=17">
   <script src="assets/lang.js?v=4"></script>
-  <script src="words.js?v=2"></script>
+  <script src="words.js?v=3"></script>
 </head>
 <body class="me">
 <header class="site">
@@ -15,10 +15,9 @@
     <script src="assets/nav.js?v=5"></script>
   </div>
 </header>
-<!-- The photo: save it in assets/ and put <img src="assets/NAME.jpg" alt="Sihan Liang"> in place of the text in .photo.
-     Set shape to its width divided by its height, so it is shown whole.
-     Tall photo: class="tall", photo on the right. Wide photo: class="wide", photo under the name. -->
-<main class="tall">
+<!-- The photo. shape is its width divided by its height. class="wide" puts a wide photo beside the name with the
+     projects button across the page; class="tall" puts a tall photo on the right. Phones always get the tall one. -->
+<main class="wide">
   <h1>Sihan Liang</h1>
   <div class="about">
     <p>Bachelor of Computational and Applied Mathematics</p>
@@ -34,7 +33,10 @@
     <span>View My Projects</span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
   </a>
-  <div class="photo" style="--shape:.8">Photo coming soon</div>
+  <picture class="photo" style="--shape:1.332">
+    <source media="(max-width: 760px)" srcset="assets/me-tall.jpg">
+    <img src="assets/me-wide.jpg" alt="Sihan Liang">
+  </picture>
 </main>
 </body>
 </html>
