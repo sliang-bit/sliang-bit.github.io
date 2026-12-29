@@ -186,11 +186,14 @@ td .hint { display: block; font-size: 12px; color: var(--text-secondary); }
 footer.site { padding: 20px 0 32px; color: var(--text-secondary); font-size: 13px; }
 
 /* Projects: one block per project, sized by importance, all on the first screen.
-   Blocks are white with a border in the project's color, and fill with its light color when pointed at. */
+   Blocks are white, black and gray. Pointing at one brings out its project's colors: --mark is the color of
+   its chart and --edge of its border. Touch screens have no pointer, so there the colors always show. */
+@property --mark { syntax: "<color>"; inherits: true; initial-value: #4b525c; }  /* lets the color fade */
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .board { max-width: 1320px; margin: 0 auto; padding: 16px 20px; display: grid; gap: 12px; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1.55fr) minmax(0, 1fr); height: calc(100vh - 61px); height: calc(100dvh - 61px); min-height: 560px; max-height: 940px; }
-.tile { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; padding: 20px 24px; border: 2px solid var(--bar); border-radius: 12px; background: var(--surface-1); color: var(--text-primary); text-decoration: none; transition: background-color .25s, border-color .25s; }
-.tile:is(:hover, :focus-visible, :active) { background: var(--bar-sub); border-color: var(--accent); }
+.tile { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; padding: 20px 24px; border: 2px solid var(--edge); border-radius: 12px; background: var(--surface-1); color: var(--text-primary); text-decoration: none; --mark: color-mix(in srgb, var(--text-primary) 78%, var(--surface-1)); --edge: color-mix(in srgb, var(--text-primary) 20%, var(--surface-1)); transition: --mark .25s, background-color .25s, border-color .25s, box-shadow .25s; }
+@media (hover: none) { .tile { --mark: var(--accent); --edge: var(--bar); } }
+.tile:is(:hover, :focus-visible, :active) { --mark: var(--accent); --edge: color-mix(in srgb, var(--bar) 60%, var(--accent)); background: var(--bar-sub); box-shadow: 0 0 0 2px var(--edge); outline: none; }
 .tile.t-flag:is(:hover, :focus-visible, :active) { background: var(--bar); }  /* its --bar-sub is red */
 .tile h2 { margin: 0; line-height: 1.05; font-size: clamp(22px, 2.3vw, 31px); text-wrap: balance; }
 .first { grid-column: span 7; }
@@ -198,23 +201,23 @@ footer.site { padding: 20px 0 32px; color: var(--text-secondary); font-size: 13p
 .middle { grid-column: span 4; }
 .first h2 { font-size: clamp(30px, 4.3vw, 58px); letter-spacing: -.01em; }
 .second h2 { font-size: clamp(27px, 3.4vw, 46px); letter-spacing: -.01em; }
-.ongoing { padding: 4px 12px; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 600; }
+.ongoing { padding: 4px 12px; border-radius: 6px; background: var(--mark); color: var(--on-accent); font-size: 15px; font-weight: 600; }
 .tile svg { flex: 1; min-height: 0; width: calc(100% + 48px); margin: 12px -24px -20px; }
-.tile svg path { fill: none; stroke: var(--accent); vector-effect: non-scaling-stroke; }
+.tile svg path { fill: none; stroke: var(--mark); vector-effect: non-scaling-stroke; }
 .tile svg .line { stroke-width: 3; }
 .tile svg .hold { stroke: var(--text-primary); stroke-width: 2; opacity: .55; }
-.tile svg .area { fill: var(--accent); stroke: none; opacity: .16; }
+.tile svg .area { fill: var(--mark); stroke: none; opacity: .16; }
 .tile svg .dots { stroke-width: 6; stroke-linecap: round; opacity: .38; }
 .keys { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 14px; font-size: 14px; font-weight: 600; }
 .keys span { display: flex; align-items: center; gap: 6px; }
-.keys i { width: 16px; height: 3px; background: var(--accent); }
+.keys i { width: 16px; height: 3px; background: var(--mark); }
 .keys .hold { height: 2px; background: var(--text-primary); opacity: .55; }
 .tile.t-flag::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--art) right bottom / auto 150% no-repeat; mask-image: linear-gradient(transparent 30%, #000 62%); filter: grayscale(1); transition: filter .25s; }
 .tile.t-flag:is(:hover, :focus-visible, :active)::before { filter: none; }
 @media (hover: none) { .tile.t-flag::before { filter: none; } }  /* touch screens have no pointer, so the picture keeps its colors */
 @media (prefers-color-scheme: dark) { .tile.t-flag::before { opacity: .4; } }
 .bars { margin-top: auto; display: grid; gap: 6px; font-size: 14px; }
-.bars span { padding: 7px 12px; border-radius: 4px; background: var(--accent); color: var(--on-accent); white-space: nowrap; }
+.bars span { padding: 7px 12px; border-radius: 4px; background: var(--mark); color: var(--on-accent); white-space: nowrap; }
 .bars span + span { background: color-mix(in srgb, var(--text-primary) 13%, var(--surface-1)); color: var(--text-primary); }
 .bars b { font-size: 20px; margin-right: 4px; }
 @media (max-width: 1000px) { .bars { font-size: 11px; line-height: 1.2; } .bars b { display: block; margin: 0; } .bars span { padding: 5px 8px; } }
