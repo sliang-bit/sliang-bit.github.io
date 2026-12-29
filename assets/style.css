@@ -231,32 +231,34 @@ footer.site { padding: 20px 0 32px; color: var(--text-secondary); font-size: 13p
   .small { gap: 8px; } .small .tile { padding: 14px 16px; }
 }
 
-/* Me: one screen, no scrolling. The photo fills the right side. */
-.me { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
-.me main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 42vw); }
-.me main { background: var(--tint); }
-.me .who { align-self: center; padding: 24px 32px 24px max(20px, calc((100vw - var(--maxw)) / 2 + 20px)); }
-.me h1 { font-size: clamp(50px, 7.4vw, 104px); line-height: .95; letter-spacing: -.02em; margin: 0 0 24px; }
-.me .who p { font-size: clamp(16px, 1.5vw, 20px); color: var(--text-secondary); margin: 0; }
+/* Me: one screen, no scrolling. A tall photo stands on the right; a wide one lies under the name. */
+.me { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; background: var(--tint); }
+.me main { flex: 1; width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 32px 20px; display: grid; column-gap: 56px; align-content: center; }
+.me .tall { grid-template: "name photo" 1fr "about photo" auto "go photo" 1fr / minmax(0, 1fr) auto; }
+.me .wide { grid-template: "name name" auto "photo about" auto "photo go" auto / auto minmax(0, 1fr); column-gap: 48px; justify-content: start; }
+.me h1 { grid-area: name; align-self: end; font-size: clamp(50px, 7.4vw, 96px); line-height: .95; letter-spacing: -.02em; margin: 0 0 24px; }
+.about { grid-area: about; }
+.about p { font-size: clamp(16px, 1.5vw, 20px); color: var(--text-secondary); margin: 0; }
 .me .btns { margin-top: 28px; }
 .me .btns .btn { font-size: 17px; padding: 11px 24px; }
-.photo { position: relative; min-height: 0; background: var(--bar-sub); display: grid; place-items: center; color: var(--text-secondary); }
-.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* The button drifts through the projects' colors. Pointing at it raises the stripe along its bottom to fill it. */
-.projects-button { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 28px; margin-top: 36px; padding: 22px 32px 26px; border-radius: 12px; background: #3b5173; color: #fff; text-decoration: none; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.1; box-shadow: 0 6px 18px rgba(20, 30, 50, .22); animation: project-colors 21s linear infinite; transition: transform .2s, box-shadow .2s, color .15s; }
-.projects-button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, #ffc78f, #bcd3f5, #c4e5a8, #d2c6f5, #f3bdd8, #a5dcdd, #ffbcae); transform: translateY(calc(100% - 6px)); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
-.projects-button:is(:hover, :focus-visible) { color: #1f242c; transform: translateY(-4px); box-shadow: 0 14px 30px rgba(20, 30, 50, .3); }
-.projects-button:is(:hover, :focus-visible)::before { transform: none; }
-.projects-button:is(:hover, :focus-visible) svg { transform: translateX(10px); }
-.projects-button:active { transform: translateY(0) scale(.97); box-shadow: 0 3px 8px rgba(20, 30, 50, .3); }
-@keyframes project-colors { 0%, 100% { background-color: #3b5173; } 14% { background-color: #1f3f86; } 28% { background-color: #0e6468; } 42% { background-color: #39691f; } 57% { background-color: #b4480f; } 71% { background-color: #96296a; } 86% { background-color: #5b3ba8; } }
+.photo { grid-area: photo; align-self: center; aspect-ratio: var(--shape); position: relative; overflow: hidden; border-radius: 8px; background: var(--bar-sub); display: grid; place-items: center; color: var(--text-secondary); }
+.tall .photo { width: min(36vw, 400px, (100vh - 150px) * var(--shape)); }
+.wide .photo { align-self: start; width: min(50vw, 580px, (100vh - 260px) * var(--shape)); }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.projects-button { grid-area: go; justify-self: start; align-self: start; display: inline-flex; align-items: center; gap: 28px; margin-top: 36px; padding: 20px 30px; border-radius: 8px; background: #3b5173; color: #fff; text-decoration: none; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; transition: background-color .2s; }
+.projects-button:is(:hover, :focus-visible, :active) { background: #b4480f; }
+.projects-button:is(:hover, :focus-visible) svg { transform: translateX(6px); }
+.wide .projects-button { align-self: end; font-size: clamp(22px, 2.4vw, 32px); }
 @media (max-width: 760px) {
-  .me main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(120px, 1fr) auto; }
-  .me .photo { order: -1; }
-  .me .who { padding: 20px; }
-  .me h1 { margin-bottom: 12px; }
+  .me main { padding: 20px; align-content: stretch; }
+  .me .tall { grid-template: "photo" minmax(110px, 1fr) "name" auto "about" auto "go" auto / minmax(0, 1fr); }
+  .me .wide { grid-template: "name" auto "photo" minmax(110px, 1fr) "about" auto "go" auto / minmax(0, 1fr); justify-content: stretch; }
+  .me .wide .about { margin-top: 16px; }
+  .me .photo { width: 100%; height: 100%; aspect-ratio: auto; max-height: 420px; }
+  .me h1 { margin: 20px 0 12px; }
+  .me .wide h1 { margin-top: 0; }
   .me .btns { margin-top: 18px; }
-  .projects-button { display: flex; justify-content: space-between; margin-top: 20px; padding: 18px 24px 22px; }
   .me .btns .btn { padding: 11px 18px; font-size: 16px; }
+  .me .projects-button { justify-self: stretch; justify-content: space-between; margin-top: 20px; padding: 18px 24px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile, .projects-button, .projects-button::before, .projects-button svg { transition: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile, .projects-button, .projects-button svg { transition: none; } }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sihan Liang</title>
   <meta name="description" content="Personal website of Sihan Liang: Bachelor of Computational and Applied Mathematics, Minor in Computer Science, Carnegie Mellon University. Pursuing finance and quantitative analysis.">
-  <link rel="stylesheet" href="assets/style.css?v=15">
+  <link rel="stylesheet" href="assets/style.css?v=16">
   <script src="assets/lang.js?v=4"></script>
   <script src="words.js?v=2"></script>
 </head>
@@ -15,9 +15,12 @@
     <script src="assets/nav.js?v=5"></script>
   </div>
 </header>
-<main>
-  <section class="who">
-    <h1>Sihan Liang</h1>
+<!-- The photo: save it in assets/ and put <img src="assets/NAME.jpg" alt="Sihan Liang"> in place of the text in .photo.
+     Set shape to its width divided by its height, so it is shown whole.
+     Tall photo: class="tall", photo on the right. Wide photo: class="wide", photo under the name. -->
+<main class="tall">
+  <h1>Sihan Liang</h1>
+  <div class="about">
     <p>Bachelor of Computational and Applied Mathematics</p>
     <p>Minor in Computer Science</p>
     <p>Carnegie Mellon University</p>
@@ -26,13 +29,12 @@
       <a class="btn" href="https://www.linkedin.com/in/sihan-liang-shl" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
     </div>
-    <a class="projects-button" href="projects/index.html">
-      <span>View My Projects</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
-    </a>
-  </section>
-  <!-- To add the photo: put it in assets/ and replace the words with <img src="assets/me.jpg" alt="Sihan Liang"> -->
-  <div class="photo">Photo coming soon</div>
+  </div>
+  <a class="projects-button" href="projects/index.html">
+    <span>View My Projects</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+  </a>
+  <div class="photo" style="--shape:.8">Photo coming soon</div>
 </main>
 </body>
 </html>
