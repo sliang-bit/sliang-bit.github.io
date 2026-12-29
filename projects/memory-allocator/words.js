@@ -38,7 +38,7 @@ addWords({
   "One wrong byte breaks someone else's data, often long after the mistake.": ["一个字节出错就会破坏别处的数据，而且往往很久之后才显现。", "Un byte equivocado estropea los datos de otro, a menudo mucho después del error."],
   "The code": ["代码", "El código"],
   "The course": ["课程", "El curso"],
-  "Built in Fall 2025 for": ["2025 年秋季学期完成，所属课程为", "Hecho en el otoño de 2025 para"],
+  "I built it in Fall 2025 for": ["我于 2025 年秋季学期完成，所属课程为", "Lo hice en el otoño de 2025 para"],
   "15-213 Introduction to Computer Systems": ["15-213 计算机系统导论", "15-213 Introduction to Computer Systems"],
   ". The course provided the starting file, the test programs and the baseline.": ["。课程提供了起始文件、测试程序和基准示例。", ". El curso proporcionó el archivo inicial, los programas de prueba y la referencia."],
   "This is a personal portfolio page, not affiliated with or endorsed by Carnegie Mellon University.": ["这是个人作品集页面，与卡内基梅隆大学没有关联，也未获其认可。", "Es una página de portafolio personal, sin afiliación ni respaldo de Carnegie Mellon University."],
@@ -71,7 +71,7 @@ addWords({
   "What tuning gained": ["优化带来的提升", "Qué aportaron los ajustes"],
   "Space: 6.6 points more": ["空间：提高 6.6 个百分点", "Espacio: 6.6 puntos más"],
   "Time: about twice as fast": ["时间：速度约为两倍", "Tiempo: casi el doble de rápido"],
-  "Each chart shows the weakest variant for that measure, so they are two different variants. Measured in December 2026 on one 2.3 GHz server. Speeds vary a little from run to run.": ["每张图显示的是该项指标最弱的变体，因此两张图中的变体并不相同。2026 年 12 月在一台 2.3 GHz 服务器上测得，每次运行的速度略有差异。", "Cada gráfico muestra la variante más débil en esa medida, así que son dos variantes distintas. Medido en diciembre de 2026 en un servidor de 2.3 GHz. La velocidad varía un poco entre ejecuciones."],
+  "Each chart shows the weakest variant for that measure, so they are two different variants. I measured them in December 2026 on one 2.3 GHz server. Speeds vary a little from run to run.": ["每张图显示的是该项指标最弱的变体，因此两张图中的变体并不相同。由我于 2026 年 12 月在一台 2.3 GHz 服务器上测得，每次运行的速度略有差异。", "Cada gráfico muestra la variante más débil en esa medida, así que son dos variantes distintas. Las medí en diciembre de 2026 en un servidor de 2.3 GHz. La velocidad varía un poco entre ejecuciones."],
   "What any allocator has to balance": ["任何内存分配器都要权衡什么", "Lo que todo asignador tiene que equilibrar"],
   "Small leftover gaps add up, until there is enough room in total but no single gap is big enough.": ["零碎的空隙越积越多，最后总空间足够，却没有一个空隙够大。", "Los huecos sobrantes se acumulan, hasta que hay sitio en total pero ningún hueco es lo bastante grande."],
   "Prove that it works.": ["证明它是正确的。", "Demostrar que funciona."],
@@ -84,5 +84,5 @@ addWords({
   "Programs keep asking for memory and giving it back. I wrote the function that decides where each piece goes. Try the job yourself: ask for blocks, then click one to give it back.": ["程序会不断申请内存，再归还内存。我编写了决定每块内存放在哪里的函数。你也来试试：申请几个内存块，再点击其中一个归还。", "Los programas piden memoria y la devuelven sin parar. Escribí la función que decide dónde va cada parte. Prueba tú: pide bloques y haz clic en uno para devolverlo."],
   "Requests per second": ["每秒请求数", "Solicitudes por segundo"],
   "Results by type of program": ["按程序类型的结果", "Resultados por tipo de programa"],
-  "Measured by running my allocator on the course's test programs in December 2026, on one 2.3 GHz server. Memory use is the peak data stored ÷ memory taken, over 16 tests.": ["2026 年 12 月在一台 2.3 GHz 服务器上，用课程的测试程序运行我的分配器测得。内存利用率为 16 项测试中峰值存储数据 ÷ 占用内存。", "Medido en diciembre de 2026 con los programas de prueba del curso, en un servidor de 2.3 GHz. El uso de memoria es el máximo de datos guardados ÷ memoria ocupada, en 16 pruebas."]
+  "I measured this by running my allocator on the course's test programs in December 2026, on one 2.3 GHz server. Memory use is the peak data stored ÷ memory taken, over 16 tests.": ["2026 年 12 月，我在一台 2.3 GHz 服务器上用课程的测试程序运行我的分配器，测得以上结果。内存利用率为 16 项测试中峰值存储数据 ÷ 占用内存。", "Lo medí en diciembre de 2026 con los programas de prueba del curso, en un servidor de 2.3 GHz. El uso de memoria es el máximo de datos guardados ÷ memoria ocupada, en 16 pruebas."]
 });
