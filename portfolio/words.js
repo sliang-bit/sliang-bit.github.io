@@ -44,5 +44,6 @@ addWords({
   "Back to portfolio": ["返回投资组合", "Volver al portafolio"],
   "Bank of America": ["美国银行", "Bank of America"],
   "Amazon.com": ["亚马逊", "Amazon.com"],
+  "Sandisk": ["闪迪", "Sandisk"],
   "Alphabet (Class A)": ["Alphabet（A 类股）", "Alphabet (Clase A)"]
 });

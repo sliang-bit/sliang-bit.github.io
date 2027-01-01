@@ -28,6 +28,7 @@ NAMES = {  # nicer than IBKR's capitals; anything missing is title-cased
     "AMZN": "Amazon.com",
     "BAC": "Bank of America",
     "GOOGL": "Alphabet (Class A)",
+    "SNDK": "Sandisk",
 }
 
 
